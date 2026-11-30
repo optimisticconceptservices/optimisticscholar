@@ -15,9 +15,21 @@ const STAMPS = `
   created_at TEXT NOT NULL DEFAULT ${NOW},
   updated_at TEXT NOT NULL DEFAULT ${NOW}`;
 
-const TABLES = ["opportunities", "articles", "events", "subscribers", "messages", "testimonials", "submissions"];
+export const TABLES = ["opportunities", "articles", "events", "subscribers", "messages", "testimonials", "submissions", "schema_meta"];
+
+/** Bump this whenever SCHEMA_SQL changes, so existing databases apply the change once. */
+export const SCHEMA_VERSION = 1;
 
 export const SCHEMA_SQL = `
+-- Runs inside one transaction (see db.ts): all or nothing. SET LOCAL keeps the
+-- timeout to this setup only (Supabase's pooler shares connections between requests).
+SET LOCAL lock_timeout = '10s';
+
+CREATE TABLE IF NOT EXISTS schema_meta (
+  id INTEGER PRIMARY KEY,
+  version INTEGER NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS opportunities (
   id SERIAL PRIMARY KEY,
   slug TEXT NOT NULL UNIQUE,
@@ -123,4 +135,7 @@ CREATE INDEX IF NOT EXISTS idx_sub_status ON submissions (status, created_at);
 -- Row Level Security with no policies blocks that API completely; the website's own
 -- server connection (the table owner) is unaffected. Never add public policies here.
 ${TABLES.map((t) => `ALTER TABLE ${t} ENABLE ROW LEVEL SECURITY;`).join("\n")}
+
+INSERT INTO schema_meta (id, version) VALUES (1, ${SCHEMA_VERSION})
+  ON CONFLICT (id) DO UPDATE SET version = EXCLUDED.version;
 `;

@@ -39,9 +39,11 @@ re-run), with sample content marked "(Sample)". Edit or delete it from
 
 ## Database (Supabase)
 
-1. In Supabase → **Connect**, copy the **Transaction pooler** connection string
-   (port 6543). The direct `db.<ref>.supabase.co` address is IPv6-only and does
-   not work from Vercel.
+1. In Supabase → **Connect**, copy the **Session pooler** connection string
+   (port 5432 on `*.pooler.supabase.com`). The direct `db.<ref>.supabase.co`
+   address is IPv6-only and does not work from Vercel. (The transaction pooler,
+   port 6543, stalls parameter-less queries with this driver; the site switches
+   such an address to session mode automatically.)
 2. Put your database password in place of `[YOUR-PASSWORD]`.
 3. Set it as `DATABASE_URL`. That's all — the tables, indexes and security
    rules are created on the first request.
@@ -69,7 +71,7 @@ inserts it for you, and the Preview tab shows the result):
 
 1. Push this folder to GitHub and import it in Vercel.
 2. In Vercel → Settings → Environment Variables set: `NEXT_PUBLIC_SITE_URL`
-   (your domain), `DATABASE_URL` (Supabase transaction pooler string),
+   (your domain), `DATABASE_URL` (Supabase session pooler string),
    `ADMIN_PASSWORD`, `SESSION_SECRET`, `SEED_SAMPLE_DATA=false`, and optionally
    `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
 3. Deploy.

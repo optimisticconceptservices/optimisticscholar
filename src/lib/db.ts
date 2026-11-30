@@ -1,6 +1,6 @@
 import "server-only";
 import { mkdirSync } from "node:fs";
-import { SCHEMA_SQL } from "./schema";
+import { SCHEMA_SQL, SCHEMA_VERSION } from "./schema";
 import { seedSampleData, seedTestimonials } from "./seed";
 
 /**
@@ -57,6 +57,16 @@ export function safeDbUrl(url: string) {
   return `${m[1]}${m[2]}:${encodeURIComponent(raw)}@${m[4]}`;
 }
 
+/**
+ * Supabase's pooler runs in transaction mode on port 6543 and session mode on 5432.
+ * With the `postgres` driver, transaction mode stalls queries that have no parameters
+ * whenever several run at once (verified: ~50% hang until the 2-minute statement timeout).
+ * Session mode has no such problem, so a pooler address on 6543 is switched to 5432.
+ */
+export function preferSessionPooler(url: string) {
+  return url.replace(/(\.pooler\.supabase\.com):6543(\/|$)/i, "$1:5432$2");
+}
+
 async function connect(): Promise<Driver> {
   const url = (process.env.DATABASE_URL || "").trim();
 
@@ -66,20 +76,26 @@ async function connect(): Promise<Driver> {
     }
     const { default: postgres } = await import("postgres");
     const local = /@(localhost|127\.0\.0\.1)[:/]/.test(url);
-    const sql = postgres(safeDbUrl(url), {
-      prepare: false,                       // required by Supabase's connection pooler (Supavisor, transaction mode)
+    const sql = postgres(preferSessionPooler(safeDbUrl(url)), {
+      prepare: false,                       // safe with any Supabase pooler mode
       max: process.env.VERCEL ? 1 : 5,      // serverless: one connection per function instance
-      idle_timeout: 20,
+      idle_timeout: process.env.VERCEL ? 5 : 20, // hand connections back quickly (session mode holds one per client)
       connect_timeout: 15,
       ssl: local ? false : "require",
       onnotice: () => {},
     });
     return {
       async query(text, params) {
+        const debug = process.env.DEBUG_DB === "1";
+        const t0 = Date.now();
+        const label = text.replace(/\s+/g, " ").slice(0, 60);
+        if (debug) console.log(`[db] start ${label}`);
         const rows = await sql.unsafe(toPg(text), params as never[]);
+        if (debug) console.log(`[db] done  ${Date.now() - t0}ms ${label}`);
         return { rows: [...rows] as Record<string, unknown>[], count: rows.count ?? rows.length };
       },
-      async exec(text) { await sql.unsafe(text); },
+      // A real transaction on one pooled connection: all statements succeed or none do.
+      async exec(text) { await sql.begin((tx) => tx.unsafe(text)); },
     };
   }
 
@@ -93,7 +109,7 @@ async function connect(): Promise<Driver> {
       const r = await pg.query<Record<string, unknown>>(toPg(text), params);
       return { rows: r.rows, count: r.affectedRows ?? r.rows.length };
     },
-    async exec(text) { await pg.exec(text); },
+    async exec(text) { await pg.transaction((tx) => tx.exec(text)); },
   };
 }
 
@@ -103,8 +119,21 @@ async function write(d: Driver, sql: string, args: SqlValue[]) {
   return { rowsAffected: r.count, lastInsertRowid: isInsert ? Number(r.rows[0]?.id ?? 0) : 0 };
 }
 
+/**
+ * Runs the setup script only when the database is new or behind SCHEMA_VERSION.
+ * (Re-running it on every cold start locks tables; on Vercel many functions start at once.)
+ */
+async function needsSchema(d: Driver) {
+  try {
+    const r = await d.query("SELECT version FROM schema_meta WHERE id = 1", []);
+    return Number(r.rows[0]?.version ?? 0) < SCHEMA_VERSION;
+  } catch {
+    return true; // schema_meta does not exist yet
+  }
+}
+
 async function init(d: Driver) {
-  await d.exec(SCHEMA_SQL);
+  if (await needsSchema(d)) await d.exec(SCHEMA_SQL);
   if (process.env.SEED_SAMPLE_DATA !== "false") {
     const count = async (t: string) => Number((await d.query(`SELECT COUNT(*)::int AS n FROM ${t}`, [])).rows[0]?.n ?? 0);
     const exec = async (sql: string, args: SqlValue[]) => { await write(d, sql, args); };
