@@ -20,8 +20,8 @@ const CATEGORIES: { label: string; short: string; href: string; icon: IconName; 
   { label: "Research Grants", short: "Research", href: "/opportunities?type=grant", icon: "microscope", mobile: true },
   { label: "Academic Careers", short: "Careers", href: "/opportunities?type=job", icon: "briefcase", mobile: true },
   { label: "Conferences & Events", short: "Events", href: "/events", icon: "calendar", mobile: true },
-  { label: "Research & Publishing", short: "Publishing", href: "/articles?category=research", icon: "book", mobile: false },
-  { label: "Learning Resources", short: "Learning", href: "/articles?category=guides", icon: "users", mobile: false },
+  { label: "Research & Publishing", short: "Publishing", href: "/research", icon: "book", mobile: false },
+  { label: "Learning Resources", short: "Learning", href: "/learning", icon: "users", mobile: false },
 ];
 
 const minutes = (body: string) => Math.max(1, Math.round(body.split(/\s+/).length / 200));
@@ -125,7 +125,7 @@ export default async function Home() {
           {CATEGORIES.map((c) => (
             <li key={c.label} className={c.mobile ? "" : "hidden sm:block"}>
               <Link href={c.href}
-                className="flex h-full flex-col items-center justify-center gap-2.5 rounded-xl border border-line bg-surface px-1 py-4 text-center text-[0.72rem] font-semibold leading-tight text-navy shadow-[var(--shadow-card)] transition hover:-translate-y-0.5 hover:border-red/40 sm:px-3 sm:py-6 sm:text-sm">
+                className="flex h-full flex-col items-center justify-center gap-2.5 rounded-xl border border-line bg-surface px-1 py-4 text-center text-[0.72rem] font-semibold leading-tight text-navy shadow-[var(--shadow-card)] transition-colors hover:border-red/40 sm:px-3 sm:py-6 sm:text-sm">
                 <Icon name={c.icon} size={30} stroke={1.5} />
                 <span className="sm:hidden">{c.short}</span>
                 <span className="hidden sm:inline">{c.label}</span>
@@ -231,7 +231,7 @@ export default async function Home() {
               <Link href="/newsletter" className="btn btn-red btn-sm">Join Our Community <Icon name="arrow" size={15} /></Link>
               <Link href="/testimonials#share" className="btn btn-sm border border-white/50 text-white hover:bg-white/10 sm:border-navy/25 sm:text-navy sm:hover:bg-soft">Share your story</Link>
             </div>
-            <Link href="/testimonials" className="mt-4 inline-block text-sm font-semibold text-white underline sm:text-navy">Read all scholar stories →</Link>
+            <Link href="/testimonials" className="mt-4 inline-block text-sm font-semibold text-white underline sm:text-navy">Read all scholar stories</Link>
           </div>
           {testimonials.length > 0 && (
             <ul className="reveal-stagger grid gap-6 sm:grid-cols-3">

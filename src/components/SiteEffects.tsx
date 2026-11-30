@@ -3,6 +3,8 @@
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { EASE } from "./Motion";
+import { Icon } from "./Icon";
+import { scrollToPosition } from "./SmoothScroll";
 
 /** Site-wide: header shadow once you scroll, and an animated "back to top" button. */
 export function SiteEffects() {
@@ -26,9 +28,9 @@ export function SiteEffects() {
         <motion.button key="top" type="button" aria-label="Back to top"
           initial={{ opacity: 0, y: 16, scale: 0.8 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 16, scale: 0.8 }}
           whileHover={{ y: -3 }} whileTap={{ scale: 0.9 }} transition={{ type: "spring", stiffness: 420, damping: 28 }}
-          onClick={() => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
+          onClick={() => scrollToPosition(0)}
           className="fixed bottom-5 right-5 z-40 grid h-12 w-12 place-items-center rounded-full bg-navy text-white shadow-[var(--shadow-pop)] hover:bg-red sm:bottom-8 sm:right-8">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+          <Icon name="up" size={20} weight="bold" />
         </motion.button>
       )}
     </AnimatePresence>
@@ -60,7 +62,7 @@ export function ReadingProgress({ target = "article" }: { target?: string }) {
   useEffect(() => { ref.current = document.querySelector<HTMLElement>(target); }, [target]);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 90px", "end 60%"] });
   const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 26, restDelta: 0.001 });
-  return <motion.div aria-hidden style={{ scaleX }} className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-red to-navy" />;
+  return <motion.div aria-hidden style={{ scaleX }} className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-red" />;
 }
 
 /** "On this page" list with a marker that slides to the section being read. */

@@ -3,7 +3,7 @@ import { listTestimonials } from "@/lib/data";
 import { Container, EmptyState, PageHeader } from "@/components/ui";
 import { Avatar } from "@/components/Thumb";
 import { TestimonialForm } from "@/components/Forms";
-import { FadeIn, Stagger, StaggerItem } from "@/components/Motion";
+import { FadeIn } from "@/components/Motion";
 
 export const dynamic = "force-dynamic";
 
@@ -21,10 +21,9 @@ export default async function TestimonialsPage() {
         intro="Real experiences from students, researchers and academics in our community. Every story is shared with the person's permission." />
       <Container className="py-12">
         {items.length ? (
-          <Stagger className="columns-1 gap-6 md:columns-2 lg:columns-3 [&>*]:mb-6 [&>*]:break-inside-avoid">
+          <div className="reveal-stagger columns-1 gap-6 md:columns-2 lg:columns-3 [&>*]:mb-6 [&>*]:break-inside-avoid">
             {items.map((t) => (
-              <StaggerItem key={t.id}>
-                <figure className="rounded-2xl border border-line bg-surface p-6 shadow-[var(--shadow-card)]">
+                <figure key={t.id} className="rounded-xl border border-line bg-surface p-6">
                   <span aria-hidden className="font-serif text-5xl leading-none text-red">&ldquo;</span>
                   <blockquote className="-mt-3 leading-relaxed text-ink">{t.quote}</blockquote>
                   <figcaption className="mt-5 flex items-center gap-3">
@@ -32,9 +31,8 @@ export default async function TestimonialsPage() {
                     <span><span className="block font-semibold text-navy">{t.title}</span><span className="text-sm text-ink-3">{t.role}</span></span>
                   </figcaption>
                 </figure>
-              </StaggerItem>
             ))}
-          </Stagger>
+          </div>
         ) : <EmptyState title="No stories yet" body="Be the first to share yours below." />}
 
         <FadeIn inView className="mx-auto mt-16 max-w-3xl rounded-3xl border border-line bg-muted p-6 sm:p-10" >

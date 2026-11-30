@@ -12,6 +12,7 @@ import { Markdown } from "@/components/Markdown";
 import { ShareButtons } from "@/components/ShareButtons";
 import { CalendarButtons } from "@/components/CalendarButtons";
 import { deadlineCalItem } from "@/lib/cal-items";
+import { Icon } from "@/components/Icon";
 
 export const dynamic = "force-dynamic";
 
@@ -56,12 +57,12 @@ export default async function OpportunityPage({ params }: Props) {
           <article className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <StatusBadge deadline={o.deadline} />
-              {o.verified_on && <span className="rounded-full bg-ok/10 px-2.5 py-1 text-xs font-semibold text-ok">✓ Verified {formatDate(o.verified_on)}</span>}
+              {o.verified_on && <span className="inline-flex items-center gap-1 rounded-full bg-ok/10 px-2.5 py-1 text-xs font-semibold text-ok"><Icon name="check" size={14} weight="fill" />Verified {formatDate(o.verified_on)}</span>}
             </div>
             <h1 className="mt-4 text-4xl leading-tight sm:text-5xl">{o.title}</h1>
             <p className="mt-4 text-lg text-ink-2">{o.summary}</p>
             {o.official_url && !closed && (
-              <a href={o.official_url} target="_blank" rel="noopener noreferrer" className="btn btn-red mt-6 w-full sm:w-auto lg:hidden">Apply on official site ↗</a>
+              <a href={o.official_url} target="_blank" rel="noopener noreferrer" className="btn btn-red mt-6 w-full sm:w-auto lg:hidden">Apply on official site <Icon name="external" size={17} /></a>
             )}
 
             <dl className="mt-8 grid gap-x-8 gap-y-4 rounded-2xl border border-line bg-muted p-6 sm:grid-cols-2">
@@ -86,7 +87,7 @@ export default async function OpportunityPage({ params }: Props) {
               <p className="font-semibold">{deadlineText(o.deadline)}</p>
               {o.official_url && (closed
                 ? <p className="mt-4 rounded-xl bg-soft p-3 text-sm text-ink-2">This opportunity has closed. Check the official page for the next cycle.</p>
-                : <a href={o.official_url} target="_blank" rel="noopener noreferrer" className="btn btn-red mt-4 w-full">Apply on official site ↗</a>)}
+                : <a href={o.official_url} target="_blank" rel="noopener noreferrer" className="btn btn-red mt-4 w-full">Apply on official site <Icon name="external" size={17} /></a>)}
               {o.official_url && <a href={o.official_url} target="_blank" rel="noopener noreferrer" className="mt-3 block text-center text-sm text-navy underline">View official page</a>}
               {o.deadline && !closed && (
                 <div className="mt-5 border-t border-line pt-5">

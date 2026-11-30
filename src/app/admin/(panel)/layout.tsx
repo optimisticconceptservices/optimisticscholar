@@ -3,6 +3,7 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { queryOne } from "@/lib/db";
 import { logout } from "../actions";
+import { Icon } from "@/components/Icon";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -41,7 +42,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           </ul>
         </nav>
         <div className="flex gap-1 px-3 pb-3 md:block md:space-y-1 md:pt-6">
-          <a href="/" target="_blank" className="block rounded-lg px-3 py-2 text-sm hover:bg-white/10 hover:text-white">View site ↗</a>
+          <a href="/" target="_blank" className="block rounded-lg px-3 py-2 text-sm hover:bg-white/10 hover:text-white">View site <Icon name="external" size={14} className="inline" /></a>
           <form action={logout}><button className="w-full rounded-lg px-3 py-2 text-left text-sm hover:bg-white/10 hover:text-white">Sign out</button></form>
         </div>
       </aside>

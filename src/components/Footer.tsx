@@ -3,8 +3,8 @@ import { Logo } from "./Header";
 import { Icon } from "./Icon";
 
 const COLUMNS: { title: string; links: [string, string][] }[] = [
-  { title: "Quick Links", links: [["/", "Home"], ["/opportunities", "Opportunities"], ["/articles", "Research & Knowledge"], ["/events", "Events"], ["/about", "About Us"]] },
-  { title: "Resources", links: [["/opportunities?type=scholarship", "Scholarships"], ["/opportunities?type=grant", "Research Grants"], ["/opportunities?type=job", "Academic Careers"], ["/articles?category=guides", "Learning Resources"], ["/about#how-we-verify", "How We Verify"]] },
+  { title: "Quick Links", links: [["/", "Home"], ["/opportunities", "Opportunities"], ["/research", "Research"], ["/knowledge", "Knowledge"], ["/learning", "Learning"], ["/events", "Events"], ["/about", "About Us"]] },
+  { title: "Resources", links: [["/opportunities?type=scholarship", "Scholarships"], ["/opportunities?type=grant", "Research Grants"], ["/opportunities?type=job", "Academic Careers"], ["/articles", "All Guides & Research"], ["/about#how-we-verify", "How We Verify"]] },
   { title: "Support", links: [["/contact", "Contact Us"], ["/contact?topic=partnership", "Advertise & Partner"], ["/submit", "Submit Content"], ["/newsletter", "Newsletter"], ["/testimonials", "Scholar Stories"], ["/privacy", "Privacy Policy"], ["/terms", "Terms of Use"], ["/disclaimer", "Disclaimer"], ["/feed.xml", "RSS Feed"]] },
 ];
 

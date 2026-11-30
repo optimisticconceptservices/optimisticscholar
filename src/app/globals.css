@@ -116,3 +116,27 @@ html[data-scrolled] .site-header { box-shadow: 0 8px 30px rgba(7, 27, 103, 0.08)
 .dark .hover\:bg-navy:hover, .dark .btn-navy:hover { background-color: #1a3380; }
 .dark .prose-os a { color: #c9d5ff; }
 .dark ::selection { background: #e51b2366; }
+
+/* Placeholder for items without a photo: faint dot texture behind a two-tone icon. */
+.thumb-placeholder::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: radial-gradient(color-mix(in srgb, var(--color-navy) 14%, transparent) 1px, transparent 1px);
+  background-size: 14px 14px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+}
+.dark .thumb-placeholder::before { background-image: radial-gradient(rgb(201 213 255 / 0.12) 1px, transparent 1px); }
+.dark .thumb-placeholder .text-navy\/70 { color: rgb(201 213 255 / 0.75); }
+
+/* ── Page transitions (native View Transitions, driven by <ViewTransition> in the site template) ── */
+/* The page as a whole stays put; only the main content animates. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+/* Keep the header above the moving content and perfectly still. */
+.site-header { view-transition-name: site-header; }
+::view-transition-group(site-header) { animation: none; z-index: 10; }
+::view-transition-old(.page-out) { animation: 160ms cubic-bezier(0.4, 0, 1, 1) both vt-out; }
+::view-transition-new(.page-in) { animation: 380ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both vt-in; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

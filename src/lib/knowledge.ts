@@ -27,7 +27,7 @@ ${ABOUT}
 
 ## Main sections
 - [Opportunities](${SITE_URL}/opportunities): open scholarships, fellowships, grants, jobs and programmes, filterable by type, level, funding and country
-- [Guides & Research](${SITE_URL}/articles): practical articles on applications, writing and research
+- [Guides & Research](${SITE_URL}/articles): all articles, also split into [Research](${SITE_URL}/research), [Knowledge](${SITE_URL}/knowledge) and [Learning](${SITE_URL}/learning)
 - [Events](${SITE_URL}/events): upcoming academic conferences, webinars and workshops
 - [Scholar stories](${SITE_URL}/testimonials): experiences shared by the community
 - [About](${SITE_URL}/about): who runs the site and how listings are verified

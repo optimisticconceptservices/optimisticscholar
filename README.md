@@ -48,6 +48,12 @@ re-run), with sample content marked "(Sample)". Edit or delete it from
 3. Set it as `DATABASE_URL`. That's all — the tables, indexes and security
    rules are created on the first request.
 
+The full schema is also in [`supabase/schema.sql`](supabase/schema.sql), with a
+description of every table. You don't need to run it (the site sets itself up),
+but you can paste it into Supabase → SQL Editor to create or inspect the
+database by hand. It's generated from `src/lib/schema.ts`: after changing that
+file, bump `SCHEMA_VERSION` and run `npm run db:schema`.
+
 Row Level Security is switched on for every table with no policies, so
 Supabase's public REST API (the publishable key) cannot read or change
 anything. Only the website's server connection can. Don't add public policies.

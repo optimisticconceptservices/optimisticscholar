@@ -25,10 +25,43 @@ export const FUNDING = {
 } as const;
 
 export const ARTICLE_CATEGORIES = {
-  guides: "Guides",
+  guides: "Learning",
   research: "Research",
   knowledge: "Knowledge",
 } as const;
+
+/**
+ * The three article sections. They share one articles table (each article has a
+ * category, like WordPress categories) but each has its own page and identity.
+ */
+export const ARTICLE_SECTIONS = {
+  research: {
+    path: "/research", category: "research", name: "Research",
+    kicker: "Research & Publishing",
+    title: "Research that gets funded, published and read",
+    intro: "Proposals, methods, peer review and publishing — practical help for every stage of a research project.",
+    topics: ["Research proposals", "Methodology", "Literature reviews", "Getting published"],
+  },
+  knowledge: {
+    path: "/knowledge", category: "knowledge", name: "Knowledge",
+    kicker: "Knowledge Hub",
+    title: "Understand how higher education really works",
+    intro: "Clear explainers on funding systems, universities, visas and academic life around the world.",
+    topics: ["Funding systems", "Study abroad", "Academic careers", "Research policy"],
+  },
+  learning: {
+    path: "/learning", category: "guides", name: "Learning",
+    kicker: "Learning & Guides",
+    title: "Step-by-step guides to winning opportunities",
+    intro: "From personal statements to interviews: how to prepare strong applications for scholarships, fellowships and jobs.",
+    topics: ["Personal statements", "CVs & cover letters", "Interviews", "Recommendation letters"],
+  },
+} as const;
+
+export type SectionKey = keyof typeof ARTICLE_SECTIONS;
+
+export const sectionForCategory = (category: string) =>
+  Object.values(ARTICLE_SECTIONS).find((s) => s.category === category) ?? ARTICLE_SECTIONS.learning;
 
 export const EVENT_KINDS = {
   webinar: "Webinar",

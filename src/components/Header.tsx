@@ -22,9 +22,9 @@ const NAV: NavItem[] = [
       { label: "All opportunities", href: "/opportunities" },
     ],
   },
-  { label: "Research", href: "/articles?category=research" },
-  { label: "Knowledge", href: "/articles?category=knowledge" },
-  { label: "Learning", href: "/articles?category=guides" },
+  { label: "Research", href: "/research" },
+  { label: "Knowledge", href: "/knowledge" },
+  { label: "Learning", href: "/learning" },
   { label: "Events", href: "/events" },
   {
     label: "About", href: "/about", children: [
@@ -34,9 +34,9 @@ const NAV: NavItem[] = [
       { label: "Suggest an opportunity", href: "/submit" },
       { label: "Newsletter", href: "/newsletter" },
       { label: "Partnerships", href: "/contact?topic=partnership" },
-      { label: "Contact", href: "/contact" },
     ],
   },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function Logo({ light = false }: { light?: boolean }) {
@@ -124,7 +124,7 @@ export function Header() {
             className="grid h-11 w-11 place-items-center rounded-full border border-line text-navy hover:border-navy/40 hover:bg-soft">
             <Icon name="search" />
           </Link>
-          <Link href="/opportunities" className="btn btn-red btn-sm hidden h-10 md:inline-flex">
+          <Link href="/opportunities" className="btn btn-red btn-sm hidden h-10 md:inline-flex xl:hidden 2xl:inline-flex">
             Explore Opportunities <Icon name="arrow" size={16} />
           </Link>
           <button type="button" onClick={() => setMobile((v) => !v)} aria-expanded={mobile} aria-controls="mobile-nav"

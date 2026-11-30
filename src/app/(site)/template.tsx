@@ -1,12 +1,18 @@
-import { PageTransition } from "@/components/Motion";
+import { ViewTransition } from "react";
 import { RevealScan } from "@/components/SiteEffects";
 
-/** Re-mounts on every page change, so each new page glides in and its sections reveal on scroll. */
+/**
+ * Re-mounts on every page change. The browser's native View Transitions animate
+ * the old page out and the new one in (see "Page transitions" in globals.css);
+ * the header and footer stay still. Browsers without support simply swap pages.
+ */
 export default function Template({ children }: { children: React.ReactNode }) {
   return (
-    <PageTransition>
-      {children}
-      <RevealScan />
-    </PageTransition>
+    <ViewTransition enter="page-in" exit="page-out" default="none">
+      <div>
+        {children}
+        <RevealScan />
+      </div>
+    </ViewTransition>
   );
 }

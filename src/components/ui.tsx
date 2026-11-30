@@ -18,7 +18,7 @@ export function Kicker({ children }: { children: ReactNode }) {
 
 export function PageHeader({ kicker, title, intro, crumbs }: { kicker?: string; title: string; intro?: string; crumbs?: { href: string; label: string }[] }) {
   return (
-    <section className="border-b border-line bg-gradient-to-b from-surface to-soft">
+    <section className="border-b border-line bg-soft">
       <Container className="py-12 sm:py-16">
         {crumbs && <Breadcrumbs items={crumbs} />}
         {kicker && <Kicker>{kicker}</Kicker>}
@@ -82,7 +82,7 @@ export function Tag({ children }: { children: ReactNode }) {
 
 export function OpportunityCard({ o }: { o: Opportunity }) {
   return (
-    <article className="group relative flex h-full flex-col rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)] transition hover:-translate-y-0.5 hover:border-navy/30 hover:shadow-[var(--shadow-pop)]">
+    <article className="group relative flex h-full flex-col rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)] transition-colors hover:border-navy/30">
       <div className="flex flex-wrap items-center gap-2">
         <StatusBadge deadline={o.deadline} />
         <span className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-3">{label(OPPORTUNITY_TYPES, o.type)}</span>

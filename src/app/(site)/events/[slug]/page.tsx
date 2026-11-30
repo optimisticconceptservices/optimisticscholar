@@ -9,6 +9,7 @@ import { Markdown } from "@/components/Markdown";
 import { ShareButtons } from "@/components/ShareButtons";
 import { CalendarButtons } from "@/components/CalendarButtons";
 import { eventCalItem } from "@/lib/cal-items";
+import { Icon } from "@/components/Icon";
 
 export const dynamic = "force-dynamic";
 
@@ -61,7 +62,7 @@ export default async function EventPage({ params }: Props) {
               ))}
               {ended
                 ? <p className="rounded-xl bg-soft p-3 text-sm text-ink-2">This event has ended.</p>
-                : e.registration_url && <a href={e.registration_url} target="_blank" rel="noopener noreferrer" className="btn btn-red w-full">Register ↗</a>}
+                : e.registration_url && <a href={e.registration_url} target="_blank" rel="noopener noreferrer" className="btn btn-red w-full">Register <Icon name="external" size={17} /></a>}
               {!ended && <div className="border-t border-line pt-4"><CalendarButtons item={eventCalItem(e)} icsHref={`/events/${e.slug}/calendar.ics`} /></div>}
               <div className="border-t border-line pt-4"><ShareButtons path={`/events/${e.slug}`} title={e.title} label="Share" compact /></div>
             </dl>

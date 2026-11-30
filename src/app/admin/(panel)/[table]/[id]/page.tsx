@@ -5,6 +5,7 @@ import { queryOne } from "@/lib/db";
 import { getResource } from "@/lib/resources";
 import { ItemForm } from "../ItemForm";
 import { SITE_URL } from "@/lib/format";
+import { Icon } from "@/components/Icon";
 
 type Props = { params: Promise<{ table: string; id: string }>; searchParams: Promise<{ saved?: string }> };
 
@@ -28,7 +29,7 @@ export default async function EditPage({ params, searchParams }: Props) {
 
   return (
     <>
-      <Link href={`/admin/${res.key}`} className="text-sm text-navy hover:underline">← {res.plural}</Link>
+      <Link href={`/admin/${res.key}`} className="inline-flex items-center gap-1.5 text-sm text-navy hover:underline"><Icon name="back" size={15} />{res.plural}</Link>
       <h1 className="mt-2 text-3xl">{itemId ? `Edit ${res.singular}` : `New ${res.singular}`}</h1>
       <ItemForm res={res} id={itemId} initial={initial} saved={Boolean((await searchParams).saved)} siteUrl={SITE_URL} />
     </>

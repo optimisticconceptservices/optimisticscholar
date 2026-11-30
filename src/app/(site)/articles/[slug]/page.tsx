@@ -5,13 +5,14 @@ import { itemMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getArticle, relatedArticles } from "@/lib/data";
-import { ARTICLE_CATEGORIES, label } from "@/lib/labels";
+import { ARTICLE_CATEGORIES, label, sectionForCategory } from "@/lib/labels";
 import { formatDate, readingMinutes, SITE_NAME, SITE_URL } from "@/lib/format";
 import { Breadcrumbs, Container } from "@/components/ui";
 import { Markdown } from "@/components/Markdown";
 import { NewsletterForm } from "@/components/Forms";
 import { ShareButtons } from "@/components/ShareButtons";
 import { ReadingProgress, TableOfContents } from "@/components/SiteEffects";
+import { Icon } from "@/components/Icon";
 
 export const dynamic = "force-dynamic";
 
@@ -45,7 +46,7 @@ export default async function ArticlePage({ params }: Props) {
       <ReadingProgress target="#article-body" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Container className="py-10">
-        <Breadcrumbs items={[{ href: "/articles", label: "Guides & Research" }, { href: `/articles?category=${a.category}`, label: label(ARTICLE_CATEGORIES, a.category) }]} />
+        <Breadcrumbs items={[{ href: sectionForCategory(a.category).path, label: sectionForCategory(a.category).kicker }]} />
         <div className="grid gap-12 lg:grid-cols-[1fr_260px]">
           <article id="article-body" className="min-w-0 max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-red">{label(ARTICLE_CATEGORIES, a.category)}</p>
@@ -88,7 +89,7 @@ export default async function ArticlePage({ params }: Props) {
               <div className="rounded-2xl border border-line p-5">
                 <ShareButtons path={path} title={a.title} label="Share" compact />
               </div>
-              <Link href="/articles" className="block px-1 text-sm font-semibold text-navy hover:underline">← All articles</Link>
+              <Link href="/articles" className="flex items-center gap-1.5 px-1 text-sm font-semibold text-navy hover:underline"><Icon name="back" size={15} />All articles</Link>
             </div>
           </aside>
         </div>
@@ -98,7 +99,7 @@ export default async function ArticlePage({ params }: Props) {
             <h2 className="mb-6 text-2xl">Keep reading</h2>
             <div className="reveal-stagger grid gap-5 md:grid-cols-3">
               {related.map((r) => (
-                <article key={r.id} className="relative flex flex-col rounded-2xl border border-line bg-surface p-6 shadow-[var(--shadow-card)] transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-pop)]">
+                <article key={r.id} className="relative flex flex-col rounded-2xl border border-line bg-surface p-6 shadow-[var(--shadow-card)] transition-colors hover:border-navy/30">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-red">{label(ARTICLE_CATEGORIES, r.category)}</p>
                   <h3 className="mt-2 text-lg leading-snug"><Link href={`/articles/${r.slug}`} className="after:absolute after:inset-0">{r.title}</Link></h3>
                   <p className="mt-2 line-clamp-2 text-sm text-ink-2">{r.excerpt}</p>

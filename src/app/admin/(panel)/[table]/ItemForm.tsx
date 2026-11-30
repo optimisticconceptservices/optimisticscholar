@@ -5,6 +5,7 @@ import type { Field, Resource } from "@/lib/resources";
 import { Markdown } from "@/components/Markdown";
 import { deleteItem, saveItem, type SaveState } from "../../actions";
 import { SeoPanel } from "./SeoPanel";
+import { Icon } from "@/components/Icon";
 
 type Values = Record<string, string | number | null>;
 
@@ -63,7 +64,7 @@ export function ItemForm({ res, id, initial, saved, siteUrl }: { res: Resource; 
 
       <div className="sticky bottom-0 z-10 -mx-4 mt-6 flex flex-wrap items-center gap-3 border-t border-line bg-soft/95 px-4 py-4 backdrop-blur sm:-mx-8 sm:px-8">
         <button type="submit" disabled={pending} className="btn btn-navy">{pending ? "Saving…" : "Save"}</button>
-        {id && initial.published && res.publicPath ? <a href={`${res.publicPath}/${initial.slug}`} target="_blank" className="btn btn-outline">View on site ↗</a> : null}
+        {id && initial.published && res.publicPath ? <a href={`${res.publicPath}/${initial.slug}`} target="_blank" className="btn btn-outline">View on site <Icon name="external" size={16} /></a> : null}
         {dirty && <span className="text-sm text-ink-3">Unsaved changes</span>}
         {id && (
           <button type="submit" formAction={deleteItem.bind(null, res.key, id)} formNoValidate
@@ -84,7 +85,7 @@ const TOOLS: { label: string; title: string; wrap?: [string, string]; line?: str
   { label: "I", title: "Italic", wrap: ["*", "*"] },
   { label: "Link", title: "Link", wrap: ["[", "](https://)"] },
   { label: "Image", title: "Image (paste an https:// image link)", insert: "\n![Describe the image](https://)\n" },
-  { label: "• List", title: "Bullet list", line: "- " },
+  { label: "Bullets", title: "Bullet list", line: "- " },
   { label: "1. List", title: "Numbered list", line: "1. " },
   { label: "Quote", title: "Highlighted note", line: "> " },
   { label: "—", title: "Divider", insert: "\n---\n" },
