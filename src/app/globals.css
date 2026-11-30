@@ -1,0 +1,118 @@
+@import "tailwindcss" source(none);
+@source "../";
+
+/* Dark mode follows a `dark` class on <html> (set before paint by the script in the root layout). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-navy: #071b67;
+  --color-navy-dark: #06133f;
+  --color-red: #e51b23;
+  --color-red-dark: #c8141b;
+  --color-surface: #ffffff;
+  --color-soft: #f3f6fc;
+  --color-muted: #f8fafd;
+  --color-ink: #142348;
+  --color-ink-2: #52617c;
+  --color-ink-3: #5f6e8a;
+  --color-line: #e3e8f2;
+  --color-ok: #127350;
+  --color-warn: #8f5806;
+  --color-bad: #b32c2c;
+
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --shadow-card: 0 4px 18px rgba(7, 27, 103, 0.06);
+  --shadow-pop: 0 12px 40px rgba(7, 27, 103, 0.14);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-surface font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-serif text-navy; letter-spacing: -0.01em; }
+  :focus-visible { outline: 3px solid var(--color-red); outline-offset: 2px; }
+  ::selection { background: #e51b2333; }
+  .dark h1, .dark h2, .dark h3 { color: #eef2ff; }
+  html { color-scheme: light; }
+  html.dark { color-scheme: dark; }
+}
+
+@layer components {
+/* Article / opportunity body text */
+.prose-os { @apply max-w-none text-[1.05rem] leading-[1.75] text-ink; }
+.prose-os > * + * { margin-top: 1.1em; }
+.prose-os h2 { @apply mt-10 text-2xl sm:text-[1.7rem]; scroll-margin-top: 100px; }
+.prose-os h3 { @apply mt-8 text-xl; scroll-margin-top: 100px; }
+.prose-os ul { @apply list-disc pl-6; }
+.prose-os ol { @apply list-decimal pl-6; }
+.prose-os li + li { margin-top: 0.35em; }
+.prose-os a { @apply font-medium text-navy underline decoration-red/50 underline-offset-2 hover:decoration-red; }
+.prose-os blockquote { @apply rounded-xl border-l-4 border-red bg-soft px-5 py-4 text-ink-2; }
+.prose-os strong { @apply font-semibold text-ink; }
+
+.skip-link { @apply sr-only; }
+.skip-link:focus { @apply not-sr-only fixed left-4 top-4 z-[100] rounded-lg bg-navy px-4 py-2 text-white; }
+
+/* Form controls shared by public forms and the admin */
+.field { @apply block w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-[0.95rem] text-ink placeholder:text-ink-3 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15; }
+.label { @apply mb-1.5 block text-sm font-semibold text-ink; }
+
+.btn { @apply inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 text-[0.95rem] font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50; }
+.btn-red { @apply bg-red text-white shadow-sm hover:bg-red-dark; }
+.btn-navy { @apply bg-navy text-white shadow-sm hover:bg-navy-dark; }
+.btn-outline { @apply border border-navy/25 bg-surface text-navy hover:border-navy hover:bg-soft; }
+.btn-sm { @apply min-h-9 px-4 text-sm; }
+}
+
+/* ── Motion ──────────────────────────────────────────────────── */
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+
+/* Sections fade up as they scroll into view (only when JS is on, so nothing is ever hidden without it). */
+.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.js .reveal[data-in] { opacity: 1; transform: none; }
+.js .reveal-stagger > * { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.js .reveal-stagger[data-in] > * { opacity: 1; transform: none; }
+.reveal-stagger > *:nth-child(2) { transition-delay: 70ms; }
+.reveal-stagger > *:nth-child(3) { transition-delay: 140ms; }
+.reveal-stagger > *:nth-child(4) { transition-delay: 210ms; }
+.reveal-stagger > *:nth-child(5) { transition-delay: 280ms; }
+.reveal-stagger > *:nth-child(6) { transition-delay: 350ms; }
+.reveal-stagger > *:nth-child(n+7) { transition-delay: 420ms; }
+
+html[data-scrolled] .site-header { box-shadow: 0 8px 30px rgba(7, 27, 103, 0.08); }
+
+.skeleton { border-radius: 0.6rem; background: linear-gradient(90deg, var(--color-soft) 25%, var(--color-line) 50%, var(--color-soft) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .js .reveal, .js .reveal-stagger > * { opacity: 1; transform: none; }
+}
+
+/* ── Dark theme ─────────────────────────────────────────────── */
+.dark {
+  --color-surface: #0b1328;
+  --color-soft: #0f1a35;
+  --color-muted: #111d3a;
+  --color-ink: #e4e9f5;
+  --color-ink-2: #b3bdd4;
+  --color-ink-3: #94a1bd;
+  --color-line: #243155;
+  --color-ok: #4fcf9f;
+  --color-warn: #f2b45c;
+  --color-bad: #ff8a8a;
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.35);
+  --shadow-pop: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+/* Navy is the brand's text colour on white; on a dark page it becomes a soft light blue. */
+.dark .text-navy { color: #c9d5ff; }
+.dark .btn-outline { border-color: rgb(201 213 255 / 0.3); }
+.dark .btn-outline:hover { border-color: #c9d5ff; }
+.dark .bg-navy { background-color: #13265f; }
+.dark .hover\:bg-navy:hover, .dark .btn-navy:hover { background-color: #1a3380; }
+.dark .prose-os a { color: #c9d5ff; }
+.dark ::selection { background: #e51b2366; }

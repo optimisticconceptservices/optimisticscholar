@@ -1,0 +1,114 @@
+import type { Metadata } from "next";
+import { AdSlot } from "@/components/AdSlot";
+import { AD_SLOTS } from "@/lib/ads";
+import { itemMetadata } from "@/lib/seo";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getArticle, relatedArticles } from "@/lib/data";
+import { ARTICLE_CATEGORIES, label } from "@/lib/labels";
+import { formatDate, readingMinutes, SITE_NAME, SITE_URL } from "@/lib/format";
+import { Breadcrumbs, Container } from "@/components/ui";
+import { Markdown } from "@/components/Markdown";
+import { NewsletterForm } from "@/components/Forms";
+import { ShareButtons } from "@/components/ShareButtons";
+import { ReadingProgress, TableOfContents } from "@/components/SiteEffects";
+
+export const dynamic = "force-dynamic";
+
+type Props = { params: Promise<{ slug: string }> };
+
+const headingId = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const a = await getArticle((await params).slug);
+  if (!a) return { title: "Not found" };
+  return itemMetadata(a, { path: `/articles/${a.slug}`, description: a.excerpt, publishedTime: a.published_on, authors: [a.author || SITE_NAME] });
+}
+
+export default async function ArticlePage({ params }: Props) {
+  const a = await getArticle((await params).slug);
+  if (!a) notFound();
+  const related = await relatedArticles(a);
+  const headings = [...a.body.matchAll(/^##\s+(.+)$/gm)].map((m) => ({ text: m[1]!.trim(), id: headingId(m[1]!.trim()) }));
+  const minutes = readingMinutes(a.body);
+  const path = `/articles/${a.slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.excerpt,
+    datePublished: a.published_on, dateModified: a.updated_at.slice(0, 10),
+    author: { "@type": "Organization", name: a.author || SITE_NAME },
+    publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` } },
+    mainEntityOfPage: `${SITE_URL}${path}`,
+  };
+
+  return (
+    <>
+      <ReadingProgress target="#article-body" />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <Container className="py-10">
+        <Breadcrumbs items={[{ href: "/articles", label: "Guides & Research" }, { href: `/articles?category=${a.category}`, label: label(ARTICLE_CATEGORIES, a.category) }]} />
+        <div className="grid gap-12 lg:grid-cols-[1fr_260px]">
+          <article id="article-body" className="min-w-0 max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-red">{label(ARTICLE_CATEGORIES, a.category)}</p>
+            <h1 className="mt-3 text-4xl leading-tight sm:text-5xl">{a.title}</h1>
+            <p className="mt-4 text-lg text-ink-2">{a.excerpt}</p>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
+              <p className="text-sm text-ink-3">
+                By <span className="font-medium text-ink">{a.author}</span>
+                {a.published_on && <> · <time dateTime={a.published_on}>{formatDate(a.published_on)}</time></>}
+                {" · "}{minutes} min read
+              </p>
+              <ShareButtons path={path} title={a.title} label="" compact />
+            </div>
+            {a.image_url && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={a.image_url} alt="" className="mt-8 aspect-[16/9] w-full rounded-2xl border border-line object-cover" />
+            )}
+            <div className="mt-8"><Markdown source={a.body} /></div>
+
+            <AdSlot slot={AD_SLOTS.inArticle} />
+            <div className="mt-12 rounded-2xl border border-line p-6">
+              <p className="font-serif text-xl text-navy">Found this useful? Pass it on.</p>
+              <p className="mt-1 text-sm text-ink-2">Someone in your group chat might be looking for exactly this.</p>
+              <div className="mt-4"><ShareButtons path={path} title={a.title} label="" /></div>
+            </div>
+
+            <div className="reveal mt-8 rounded-2xl border border-line bg-muted p-6">
+              <p className="font-serif text-xl text-navy">Get new guides by email</p>
+              <div className="mt-4"><NewsletterForm /></div>
+            </div>
+          </article>
+          <aside className="hidden lg:block">
+            <div className="sticky top-24 space-y-6">
+              {headings.length > 1 && (
+                <nav aria-label="On this page" className="rounded-2xl border border-line p-5 text-sm">
+                  <p className="mb-3 font-semibold text-navy">On this page</p>
+                  <TableOfContents items={headings} />
+                </nav>
+              )}
+              <div className="rounded-2xl border border-line p-5">
+                <ShareButtons path={path} title={a.title} label="Share" compact />
+              </div>
+              <Link href="/articles" className="block px-1 text-sm font-semibold text-navy hover:underline">← All articles</Link>
+            </div>
+          </aside>
+        </div>
+
+        {related.length > 0 && (
+          <section className="reveal mt-16 border-t border-line pt-10">
+            <h2 className="mb-6 text-2xl">Keep reading</h2>
+            <div className="reveal-stagger grid gap-5 md:grid-cols-3">
+              {related.map((r) => (
+                <article key={r.id} className="relative flex flex-col rounded-2xl border border-line bg-surface p-6 shadow-[var(--shadow-card)] transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-pop)]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-red">{label(ARTICLE_CATEGORIES, r.category)}</p>
+                  <h3 className="mt-2 text-lg leading-snug"><Link href={`/articles/${r.slug}`} className="after:absolute after:inset-0">{r.title}</Link></h3>
+                  <p className="mt-2 line-clamp-2 text-sm text-ink-2">{r.excerpt}</p>
+                  <p className="mt-auto pt-4 text-xs text-ink-3">{readingMinutes(r.body)} min read</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+      </Container>
+    </>
+  );
+}
