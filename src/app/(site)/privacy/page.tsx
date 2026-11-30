@@ -32,6 +32,7 @@ Optimistic Scholar is run by Optimistic Concept Services ("we", "us"). This poli
 - **Contact form:** your name, email address and message, so we can reply.
 - **Suggestions and stories:** when you suggest an opportunity or share your story, the details you enter plus your name and email. If we publish your story, only your name, role and story are shown — never your email.
 - **Basic technical data:** our hosting provider keeps short-lived server logs (such as IP address and browser type) to keep the site secure.
+- **Page speed:** anonymous measurements of how fast pages load (Vercel Speed Insights). No cookies are used and you cannot be identified from them.
 
 We do not sell your personal data.
 
