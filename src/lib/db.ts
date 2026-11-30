@@ -45,6 +45,18 @@ export function toPg(sql: string) {
 const shared = globalThis as unknown as { __osDb?: { driver: Promise<Driver> | null; ready: Promise<void> | null } };
 const state = (shared.__osDb ??= { driver: null, ready: null });
 
+/**
+ * Passwords often contain characters like # / ? @ that break a connection URL.
+ * Re-encode the password part so a password pasted as-is still works.
+ */
+export function safeDbUrl(url: string) {
+  const m = /^(postgres(?:ql)?:\/\/)([^:/@]+):(.*)@([^@]+)$/i.exec(url);
+  if (!m) return url;
+  let raw = m[3]!;
+  try { raw = decodeURIComponent(raw); } catch { /* already raw */ }
+  return `${m[1]}${m[2]}:${encodeURIComponent(raw)}@${m[4]}`;
+}
+
 async function connect(): Promise<Driver> {
   const url = (process.env.DATABASE_URL || "").trim();
 
@@ -54,7 +66,7 @@ async function connect(): Promise<Driver> {
     }
     const { default: postgres } = await import("postgres");
     const local = /@(localhost|127\.0\.0\.1)[:/]/.test(url);
-    const sql = postgres(url, {
+    const sql = postgres(safeDbUrl(url), {
       prepare: false,                       // required by Supabase's connection pooler (Supavisor, transaction mode)
       max: process.env.VERCEL ? 1 : 5,      // serverless: one connection per function instance
       idle_timeout: 20,
