@@ -10,9 +10,9 @@ export const dynamic = "force-dynamic";
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
   await requireAdmin();
   const badges = await queryOne<{ unread: number; subs: number; stories: number }>(`SELECT
-    (SELECT COUNT(*) FROM messages WHERE is_read = 0) AS unread,
-    (SELECT COUNT(*) FROM submissions WHERE status = 'new') AS subs,
-    (SELECT COUNT(*) FROM testimonials WHERE submitted = 1 AND published = 0) AS stories`);
+    (SELECT COUNT(*)::int FROM messages WHERE is_read = 0) AS unread,
+    (SELECT COUNT(*)::int FROM submissions WHERE status = 'new') AS subs,
+    (SELECT COUNT(*)::int FROM testimonials WHERE submitted = 1 AND published = 0) AS stories`);
   const NAV: [string, string, number?][] = [
     ["/admin", "Dashboard"],
     ["/admin/opportunities", "Opportunities"],

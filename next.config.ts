@@ -24,7 +24,7 @@ const csp = [
 
 const config: NextConfig = {
   poweredByHeader: false,
-  serverExternalPackages: ["@libsql/client", "libsql"],
+  serverExternalPackages: ["postgres", "@electric-sql/pglite"],
   async headers() {
     return [
       {

@@ -8,15 +8,15 @@ export default async function Dashboard() {
   const today = new Date().toISOString().slice(0, 10);
   const [counts, soon, stale, messages] = await Promise.all([
     query<{ k: string; n: number }>(`
-      SELECT 'opportunities' AS k, COUNT(*) AS n FROM opportunities WHERE published = 1 AND (deadline IS NULL OR deadline >= ?1)
-      UNION ALL SELECT 'drafts', (SELECT COUNT(*) FROM opportunities WHERE published = 0) + (SELECT COUNT(*) FROM articles WHERE published = 0) + (SELECT COUNT(*) FROM events WHERE published = 0)
-      UNION ALL SELECT 'articles', COUNT(*) FROM articles WHERE published = 1
-      UNION ALL SELECT 'events', COUNT(*) FROM events WHERE published = 1 AND starts_at >= ?1
-      UNION ALL SELECT 'subscribers', COUNT(*) FROM subscribers`, [today]),
+      SELECT 'opportunities' AS k, COUNT(*)::int AS n FROM opportunities WHERE published = 1 AND (deadline IS NULL OR deadline >= ?1)
+      UNION ALL SELECT 'drafts', ((SELECT COUNT(*)::int FROM opportunities WHERE published = 0) + (SELECT COUNT(*)::int FROM articles WHERE published = 0) + (SELECT COUNT(*)::int FROM events WHERE published = 0))::int
+      UNION ALL SELECT 'articles', COUNT(*)::int FROM articles WHERE published = 1
+      UNION ALL SELECT 'events', COUNT(*)::int FROM events WHERE published = 1 AND starts_at >= ?1
+      UNION ALL SELECT 'subscribers', COUNT(*)::int FROM subscribers`, [today]),
     query<{ id: number; title: string; deadline: string }>(
       "SELECT id, title, deadline FROM opportunities WHERE published = 1 AND deadline >= ? ORDER BY deadline LIMIT 5", [today]),
     query<{ id: number; title: string; verified_on: string | null }>(
-      "SELECT id, title, verified_on FROM opportunities WHERE published = 1 AND (deadline IS NULL OR deadline >= ?) AND (verified_on IS NULL OR verified_on < date(?, '-90 days')) ORDER BY verified_on LIMIT 5", [today, today]),
+      "SELECT id, title, verified_on FROM opportunities WHERE published = 1 AND (deadline IS NULL OR deadline >= ?) AND (verified_on IS NULL OR verified_on < to_char(?::date - 90, 'YYYY-MM-DD')) ORDER BY verified_on LIMIT 5", [today, today]),
     query<{ id: number; name: string; topic: string; created_at: string }>(
       "SELECT id, name, topic, created_at FROM messages WHERE is_read = 0 ORDER BY created_at DESC LIMIT 5"),
   ]);

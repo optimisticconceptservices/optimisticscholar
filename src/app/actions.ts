@@ -18,8 +18,8 @@ export async function subscribe(_: FormState, fd: FormData): Promise<FormState> 
   const name = str(fd, "name").slice(0, 80);
   const interests = fd.getAll("interests").map(String).filter((t) => t in NEWSLETTER_TOPICS).join(",");
   await run(`INSERT INTO subscribers (email, name, interests) VALUES (?, ?, ?)
-    ON CONFLICT(email) DO UPDATE SET name = CASE WHEN excluded.name != '' THEN excluded.name ELSE name END,
-      interests = CASE WHEN excluded.interests != '' THEN excluded.interests ELSE interests END`, [email, name, interests]);
+    ON CONFLICT(email) DO UPDATE SET name = CASE WHEN excluded.name != '' THEN excluded.name ELSE subscribers.name END,
+      interests = CASE WHEN excluded.interests != '' THEN excluded.interests ELSE subscribers.interests END`, [email, name, interests]);
   // Same answer whether or not the address was already on the list.
   return { ok: true, message: "Thanks — you're subscribed." };
 }

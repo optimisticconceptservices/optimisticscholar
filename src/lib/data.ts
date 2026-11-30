@@ -1,6 +1,5 @@
 import "server-only";
-import type { InValue } from "@libsql/client";
-import { query, queryOne } from "./db";
+import { query, queryOne, type SqlValue } from "./db";
 
 export interface Seo { seo_title: string; seo_description: string; focus_keyword: string; noindex: number }
 export type Opportunity = {
@@ -29,14 +28,14 @@ export interface OpportunityFilters {
 
 export async function listOpportunities(f: OpportunityFilters = {}) {
   const where = ["published = 1"];
-  const args: InValue[] = [];
+  const args: SqlValue[] = [];
   if (f.show !== "all") { where.push("(deadline IS NULL OR deadline >= ?)"); args.push(today()); }
   if (f.type) { where.push("type = ?"); args.push(f.type); }
   if (f.level) { where.push("(level = ? OR level = 'any')"); args.push(f.level); }
   if (f.funding) { where.push("funding = ?"); args.push(f.funding); }
-  if (f.country) { where.push("country LIKE ?"); args.push(`%${f.country}%`); }
+  if (f.country) { where.push("country ILIKE ?"); args.push(`%${f.country}%`); }
   if (f.q) {
-    where.push("(title LIKE ? OR summary LIKE ? OR provider LIKE ? OR country LIKE ?)");
+    where.push("(title ILIKE ? OR summary ILIKE ? OR provider ILIKE ? OR country ILIKE ?)");
     const like = `%${f.q}%`; args.push(like, like, like, like);
   }
   return query<Opportunity>(
@@ -62,15 +61,15 @@ export const distinctCountries = async () =>
 // ── Articles ───────────────────────────────────────────────────
 export async function listArticles(category?: string, limit = 60, q?: string) {
   const where = ["published = 1"];
-  const args: InValue[] = [];
+  const args: SqlValue[] = [];
   if (category) { where.push("category = ?"); args.push(category); }
-  if (q) { where.push("(title LIKE ? OR excerpt LIKE ? OR body LIKE ?)"); const like = `%${q}%`; args.push(like, like, like); }
+  if (q) { where.push("(title ILIKE ? OR excerpt ILIKE ? OR body ILIKE ?)"); const like = `%${q}%`; args.push(like, like, like); }
   return query<Article>(`SELECT * FROM articles WHERE ${where.join(" AND ")}
    ORDER BY featured DESC, published_on DESC, id DESC LIMIT ?`, [...args, limit]);
 }
 
 export const articleCounts = async () => Object.fromEntries(
-  (await query<{ category: string; n: number }>("SELECT category, COUNT(*) AS n FROM articles WHERE published = 1 GROUP BY category"))
+  (await query<{ category: string; n: number }>("SELECT category, COUNT(*)::int AS n FROM articles WHERE published = 1 GROUP BY category"))
     .map((r) => [r.category, Number(r.n)])) as Record<string, number>;
 
 export const latestArticles = (limit = 4) => query<Article>(

@@ -1,17 +1,19 @@
 # Optimistic Scholar
 
-Verified scholarships, research opportunities, guides and events — one simple
+Verified scholarships, research opportunities, guides and events — one
 Next.js app with a built-in admin panel.
 
 ## What's inside
 
 | Area | Pages |
 | --- | --- |
-| Public site | Home, Opportunities (search + filters), opportunity detail, Guides & Research, article detail, Events, event detail, About (incl. "How we verify"), Contact, Privacy, Terms, 404, sitemap.xml, robots.txt |
-| Admin (`/admin`) | Dashboard (closing soon, needs re-verifying, unread messages), create/edit/delete opportunities, articles and events, contact messages, newsletter subscribers with CSV export |
+| Public site | Home, Opportunities (search + filters), opportunity detail, Guides & Research (search, categories), article detail, Events, event detail, Scholar stories, Suggest something (`/submit`), Newsletter, About (incl. "How we verify"), Contact, Privacy & cookies, Terms, Disclaimer, 404 |
+| Machine-readable | sitemap.xml, robots.txt, feed.xml (RSS), llms.txt + llms-full.txt (AI knowledge files), ads.txt, social preview images, calendar (.ics) files |
+| Admin (`/admin`) | Dashboard, opportunities / articles / events editor with formatting toolbar, preview and live SEO check, testimonials (with visitor stories to review), submissions inbox ("Create draft"), contact messages, newsletter subscribers with CSV export |
 
-Stack: Next.js 16 · React 19 · Tailwind CSS 4 · SQLite/libSQL (a local file in
-development, [Turso](https://turso.tech) in production). No other services needed.
+Stack: Next.js 16 · React 19 · Tailwind CSS 4 · Framer Motion · Postgres
+([Supabase](https://supabase.com) in production, [PGlite](https://pglite.dev)
+locally — a Postgres engine that runs inside Node, so no install is needed).
 
 ## Run it locally
 
@@ -29,13 +31,29 @@ Generate a session secret with:
 node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
 ```
 
-The database file (`data/scholar.db`) and its tables are created automatically
-on first run, with sample content marked "(Sample)". Edit or delete it from
+With `DATABASE_URL=pglite:data/pg` the database lives in `data/pg`. Point
+`DATABASE_URL` at Supabase to work against the real database instead.
+Tables are created automatically on first run (every statement is safe to
+re-run), with sample content marked "(Sample)". Edit or delete it from
 `/admin`, and set `SEED_SAMPLE_DATA=false` in production.
+
+## Database (Supabase)
+
+1. In Supabase → **Connect**, copy the **Transaction pooler** connection string
+   (port 6543). The direct `db.<ref>.supabase.co` address is IPv6-only and does
+   not work from Vercel.
+2. Put your database password in place of `[YOUR-PASSWORD]`.
+3. Set it as `DATABASE_URL`. That's all — the tables, indexes and security
+   rules are created on the first request.
+
+Row Level Security is switched on for every table with no policies, so
+Supabase's public REST API (the publishable key) cannot read or change
+anything. Only the website's server connection can. Don't add public policies.
 
 ## Writing content
 
-Article and opportunity bodies use simple formatting:
+Article and opportunity bodies use simple formatting (the editor's toolbar
+inserts it for you, and the Preview tab shows the result):
 
 ```
 ## Heading
@@ -43,20 +61,22 @@ Article and opportunity bodies use simple formatting:
 1. numbered step
 **bold**, *italic*, [link text](https://example.org)
 > highlighted note
+![image description](https://example.org/photo.jpg)   ← on its own line
+---                                                   ← divider
 ```
 
-## Deploy (Vercel + Turso, both have free tiers)
+## Deploy (Vercel + Supabase)
 
-1. Create a Turso database: `turso db create optimistic-scholar`, then get
-   `turso db show --url optimistic-scholar` and `turso db tokens create optimistic-scholar`.
-2. Push this folder to GitHub and import it in Vercel.
-3. In Vercel → Settings → Environment Variables set: `NEXT_PUBLIC_SITE_URL`
-   (your domain), `DATABASE_URL` (the `libsql://` URL), `DATABASE_AUTH_TOKEN`,
-   `ADMIN_PASSWORD`, `SESSION_SECRET`, `SEED_SAMPLE_DATA=false`.
-4. Deploy. Tables are created on the first request.
+1. Push this folder to GitHub and import it in Vercel.
+2. In Vercel → Settings → Environment Variables set: `NEXT_PUBLIC_SITE_URL`
+   (your domain), `DATABASE_URL` (Supabase transaction pooler string),
+   `ADMIN_PASSWORD`, `SESSION_SECRET`, `SEED_SAMPLE_DATA=false`, and optionally
+   `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+3. Deploy.
 
-Any Node host works too (Railway, Render, a VPS): `npm run build && npm start`.
-With a VPS you can keep the local SQLite file — just back up `data/`.
+Google AdSense stays off until `NEXT_PUBLIC_ADSENSE_CLIENT` is set (see
+`.env.example`); that switches on the ad script, ads.txt, the privacy-policy
+advertising section and the extra security-policy hosts.
 
 ## Security
 
@@ -66,14 +86,14 @@ With a VPS you can keep the local SQLite file — just back up `data/`.
 - Every admin page and action checks the session on the server.
 - All database queries use parameters; content is rendered as text (the
   Markdown renderer never outputs raw HTML), and links must be http(s).
-- Contact and newsletter forms have a honeypot and per-IP rate limits.
-- Security headers (CSP, no framing, nosniff) are set in `next.config.ts`;
+- Public forms have a honeypot, length checks and per-IP rate limits.
+- Security headers (CSP, HSTS, no framing, nosniff) are set in `next.config.ts`;
   `/admin` is excluded from search engines.
 
 ## Before launch
 
-- Replace `public/logo.svg` with the final logo.
-- Review the Privacy and Terms pages with someone who knows your local rules (e.g. GDPR).
-- Replace the sample content.
+- Review the Privacy, Terms and Disclaimer pages with someone who knows your
+  local rules (e.g. GDPR).
+- Replace the sample content and set `SEED_SAMPLE_DATA=false`.
 - Newsletter sign-ups are stored, not emailed: export the CSV into your email
   tool (Mailchimp, Brevo…). Contact messages appear in `/admin/messages`.

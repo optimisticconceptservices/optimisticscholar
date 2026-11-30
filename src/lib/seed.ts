@@ -1,4 +1,6 @@
-import type { Client } from "@libsql/client";
+import type { SqlValue } from "./db";
+
+type Exec = (sql: string, args: SqlValue[]) => Promise<void>;
 
 /**
  * Sample content so a fresh install has something to show.
@@ -26,7 +28,7 @@ Apply through the **official website** before the deadline. Prepare your CV, tra
 
 > Always confirm details on the official page before applying — requirements can change between cycles.`;
 
-export async function seedSampleData(db: Client) {
+export async function seedSampleData(exec: Exec) {
   const opps: [string, string, string, string, string, string, string, string | null, string, number][] = [
     ["sample-global-masters-scholarship", "Global Master's Scholarship (Sample)", "scholarship", "Sample University", "United Kingdom", "masters", "fully_funded", day(9), "Fully funded master's study for outstanding graduates from any country.", 1],
     ["sample-postdoctoral-fellowship", "Postdoctoral Research Fellowship (Sample)", "fellowship", "Sample Research Institute", "Germany", "postdoc", "fully_funded", day(45), "A two-year fellowship for early-career researchers in the natural sciences.", 1],
@@ -87,18 +89,18 @@ Every strong piece of academic work begins with a clear, answerable question. Wr
     });
   }
 
-  await db.batch(stmts, "write");
+  for (const s of stmts) await exec(s.sql, s.args as SqlValue[]);
 }
 
 /** Placeholder quotes only — replace with real, consented testimonials before launch. */
-export async function seedTestimonials(db: Client) {
+export async function seedTestimonials(exec: Exec) {
   const rows: [string, string, string][] = [
     ["Optimistic Scholar helped me find a fully funded master's programme I would never have found on my own.", "Sample Student", "Master's student (sample quote)"],
     ["A trusted place to find verified opportunities — every listing links to the official source.", "Sample Lecturer", "Lecturer (sample quote)"],
     ["The research guides are clear, practical and genuinely useful for early-career academics.", "Sample Researcher", "Researcher (sample quote)"],
   ];
-  await db.batch(rows.map(([quote, name, role], i) => ({
-    sql: "INSERT INTO testimonials (slug, title, quote, role, sort_order, published) VALUES (?,?,?,?,?,1)",
-    args: [`sample-testimonial-${i + 1}`, name, quote, role, i + 1],
-  })), "write");
+  for (const [i, [quote, name, role]] of rows.entries()) {
+    await exec("INSERT INTO testimonials (slug, title, quote, role, sort_order, published) VALUES (?,?,?,?,?,1)",
+      [`sample-testimonial-${i + 1}`, name, quote, role, i + 1]);
+  }
 }

@@ -15,7 +15,7 @@ export default async function ListPage({ params, searchParams }: Props) {
   const { q, deleted } = await searchParams;
   const term = q?.trim().slice(0, 100);
   const rows = await query<Record<string, string | number | null>>(
-    `SELECT * FROM ${res.key} ${term ? "WHERE title LIKE ?" : ""} ORDER BY ${res.orderBy} LIMIT 500`, term ? [`%${term}%`] : []);
+    `SELECT * FROM ${res.key} ${term ? "WHERE title ILIKE ?" : ""} ORDER BY ${res.orderBy} LIMIT 500`, term ? [`%${term}%`] : []);
 
   return (
     <>

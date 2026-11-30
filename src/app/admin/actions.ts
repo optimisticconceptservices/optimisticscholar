@@ -2,9 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import type { InValue } from "@libsql/client";
 import { endSession, passwordMatches, requireAdmin, startSession } from "@/lib/auth";
-import { queryOne, run } from "@/lib/db";
+import { NOW_SQL, queryOne, run, type SqlValue } from "@/lib/db";
 import { allow } from "@/lib/ratelimit";
 import { getResource } from "@/lib/resources";
 import { slugify } from "@/lib/format";
@@ -31,7 +30,7 @@ export async function saveItem(table: string, id: number | null, _: SaveState, f
   const res = getResource(table);
   if (!res) return { error: "Unknown content type." };
 
-  const values: Record<string, InValue> = {};
+  const values: Record<string, SqlValue> = {};
   const fieldErrors: Record<string, string> = {};
 
   for (const f of res.fields) {
@@ -69,7 +68,7 @@ export async function saveItem(table: string, id: number | null, _: SaveState, f
   const args = cols.map((c) => values[c]!);
   let newId = id;
   if (id) {
-    await run(`UPDATE ${res.key} SET ${cols.map((c) => `${c} = ?`).join(", ")}, updated_at = datetime('now') WHERE id = ?`, [...args, id]);
+    await run(`UPDATE ${res.key} SET ${cols.map((c) => `${c} = ?`).join(", ")}, updated_at = ${NOW_SQL} WHERE id = ?`, [...args, id]);
   } else {
     const r = await run(`INSERT INTO ${res.key} (${cols.join(", ")}) VALUES (${cols.map(() => "?").join(", ")})`, args);
     newId = Number(r.lastInsertRowid);

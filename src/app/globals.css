@@ -110,7 +110,7 @@ html[data-scrolled] .site-header { box-shadow: 0 8px 30px rgba(7, 27, 103, 0.08)
 }
 /* Navy is the brand's text colour on white; on a dark page it becomes a soft light blue. */
 .dark .text-navy { color: #c9d5ff; }
-.dark .btn-outline { border-color: rgb(201 213 255 / 0.3); }
+.dark .btn-outline { color: #c9d5ff; border-color: rgb(201 213 255 / 0.3); }
 .dark .btn-outline:hover { border-color: #c9d5ff; }
 .dark .bg-navy { background-color: #13265f; }
 .dark .hover\:bg-navy:hover, .dark .btn-navy:hover { background-color: #1a3380; }
