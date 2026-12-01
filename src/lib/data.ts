@@ -12,7 +12,7 @@ export type Article = {
   id: number; slug: string; title: string; category: string; excerpt: string; body: string; author: string;
   published_on: string | null; featured: number; published: number; created_at: string; updated_at: string; image_url: string;
 } & Seo;
-export interface Testimonial { id: number; title: string; quote: string; role: string; photo_url: string }
+export interface Testimonial { id: number; title: string; quote: string; role: string; photo_url: string; achievement: string }
 export type EventItem = {
   id: number; slug: string; title: string; kind: string; starts_at: string; ends_at: string | null; mode: string;
   location: string; organiser: string; summary: string; body: string; registration_url: string; published: number;
@@ -139,7 +139,7 @@ export const getEvent = (slug: string) =>
 
 // ── Testimonials ───────────────────────────────────────────
 export const listTestimonials = (limit = 3) => query<Testimonial>(
-  "SELECT id, title, quote, role, photo_url FROM testimonials WHERE published = 1 ORDER BY sort_order, id LIMIT ?", [limit]);
+  "SELECT id, title, quote, role, photo_url, achievement FROM testimonials WHERE published = 1 ORDER BY sort_order, id LIMIT ?", [limit]);
 
 // ── Sitemap ────────────────────────────────────────────────────
 export async function sitemapRows() {

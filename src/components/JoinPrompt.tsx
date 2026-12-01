@@ -10,7 +10,7 @@ import { EASE } from "./Motion";
 import { track } from "./Analytics";
 
 /** Pages where an invitation would get in the way. */
-const SKIP = ["/newsletter", "/submit", "/contact", "/testimonials", "/privacy", "/terms", "/disclaimer"];
+const SKIP = ["/newsletter", "/submit", "/contact", "/testimonials", "/share-your-story", "/privacy", "/terms", "/disclaimer"];
 const SNOOZE_DAYS = 14;
 
 function canShow(pathname: string) {

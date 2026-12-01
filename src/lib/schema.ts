@@ -18,7 +18,7 @@ const STAMPS = `
 export const TABLES = ["opportunities", "articles", "events", "subscribers", "messages", "testimonials", "submissions", "page_views", "site_events", "reopen_alerts", "redirects", "broken_links", "schema_meta"];
 
 /** Bump this whenever SCHEMA_SQL changes, so existing databases apply the change once. */
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 
 export const SCHEMA_SQL = `
 -- Runs inside one transaction (see db.ts): all or nothing. SET LOCAL keeps the
@@ -114,6 +114,7 @@ CREATE TABLE IF NOT EXISTS testimonials (
   role TEXT NOT NULL DEFAULT '',
   photo_url TEXT NOT NULL DEFAULT '',
   email TEXT NOT NULL DEFAULT '',
+  achievement TEXT NOT NULL DEFAULT '',    -- e.g. "Won a fully funded master's scholarship, 2026"
   submitted INTEGER NOT NULL DEFAULT 0,
   sort_order INTEGER NOT NULL DEFAULT 0,
   published INTEGER NOT NULL DEFAULT 0,${STAMPS}
@@ -199,6 +200,9 @@ CREATE TABLE IF NOT EXISTS broken_links (
   referrer TEXT NOT NULL DEFAULT '',
   last_seen TEXT NOT NULL DEFAULT ${NOW}
 );
+
+-- ── Version 5: what the person achieved, shown with their story ──
+ALTER TABLE testimonials ADD COLUMN IF NOT EXISTS achievement TEXT NOT NULL DEFAULT '';
 
 -- Supabase exposes tables in "public" through its REST API using the publishable key.
 -- Row Level Security with no policies blocks that API completely; the website's own

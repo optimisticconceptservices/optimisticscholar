@@ -64,16 +64,18 @@ export async function submitTestimonial(_: FormState, fd: FormData): Promise<For
   if (str(fd, "website")) return { ok: true, message: "Thank you for sharing your story!" };
   if (!(await allow("testimonial", 3, 3600))) return { ok: false, message: "Too many submissions. Please try again later." };
   const name = str(fd, "name"), role = str(fd, "role"), email = str(fd, "email").toLowerCase(), quote = str(fd, "quote");
-  const fail = (message: string): FormState => ({ ok: false, message, values: { name, role, email, quote } });
+  const achievement = str(fd, "achievement");
+  const fail = (message: string): FormState => ({ ok: false, message, values: { name, role, email, quote, achievement } });
   if (!name || name.length > 120) return fail("Please enter your name.");
   if (role.length > 120) return fail("Please shorten your role and country.");
+  if (achievement.length > 120) return fail("Please keep what you achieved under 120 characters.");
   if (!EMAIL.test(email) || email.length > 254) return fail("Please enter a valid email address (we won't publish it).");
   if (quote.length < 30) return fail("Please tell us a little more (at least 30 characters).");
   if (quote.length > 400) return fail("Please keep your story under 400 characters.");
   if (!fd.get("consent")) return fail("Please tick the box to let us publish your story.");
   const slug = `${slugify(name) || "story"}-${Date.now().toString(36)}`;
-  await run("INSERT INTO testimonials (slug, title, role, quote, email, submitted, published, sort_order) VALUES (?, ?, ?, ?, ?, 1, 0, 100)",
-    [slug, name, role, quote, email]);
+  await run("INSERT INTO testimonials (slug, title, role, achievement, quote, email, submitted, published, sort_order) VALUES (?, ?, ?, ?, ?, ?, 1, 0, 100)",
+    [slug, name, role, achievement, quote, email]);
   return { ok: true, message: "Thank you for sharing your story! We read every one and will email you if we publish it." };
 }
 

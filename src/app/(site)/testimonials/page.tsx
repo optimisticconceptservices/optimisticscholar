@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { listTestimonials } from "@/lib/data";
 import { Container, EmptyState, PageHeader } from "@/components/ui";
 import { Avatar } from "@/components/Thumb";
 import { TestimonialForm } from "@/components/Forms";
 import { FadeIn } from "@/components/Motion";
+import { Icon } from "@/components/Icon";
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +21,9 @@ export default async function TestimonialsPage() {
     <>
       <PageHeader kicker="Community" title="Scholar stories"
         intro="Real experiences from students, researchers and academics in our community. Every story is shared with the person's permission." />
+      <Container className="pt-8">
+        <Link href="/share-your-story" className="btn btn-red">Share your story <Icon name="arrow" size={16} /></Link>
+      </Container>
       <Container className="py-12">
         {items.length ? (
           <div className="reveal-stagger columns-1 gap-6 md:columns-2 lg:columns-3 [&>*]:mb-6 [&>*]:break-inside-avoid">
@@ -28,7 +33,7 @@ export default async function TestimonialsPage() {
                   <blockquote className="-mt-3 leading-relaxed text-ink">{t.quote}</blockquote>
                   <figcaption className="mt-5 flex items-center gap-3">
                     <Avatar name={t.title} src={t.photo_url} />
-                    <span><span className="block font-semibold text-navy">{t.title}</span><span className="text-sm text-ink-3">{t.role}</span></span>
+                    <span><span className="block font-semibold text-navy">{t.title}</span><span className="block text-sm text-ink-3">{t.role}</span>{t.achievement && <span className="mt-0.5 inline-flex items-center gap-1 text-sm font-medium text-ok"><Icon name="medal" size={15} />{t.achievement}</span>}</span>
                   </figcaption>
                 </figure>
             ))}

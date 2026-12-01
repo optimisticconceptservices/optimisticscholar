@@ -145,6 +145,8 @@ export function TestimonialForm() {
       </div>
       <label className="block"><span className="label">Email address <span className="font-normal text-ink-3">(never published)</span></span>
         <input name="email" type="email" defaultValue={v.email} required autoComplete="email" className="field" /></label>
+      <label className="block"><span className="label">What did you achieve? <span className="font-normal text-ink-3">(optional)</span></span>
+        <input name="achievement" defaultValue={v.achievement} maxLength={120} placeholder="e.g. Won a fully funded master's scholarship, 2026" className="field" /></label>
       <label className="block"><span className="label">Your story</span>
         <textarea name="quote" defaultValue={v.quote} required minLength={30} maxLength={400} rows={5} onChange={(e) => setLen(e.target.value.length)}
           placeholder="How did Optimistic Scholar help you? What did you win, learn or apply for?" className="field" />

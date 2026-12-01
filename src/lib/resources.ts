@@ -103,6 +103,7 @@ export const TESTIMONIALS: Resource = {
     { name: "title", label: "Person's name", type: "text", required: true, max: 120, half: true },
     { name: "role", label: "Role and country", type: "text", max: 120, half: true, help: "e.g. Researcher, Nigeria" },
     { name: "slug", label: "Internal ID", type: "text", max: 90, help: "Leave blank to create it from the name." },
+    { name: "achievement", label: "What they achieved (optional)", type: "text", max: 120, help: "Shown under their name, e.g. \"Won a fully funded master's scholarship, 2026\"." },
     { name: "quote", label: "Quote", type: "textarea", required: true, max: 400 },
     { name: "email", label: "Submitter email (private, never shown)", type: "text", max: 254, help: "Filled in when a visitor shares their story. Email them before publishing." },
     { name: "photo_url", label: "Photo link (optional)", type: "url", max: 500, help: "Square photo URL (https://…). Initials are shown if blank." },

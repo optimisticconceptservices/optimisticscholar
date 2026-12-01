@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { getResource } from "@/lib/resources";
-import { formatDate, formatDateTime } from "@/lib/format";
+import { formatDate, formatDateTime, SITE_URL } from "@/lib/format";
+import { CollectStories } from "./CollectStories";
 import { label } from "@/lib/labels";
 
 type Props = { params: Promise<{ table: string }>; searchParams: Promise<{ q?: string; deleted?: string }> };
@@ -24,6 +25,7 @@ export default async function ListPage({ params, searchParams }: Props) {
         <Link href={`/admin/${res.key}/new`} className="btn btn-red btn-sm">+ New {res.singular}</Link>
       </div>
       {deleted && <p role="status" className="mt-4 rounded-xl bg-ok/10 px-4 py-3 text-sm font-medium text-ok">Deleted.</p>}
+      {res.key === "testimonials" && <CollectStories siteUrl={SITE_URL} waiting={rows.filter((r) => r.submitted && !r.published).length} />}
       <form className="mt-6 flex max-w-md gap-2" role="search">
         <label className="flex-1"><span className="sr-only">Search titles</span>
           <input name="q" type="search" defaultValue={term} placeholder="Search titles…" className="field" /></label>
@@ -46,7 +48,11 @@ export default async function ListPage({ params, searchParams }: Props) {
                 {res.listColumns.map((c) => {
                   const v = r[c.name] == null ? "" : String(r[c.name]);
                   return <td key={c.name} className="whitespace-nowrap px-4 py-3 text-ink-2">
-                    {c.options ? label(c.options, v) : v.length > 10 ? formatDateTime(v) : v ? formatDate(v) : "—"}</td>;
+                    {c.options ? label(c.options, v)
+                      : !v ? "—"
+                      : /^\d{4}-\d{2}-\d{2}T/.test(v) ? formatDateTime(v)   // date and time
+                      : /^\d{4}-\d{2}-\d{2}/.test(v) ? formatDate(v)         // date
+                      : v}</td>;
                 })}
                 <td className="px-4 py-3">
                   {r.published ? <span className="rounded-full bg-ok/10 px-2 py-0.5 text-xs font-semibold text-ok">Published</span>

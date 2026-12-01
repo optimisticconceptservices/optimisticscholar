@@ -1,5 +1,5 @@
 -- ============================================================================
--- Optimistic Scholar — database schema (Postgres / Supabase), version 4
+-- Optimistic Scholar — database schema (Postgres / Supabase), version 5
 -- GENERATED from src/lib/schema.ts by `npm run db:schema` — edit that file, not this one.
 --
 -- You normally do NOT need to run this: the website creates and updates these
@@ -134,6 +134,7 @@ CREATE TABLE IF NOT EXISTS testimonials (
   role TEXT NOT NULL DEFAULT '',
   photo_url TEXT NOT NULL DEFAULT '',
   email TEXT NOT NULL DEFAULT '',
+  achievement TEXT NOT NULL DEFAULT '',    -- e.g. "Won a fully funded master's scholarship, 2026"
   submitted INTEGER NOT NULL DEFAULT 0,
   sort_order INTEGER NOT NULL DEFAULT 0,
   published INTEGER NOT NULL DEFAULT 0,
@@ -222,6 +223,9 @@ CREATE TABLE IF NOT EXISTS broken_links (
   last_seen TEXT NOT NULL DEFAULT to_char(timezone('UTC', now()), 'YYYY-MM-DD HH24:MI:SS')
 );
 
+-- ── Version 5: what the person achieved, shown with their story ──
+ALTER TABLE testimonials ADD COLUMN IF NOT EXISTS achievement TEXT NOT NULL DEFAULT '';
+
 -- Supabase exposes tables in "public" through its REST API using the publishable key.
 -- Row Level Security with no policies blocks that API completely; the website's own
 -- server connection (the table owner) is unaffected. Never add public policies here.
@@ -239,7 +243,7 @@ ALTER TABLE redirects ENABLE ROW LEVEL SECURITY;
 ALTER TABLE broken_links ENABLE ROW LEVEL SECURITY;
 ALTER TABLE schema_meta ENABLE ROW LEVEL SECURITY;
 
-INSERT INTO schema_meta (id, version) VALUES (1, 4)
+INSERT INTO schema_meta (id, version) VALUES (1, 5)
   ON CONFLICT (id) DO UPDATE SET version = EXCLUDED.version;
 
 COMMIT;

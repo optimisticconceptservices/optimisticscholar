@@ -261,14 +261,14 @@ export default async function Home() {
                       <Avatar name={t.title} src={t.photo_url} />
                       <div>
                         <blockquote className="leading-relaxed text-ink">&ldquo;{t.quote}&rdquo;</blockquote>
-                        <figcaption className="mt-2 text-sm"><span className="font-semibold text-navy">{t.title}</span><span className="text-ink-3"> · {t.role}</span></figcaption>
+                        <figcaption className="mt-2 text-sm"><span className="font-semibold text-navy">{t.title}</span><span className="text-ink-3"> · {t.role}</span>{t.achievement && <span className="mt-0.5 flex items-center gap-1 font-medium text-ok"><Icon name="medal" size={14} />{t.achievement}</span>}</figcaption>
                       </div>
                     </figure>
                   </li>
                 ))}
               </ul>
             ) : <p className="mt-4 text-ink-2">Stories from our community will appear here.</p>}
-            <p className="mt-4 text-sm text-ink-2">Did we help you? <Link href="/testimonials#share" className="font-semibold text-navy underline underline-offset-4">Share your story</Link></p>
+            <p className="mt-4 text-sm text-ink-2">Did we help you? <Link href="/share-your-story" className="font-semibold text-navy underline underline-offset-4">Share your story</Link></p>
           </div>
         </div>
       </section>
