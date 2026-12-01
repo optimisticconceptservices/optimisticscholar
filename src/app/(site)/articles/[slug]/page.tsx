@@ -14,7 +14,11 @@ import { ShareButtons } from "@/components/ShareButtons";
 import { ReadingProgress, TableOfContents } from "@/components/SiteEffects";
 import { Icon } from "@/components/Icon";
 
-export const dynamic = "force-dynamic";
+// Cached and served instantly; rebuilt at most every 10 minutes, and immediately
+// whenever the admin saves (revalidatePath). Pages are generated on first visit,
+// so the build never needs the database.
+export const revalidate = 600;
+export async function generateStaticParams() { return []; }
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -42,7 +46,7 @@ export default async function ArticlePage({ params }: Props) {
         datePublished: a.published_on, dateModified: a.updated_at.slice(0, 10), inLanguage: "en",
         articleSection: section.name, wordCount: a.body.trim().split(/\s+/).length, isAccessibleForFree: true,
         ...(a.focus_keyword ? { keywords: a.focus_keyword } : {}),
-        ...(a.image_url ? { image: a.image_url } : {}),
+        image: [a.image_url || `${SITE_URL}/og/articles/${a.slug}`],
         author: { "@type": a.author && a.author !== SITE_NAME && !/editors?$/i.test(a.author) ? "Person" : "Organization", name: a.author || SITE_NAME },
         publisher: { "@id": `${SITE_URL}/#org` },
         mainEntityOfPage: `${SITE_URL}${path}`,
@@ -70,13 +74,14 @@ export default async function ArticlePage({ params }: Props) {
               <p className="text-sm text-ink-3">
                 By <span className="font-medium text-ink">{a.author}</span>
                 {a.published_on && <> · <time dateTime={a.published_on}>{formatDate(a.published_on)}</time></>}
+                {a.published_on && a.updated_at.slice(0, 10) > a.published_on && <> · Updated <time dateTime={a.updated_at.slice(0, 10)}>{formatDate(a.updated_at)}</time></>}
                 {" · "}{minutes} min read
               </p>
               <ShareButtons path={path} title={a.title} label="" compact />
             </div>
             {a.image_url && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={a.image_url} alt="" className="mt-8 aspect-[16/9] w-full rounded-2xl border border-line object-cover" />
+              <img src={a.image_url} alt={a.title} fetchPriority="high" className="mt-8 aspect-[16/9] w-full rounded-2xl border border-line object-cover" />
             )}
             <div className="mt-8"><Markdown source={a.body} /></div>
 

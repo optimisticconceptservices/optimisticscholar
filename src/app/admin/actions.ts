@@ -7,6 +7,7 @@ import { NOW_SQL, query, queryOne, run, type SqlValue } from "@/lib/db";
 import { allow } from "@/lib/ratelimit";
 import { getResource } from "@/lib/resources";
 import { slugify } from "@/lib/format";
+import { pingIndexNow } from "@/lib/indexnow";
 
 export type SaveState = { error?: string; fieldErrors?: Record<string, string>; values?: Record<string, string | number> } | null;
 
@@ -74,6 +75,10 @@ export async function saveItem(table: string, id: number | null, _: SaveState, f
     newId = Number(r.lastInsertRowid);
   }
   revalidatePath("/", "layout");
+  // Tell Bing & co. straight away when a public page is published or updated.
+  if (values.published && res.publicPath && !values.noindex) {
+    await pingIndexNow([`${res.publicPath}/${values.slug}`, "/sitemap.xml"]);
+  }
   redirect(`/admin/${res.key}/${newId}?saved=1`);
 }
 
@@ -196,4 +201,37 @@ export async function clearReopenAlerts(id: number) {
   await requireAdmin();
   await run("DELETE FROM reopen_alerts WHERE opportunity_id = ?", [id]);
   revalidatePath("/admin", "layout");
+}
+
+// ── Redirects (SEO) ────────────────────────────────────────────
+export type RedirectState = { ok: boolean; message: string } | null;
+
+export async function saveRedirect(_: RedirectState, fd: FormData): Promise<RedirectState> {
+  await requireAdmin();
+  const { normalisePath } = await import("@/lib/redirects");
+  const rawFrom = String(fd.get("from") ?? "").trim();
+  const to = String(fd.get("to") ?? "").trim();
+  let from = rawFrom;
+  try { if (/^https?:\/\//i.test(rawFrom)) from = new URL(rawFrom).pathname; } catch { /* keep as typed */ }
+  if (!from.startsWith("/") || from === "/") return { ok: false, message: "“From” must be a path on this site, like /old-page (not the home page)." };
+  if (!/^\/[^\s]*$/.test(to) && !/^https:\/\/[^\s]+$/i.test(to)) return { ok: false, message: "“To” must be a path like /scholarships or a full https:// address." };
+  const path = normalisePath(from);
+  if (path === normalisePath(to)) return { ok: false, message: "A page cannot redirect to itself." };
+  await run(`INSERT INTO redirects (from_path, to_path) VALUES (?, ?)
+    ON CONFLICT (from_path) DO UPDATE SET to_path = excluded.to_path`, [path, to]);
+  await run("DELETE FROM broken_links WHERE path = ? RETURNING path", [path]);
+  revalidatePath("/admin/redirects");
+  return { ok: true, message: `Saved: ${path} → ${to}` };
+}
+
+export async function deleteRedirect(id: number) {
+  await requireAdmin();
+  await run("DELETE FROM redirects WHERE id = ?", [id]);
+  revalidatePath("/admin/redirects");
+}
+
+export async function dismissBrokenLink(path: string) {
+  await requireAdmin();
+  await run("DELETE FROM broken_links WHERE path = ?", [path]);
+  revalidatePath("/admin/redirects");
 }

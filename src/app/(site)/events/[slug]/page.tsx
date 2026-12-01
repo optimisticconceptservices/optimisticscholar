@@ -11,7 +11,11 @@ import { CalendarButtons } from "@/components/CalendarButtons";
 import { eventCalItem } from "@/lib/cal-items";
 import { Icon } from "@/components/Icon";
 
-export const dynamic = "force-dynamic";
+// Cached and served instantly; rebuilt at most every 10 minutes, and immediately
+// whenever the admin saves (revalidatePath). Pages are generated on first visit,
+// so the build never needs the database.
+export const revalidate = 600;
+export async function generateStaticParams() { return []; }
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -29,10 +33,17 @@ export default async function EventPage({ params }: Props) {
   const eventLd = {
     "@type": "Event", name: e.title, description: e.summary, url: `${SITE_URL}/events/${e.slug}`,
     eventStatus: "https://schema.org/EventScheduled",
+    image: [`${SITE_URL}/og/events/${e.slug}`],
     startDate: e.starts_at, ...(e.ends_at ? { endDate: e.ends_at } : {}),
     eventAttendanceMode: `https://schema.org/${mode ?? "OnlineEventAttendanceMode"}`,
-    location: e.mode === "online" ? { "@type": "VirtualLocation", url: e.registration_url || `${SITE_URL}/events/${e.slug}` } : { "@type": "Place", name: e.location, address: e.location },
-    organizer: { "@type": "Organization", name: e.organiser || "Optimistic Scholar" },
+    // Online → VirtualLocation; in person → Place; hybrid → both (as Google's event guidelines describe).
+    location: (() => {
+      const online = { "@type": "VirtualLocation", url: e.registration_url || `${SITE_URL}/events/${e.slug}` };
+      const place = { "@type": "Place", name: e.location || "Venue to be confirmed", address: { "@type": "PostalAddress", addressLocality: e.location.split(",")[0]?.trim() || e.location, addressCountry: e.location.split(",").at(-1)?.trim() || "" } };
+      return e.mode === "online" ? online : e.mode === "hybrid" ? [place, online] : place;
+    })(),
+    organizer: { "@type": "Organization", name: e.organiser || "Optimistic Scholar", url: e.organiser && e.organiser !== "Optimistic Scholar" ? (e.registration_url || SITE_URL) : SITE_URL },
+    ...(e.registration_url ? { offers: { "@type": "Offer", url: e.registration_url, availability: "https://schema.org/InStock", validFrom: e.created_at.slice(0, 10) } } : {}),
   };
   const jsonLd = {
     "@context": "https://schema.org",

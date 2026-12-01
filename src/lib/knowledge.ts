@@ -128,6 +128,7 @@ Last updated: ${today()}. Every link below also has a clean Markdown version (sh
 
 ## Main pages
 - [Opportunities](${SITE_URL}/opportunities): open scholarships, fellowships, grants, jobs and programmes, filterable by type, level, funding and country
+- By type: [Scholarships](${SITE_URL}/scholarships) ([fully funded](${SITE_URL}/scholarships/fully-funded), [master's](${SITE_URL}/scholarships/masters), [PhD](${SITE_URL}/scholarships/phd)), [Fellowships](${SITE_URL}/fellowships), [Research grants](${SITE_URL}/research-grants), [Academic jobs](${SITE_URL}/academic-jobs), [Programmes](${SITE_URL}/programmes); [closed opportunities with reopen alerts](${SITE_URL}/opportunities/closed)
 - [Research](${SITE_URL}/research), [Knowledge](${SITE_URL}/knowledge), [Learning](${SITE_URL}/learning): the three article sections; [all articles](${SITE_URL}/articles)
 - [Events](${SITE_URL}/events): upcoming conferences, webinars and workshops
 - [Suggest something](${SITE_URL}/submit) · [Newsletter](${SITE_URL}/newsletter) · [Scholar stories](${SITE_URL}/testimonials)

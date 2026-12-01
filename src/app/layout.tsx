@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   description: "Verified scholarships, fellowships, research grants, academic jobs, guides and events for students and researchers worldwide.",
   openGraph: { siteName: SITE_NAME, type: "website", locale: "en_GB" },
   twitter: { card: "summary_large_image" },
+  // Large image previews and full-length snippets in Google Search, Discover and News.
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   // Search Console / Bing Webmaster ownership checks (set the codes in the environment).
   verification: {
     ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : {}),

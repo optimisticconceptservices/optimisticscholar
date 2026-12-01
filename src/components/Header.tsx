@@ -14,11 +14,11 @@ const NAV: NavItem[] = [
   { label: "Home", href: "/" },
   {
     label: "Opportunities", href: "/opportunities", children: [
-      { label: "Scholarships", href: "/opportunities?type=scholarship" },
-      { label: "Fellowships", href: "/opportunities?type=fellowship" },
-      { label: "Research grants", href: "/opportunities?type=grant" },
-      { label: "Academic jobs", href: "/opportunities?type=job" },
-      { label: "Programmes", href: "/opportunities?type=programme" },
+      { label: "Scholarships", href: "/scholarships" },
+      { label: "Fellowships", href: "/fellowships" },
+      { label: "Research grants", href: "/research-grants" },
+      { label: "Academic jobs", href: "/academic-jobs" },
+      { label: "Programmes", href: "/programmes" },
       { label: "All opportunities", href: "/opportunities" },
       { label: "Closed (reopen alerts)", href: "/opportunities/closed" },
     ],

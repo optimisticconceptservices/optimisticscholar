@@ -1,18 +1,48 @@
 import type { MetadataRoute } from "next";
-import { sitemapRows } from "@/lib/data";
+import { listOpportunities, sitemapRows } from "@/lib/data";
+import { COLLECTIONS, countrySlug, LEVEL_FACETS } from "@/lib/collections";
 import { SITE_URL } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
+const iso = (s: string) => new Date(s.replace(" ", "T") + "Z");
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const rows = await sitemapRows();
-  const iso = (s: string) => new Date(s.replace(" ", "T") + "Z");
-  const staticPages = ["", "/opportunities", "/opportunities/closed", "/articles", "/research", "/knowledge", "/learning", "/events", "/about", "/contact", "/submit", "/newsletter", "/testimonials", "/privacy", "/terms", "/disclaimer"]
-    .map((p) => ({ url: `${SITE_URL}${p}` }));
+  const [rows, open] = await Promise.all([sitemapRows(), listOpportunities({ status: "open" })]);
+  const latest = (list: { updated_at: string }[]) => list.length ? iso(list.map((r) => r.updated_at).sort().at(-1)!) : undefined;
+  const oppsUpdated = latest(rows.opportunities);
+  const artsUpdated = latest(rows.articles);
+
+  const pages: MetadataRoute.Sitemap = [
+    { url: SITE_URL, lastModified: oppsUpdated, changeFrequency: "daily", priority: 1 },
+    { url: `${SITE_URL}/opportunities`, lastModified: oppsUpdated, changeFrequency: "daily", priority: 0.9 },
+    { url: `${SITE_URL}/opportunities/closed`, lastModified: oppsUpdated, changeFrequency: "weekly", priority: 0.5 },
+    ...["/articles", "/research", "/knowledge", "/learning"].map((p) => ({ url: `${SITE_URL}${p}`, lastModified: artsUpdated, changeFrequency: "weekly" as const, priority: 0.7 })),
+    ...["/events", "/testimonials", "/newsletter", "/submit"].map((p) => ({ url: `${SITE_URL}${p}`, changeFrequency: "weekly" as const, priority: 0.5 })),
+    ...["/about", "/contact", "/privacy", "/terms", "/disclaimer"].map((p) => ({ url: `${SITE_URL}${p}`, changeFrequency: "yearly" as const, priority: 0.3 })),
+  ];
+
+  // Keyword landing pages: every type page, plus level / funding / country pages that have open listings.
+  for (const c of Object.values(COLLECTIONS)) {
+    const items = open.filter((o) => o.type === c.type);
+    pages.push({ url: `${SITE_URL}${c.path}`, lastModified: latest(items), changeFrequency: "daily", priority: 0.9 });
+    for (const [slug, l] of Object.entries(LEVEL_FACETS)) {
+      const n = items.filter((o) => o.level === l.level || o.level === "any");
+      if (n.length) pages.push({ url: `${SITE_URL}${c.path}/${slug}`, lastModified: latest(n), changeFrequency: "daily", priority: 0.8 });
+    }
+    const funded = items.filter((o) => o.funding === "fully_funded");
+    if (funded.length) pages.push({ url: `${SITE_URL}${c.path}/fully-funded`, lastModified: latest(funded), changeFrequency: "daily", priority: 0.8 });
+    const countries = new Set(items.flatMap((o) => o.country.split(",").map((s) => s.trim()).filter(Boolean)));
+    for (const name of countries) {
+      const n = items.filter((o) => o.country.split(",").map((s) => s.trim()).includes(name));
+      pages.push({ url: `${SITE_URL}${c.path}/in-${countrySlug(name)}`, lastModified: latest(n), changeFrequency: "daily", priority: 0.7 });
+    }
+  }
+
   return [
-    ...staticPages,
-    ...rows.opportunities.map((r) => ({ url: `${SITE_URL}/opportunities/${r.slug}`, lastModified: iso(r.updated_at) })),
-    ...rows.articles.map((r) => ({ url: `${SITE_URL}/articles/${r.slug}`, lastModified: iso(r.updated_at) })),
-    ...rows.events.map((r) => ({ url: `${SITE_URL}/events/${r.slug}`, lastModified: iso(r.updated_at) })),
+    ...pages,
+    ...rows.opportunities.map((r) => ({ url: `${SITE_URL}/opportunities/${r.slug}`, lastModified: iso(r.updated_at), changeFrequency: "weekly" as const, priority: 0.8 })),
+    ...rows.articles.map((r) => ({ url: `${SITE_URL}/articles/${r.slug}`, lastModified: iso(r.updated_at), changeFrequency: "monthly" as const, priority: 0.7 })),
+    ...rows.events.map((r) => ({ url: `${SITE_URL}/events/${r.slug}`, lastModified: iso(r.updated_at), changeFrequency: "weekly" as const, priority: 0.6 })),
   ];
 }

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { permanentRedirect } from "next/navigation";
+import { COLLECTIONS, collectionForType } from "@/lib/collections";
 import { AVAILABILITY, distinctCountries, listOpportunities, OPPORTUNITY_SORTS } from "@/lib/data";
 import { FUNDING, LEVELS, OPPORTUNITY_TYPES } from "@/lib/labels";
 import { Container, EmptyState, OpportunityCard, PageHeader } from "@/components/ui";
@@ -26,6 +28,10 @@ export default async function OpportunitiesPage({ searchParams }: { searchParams
     status: pick(one(sp.status), AVAILABILITY) ?? (one(sp.show) === "all" ? "all" : "open"),
     sort: pick(one(sp.sort), OPPORTUNITY_SORTS) ?? "deadline",
   };
+  // A bare type filter has its own landing page (better for search): /opportunities?type=scholarship → /scholarships
+  const onlyType = f.type && Object.keys(sp).every((k) => k === "type");
+  const col = onlyType ? collectionForType(f.type!) : undefined;
+  if (col) permanentRedirect(COLLECTIONS[col[0]].path);
   const [items, countries] = await Promise.all([listOpportunities(f), distinctCountries()]);
   const filtered = Boolean(f.q || f.type || f.level || f.country || f.funding || f.status !== "open" || f.sort !== "deadline");
 

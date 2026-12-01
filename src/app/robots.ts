@@ -15,11 +15,17 @@ const AI_BOTS = [
   "Amazonbot", "DuckAssistBot", "Meta-ExternalAgent", "CCBot",
 ];
 
+/**
+ * Not worth crawling: the admin, the analytics endpoint, internal search results and
+ * re-sorted copies of listing pages (Google advises blocking these to save crawl budget).
+ */
+const CRAWL_WASTE = ["/admin", "/api/", "/*?q=", "/*&q=", "/*?sort=", "/*&sort=", "/*?status=", "/*&status="];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow: ["/admin"] },
-      { userAgent: AI_BOTS, allow: ["/", "/llms.txt", "/llms-full.txt"], disallow: ["/admin"] },
+      { userAgent: "*", allow: "/", disallow: CRAWL_WASTE },
+      { userAgent: AI_BOTS, allow: ["/", "/llms.txt", "/llms-full.txt"], disallow: CRAWL_WASTE },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,

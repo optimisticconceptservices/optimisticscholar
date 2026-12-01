@@ -86,6 +86,25 @@ Google AdSense stays off until `NEXT_PUBLIC_ADSENSE_CLIENT` is set (see
 `.env.example`); that switches on the ad script, ads.txt, the privacy-policy
 advertising section and the extra security-policy hosts.
 
+## SEO
+
+- **Landing pages** for what people search: `/scholarships`, `/fellowships`, `/research-grants`,
+  `/academic-jobs`, `/programmes`, each with level (`/scholarships/masters`), funding
+  (`/scholarships/fully-funded`) and country (`/scholarships/in-united-kingdom`) pages.
+  Empty ones are `noindex` until they have listings. Titles carry the academic year (rolls over each September).
+- **Structured data**: Organization, WebSite, CollectionPage/ItemList, BreadcrumbList,
+  Article (with image), Event (image, status, location), JobPosting (Google Jobs fields,
+  dropped when closed), MonetaryGrant. Stable images at `/og/<type>/<slug>`.
+- **Sitemap** lists every page and landing page with real `lastmod`; **robots.txt** blocks
+  internal search/sort URLs and `/api/`; Vercel deployment URLs send `noindex`.
+- **Redirects**: old WordPress-style addresses (`/post-name/`, `/2024/05/post-name`, `.html`,
+  `/category/…`, `/tag/…`, `/feed/`) forward automatically; the admin **Redirects** page adds
+  custom ones and lists broken links people actually hit.
+- **IndexNow** pings Bing and others on publish (key at `/indexnow.txt`, derived automatically).
+- Detail pages are cached (refreshed every 10 minutes and instantly on admin save).
+- Add `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` / `NEXT_PUBLIC_BING_SITE_VERIFICATION` to verify in
+  Search Console / Bing Webmaster Tools, then submit `/sitemap.xml`.
+
 ## Security
 
 - Admin login is a single password; sessions are signed HTTP-only cookies

@@ -6,16 +6,22 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getOpportunity, relatedOpportunities } from "@/lib/data";
 import { FUNDING, LEVELS, OPPORTUNITY_TYPES, label } from "@/lib/labels";
-import { deadlineStatus, deadlineText, formatDate, SITE_URL } from "@/lib/format";
+import { deadlineStatus, deadlineText, formatDate, SITE_NAME, SITE_URL } from "@/lib/format";
 import { Breadcrumbs, Container, OpportunityCard, StatusBadge } from "@/components/ui";
 import { Markdown } from "@/components/Markdown";
 import { ReopenPanel } from "@/components/ReopenPanel";
+import { COLLECTIONS, collectionForType, countryPhrase, countrySlug, LEVEL_FACETS } from "@/lib/collections";
+import { markdownToText } from "@/lib/seo";
 import { ShareButtons } from "@/components/ShareButtons";
 import { CalendarButtons } from "@/components/CalendarButtons";
 import { deadlineCalItem } from "@/lib/cal-items";
 import { Icon } from "@/components/Icon";
 
-export const dynamic = "force-dynamic";
+// Cached and served instantly; rebuilt at most every 10 minutes, and immediately
+// whenever the admin saves (revalidatePath). Pages are generated on first visit,
+// so the build never needs the database.
+export const revalidate = 600;
+export async function generateStaticParams() { return []; }
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -37,14 +43,38 @@ export default async function OpportunityPage({ params }: Props) {
     ["Deadline", deadlineText(o.deadline)],
   ];
   const url = `${SITE_URL}/opportunities/${o.slug}`;
+  const col = collectionForType(o.type);
+  const colPath = col ? COLLECTIONS[col[0]].path : "/opportunities";
+  const colName = col ? COLLECTIONS[col[0]].plural : "Opportunities";
+  const plain = `${o.summary}
+
+${markdownToText(o.body)}`.trim();
+  const country = o.country.split(",")[0]?.trim();
+  const isJob = o.type === "job";
+  const main = isJob
+    ? (closed ? null : {
+        // Google Jobs: required title, description, datePosted, hiringOrganization, jobLocation; validThrough when known.
+        "@type": "JobPosting", title: o.title, description: plain, datePosted: o.created_at.slice(0, 10),
+        ...(o.deadline ? { validThrough: `${o.deadline}T23:59:59Z` } : {}),
+        hiringOrganization: { "@type": "Organization", name: o.provider || SITE_NAME, ...(o.official_url ? { sameAs: o.official_url } : {}) },
+        ...(country ? { jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressCountry: country } } } : {}),
+        directApply: false, url,
+      })
+    : {
+        "@type": "MonetaryGrant", name: o.title, description: plain.slice(0, 5000), url,
+        ...(o.provider ? { funder: { "@type": "Organization", name: o.provider, ...(o.official_url ? { url: o.official_url } : {}) } } : {}),
+        ...(o.official_url ? { sameAs: o.official_url } : {}),
+        ...(o.amount ? { amount: { "@type": "MonetaryAmount", description: o.amount } } : {}),
+      };
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": o.type === "job" ? "JobPosting" : "MonetaryGrant", name: o.title, ...(o.type === "job" ? { title: o.title, datePosted: o.created_at.slice(0, 10), hiringOrganization: { "@type": "Organization", name: o.provider }, ...(o.deadline ? { validThrough: o.deadline } : {}) } : { funder: { "@type": "Organization", name: o.provider } }), description: o.summary, url },
+      ...(main ? [main] : []),
       { "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
         { "@type": "ListItem", position: 2, name: "Opportunities", item: `${SITE_URL}/opportunities` },
-        { "@type": "ListItem", position: 3, name: o.title, item: url },
+        ...(col ? [{ "@type": "ListItem", position: 3, name: colName, item: `${SITE_URL}${colPath}` }] : []),
+        { "@type": "ListItem", position: col ? 4 : 3, name: o.title, item: url },
       ] },
     ],
   };
@@ -53,7 +83,7 @@ export default async function OpportunityPage({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Container className="py-10">
-        <Breadcrumbs items={[{ href: "/opportunities", label: "Opportunities" }]} />
+        <Breadcrumbs items={[{ href: "/opportunities", label: "Opportunities" }, ...(col ? [{ href: colPath, label: colName }] : [])]} />
         <div className="grid gap-10 lg:grid-cols-[1fr_320px]">
           <article className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
@@ -111,6 +141,16 @@ export default async function OpportunityPage({ params }: Props) {
             <h2 className="mb-6 text-2xl">Similar opportunities</h2>
             <div className="reveal-stagger grid gap-4 md:grid-cols-3">{related.map((r) => <OpportunityCard key={r.id} o={r} />)}</div>
           </section>
+        )}
+        {col && (
+          <nav aria-label="Related pages" className="mt-10 flex flex-wrap gap-2 text-sm">
+            <Link href={colPath} className="btn btn-outline btn-sm">All {colName.toLowerCase()}</Link>
+            {country && <Link href={`${colPath}/in-${countrySlug(country)}`} className="btn btn-outline btn-sm">{colName} in {countryPhrase(country)}</Link>}
+            {o.funding === "fully_funded" && <Link href={`${colPath}/fully-funded`} className="btn btn-outline btn-sm">Fully funded {colName.toLowerCase()}</Link>}
+            {Object.entries(LEVEL_FACETS).filter(([, l]) => l.level === o.level).map(([slug, l]) => (
+              <Link key={slug} href={`${colPath}/${slug}`} className="btn btn-outline btn-sm">{l.label} {colName.toLowerCase()}</Link>
+            ))}
+          </nav>
         )}
       </Container>
     </>

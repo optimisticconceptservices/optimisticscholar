@@ -17,9 +17,9 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 export const dynamic = "force-dynamic";
 
 const CATEGORIES: { label: string; short: string; href: string; icon: IconName; mobile: boolean }[] = [
-  { label: "Scholarships & Fellowships", short: "Scholarships", href: "/opportunities?type=scholarship", icon: "trophy", mobile: true },
-  { label: "Research Grants", short: "Research", href: "/opportunities?type=grant", icon: "microscope", mobile: true },
-  { label: "Academic Careers", short: "Careers", href: "/opportunities?type=job", icon: "briefcase", mobile: true },
+  { label: "Scholarships & Fellowships", short: "Scholarships", href: "/scholarships", icon: "trophy", mobile: true },
+  { label: "Research Grants", short: "Research", href: "/research-grants", icon: "microscope", mobile: true },
+  { label: "Academic Careers", short: "Careers", href: "/academic-jobs", icon: "briefcase", mobile: true },
   { label: "Conferences & Events", short: "Events", href: "/events", icon: "calendar", mobile: true },
   { label: "Research & Publishing", short: "Publishing", href: "/research", icon: "book", mobile: false },
   { label: "Learning Resources", short: "Learning", href: "/learning", icon: "users", mobile: false },

@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV !== "production";
 
+/** The site's public host (from NEXT_PUBLIC_SITE_URL); other hosts get "noindex". */
+const CANONICAL_HOST = (() => {
+  try { const h = new URL(process.env.NEXT_PUBLIC_SITE_URL || "").host; return h && !/localhost|127\.0\.0\.1/.test(h) ? h : ""; } catch { return ""; }
+})();
+
 // Google AdSense (and its consent banner) need a few Google domains, but only once ads are switched on.
 const ads = /^ca-pub-\d{10,20}$/.test((process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "").trim());
 const AD_HOSTS = ads
@@ -49,6 +54,8 @@ const config: NextConfig = {
         ],
       },
       { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      // Vercel also serves each deployment at its own *.vercel.app address; keep those copies out of Google.
+      ...(CANONICAL_HOST ? [{ source: "/:path*", missing: [{ type: "host" as const, value: CANONICAL_HOST }], headers: [{ key: "X-Robots-Tag", value: "noindex" }] }] : []),
     ];
   },
 };

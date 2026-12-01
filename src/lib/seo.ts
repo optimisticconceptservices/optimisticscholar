@@ -18,3 +18,16 @@ export function itemMetadata(item: Seo & { title: string }, opts: {
     twitter: { card: "summary_large_image", title, description },
   };
 }
+
+/** Plain text from the site's Markdown (for structured-data descriptions). */
+export function markdownToText(md: string) {
+  return md
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")          // images
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")         // links → their text
+    .replace(/^#{1,6}\s+/gm, "")                     // heading marks
+    .replace(/^\s*>\s?/gm, "")                       // quotes
+    .replace(/\*\*|\*|__|`/g, "")                    // emphasis / code marks
+    .replace(/^\s*---+\s*$/gm, "")                   // dividers
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}

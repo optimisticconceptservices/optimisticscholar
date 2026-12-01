@@ -1,5 +1,5 @@
 -- ============================================================================
--- Optimistic Scholar — database schema (Postgres / Supabase), version 3
+-- Optimistic Scholar — database schema (Postgres / Supabase), version 4
 -- GENERATED from src/lib/schema.ts by `npm run db:schema` — edit that file, not this one.
 --
 -- You normally do NOT need to run this: the website creates and updates these
@@ -7,7 +7,7 @@
 -- (Supabase → SQL Editor → New query → paste → Run), to review the structure,
 -- or to rebuild an empty database. Every statement is safe to run again.
 --
--- Tables: opportunities, articles, events, subscribers, messages, testimonials, submissions, page_views, site_events, reopen_alerts, schema_meta
+-- Tables: opportunities, articles, events, subscribers, messages, testimonials, submissions, page_views, site_events, reopen_alerts, redirects, broken_links, schema_meta
 --   opportunities  scholarships, fellowships, grants, jobs, programmes
 --   articles       Research / Knowledge / Learning posts (category column)
 --   events         conferences, webinars, workshops
@@ -205,6 +205,23 @@ CREATE TABLE IF NOT EXISTS reopen_alerts (
 );
 CREATE INDEX IF NOT EXISTS idx_alert_opp ON reopen_alerts (opportunity_id);
 
+-- ── Version 4: SEO redirects (e.g. old WordPress addresses) and a log of broken links ──
+CREATE TABLE IF NOT EXISTS redirects (
+  id SERIAL PRIMARY KEY,
+  from_path TEXT NOT NULL UNIQUE,          -- e.g. /2024/05/old-post (lower case, no trailing slash)
+  to_path TEXT NOT NULL,                   -- e.g. /articles/new-post or a full https:// address
+  hits INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT to_char(timezone('UTC', now()), 'YYYY-MM-DD HH24:MI:SS')
+);
+
+-- Addresses that were requested but do not exist (no personal data), to fix with redirects.
+CREATE TABLE IF NOT EXISTS broken_links (
+  path TEXT PRIMARY KEY,
+  hits INTEGER NOT NULL DEFAULT 1,
+  referrer TEXT NOT NULL DEFAULT '',
+  last_seen TEXT NOT NULL DEFAULT to_char(timezone('UTC', now()), 'YYYY-MM-DD HH24:MI:SS')
+);
+
 -- Supabase exposes tables in "public" through its REST API using the publishable key.
 -- Row Level Security with no policies blocks that API completely; the website's own
 -- server connection (the table owner) is unaffected. Never add public policies here.
@@ -218,9 +235,11 @@ ALTER TABLE submissions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE page_views ENABLE ROW LEVEL SECURITY;
 ALTER TABLE site_events ENABLE ROW LEVEL SECURITY;
 ALTER TABLE reopen_alerts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE redirects ENABLE ROW LEVEL SECURITY;
+ALTER TABLE broken_links ENABLE ROW LEVEL SECURITY;
 ALTER TABLE schema_meta ENABLE ROW LEVEL SECURITY;
 
-INSERT INTO schema_meta (id, version) VALUES (1, 3)
+INSERT INTO schema_meta (id, version) VALUES (1, 4)
   ON CONFLICT (id) DO UPDATE SET version = EXCLUDED.version;
 
 COMMIT;

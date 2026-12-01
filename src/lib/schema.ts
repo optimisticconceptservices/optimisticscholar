@@ -15,10 +15,10 @@ const STAMPS = `
   created_at TEXT NOT NULL DEFAULT ${NOW},
   updated_at TEXT NOT NULL DEFAULT ${NOW}`;
 
-export const TABLES = ["opportunities", "articles", "events", "subscribers", "messages", "testimonials", "submissions", "page_views", "site_events", "reopen_alerts", "schema_meta"];
+export const TABLES = ["opportunities", "articles", "events", "subscribers", "messages", "testimonials", "submissions", "page_views", "site_events", "reopen_alerts", "redirects", "broken_links", "schema_meta"];
 
 /** Bump this whenever SCHEMA_SQL changes, so existing databases apply the change once. */
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 
 export const SCHEMA_SQL = `
 -- Runs inside one transaction (see db.ts): all or nothing. SET LOCAL keeps the
@@ -182,6 +182,23 @@ CREATE TABLE IF NOT EXISTS reopen_alerts (
   UNIQUE (opportunity_id, email)
 );
 CREATE INDEX IF NOT EXISTS idx_alert_opp ON reopen_alerts (opportunity_id);
+
+-- ── Version 4: SEO redirects (e.g. old WordPress addresses) and a log of broken links ──
+CREATE TABLE IF NOT EXISTS redirects (
+  id SERIAL PRIMARY KEY,
+  from_path TEXT NOT NULL UNIQUE,          -- e.g. /2024/05/old-post (lower case, no trailing slash)
+  to_path TEXT NOT NULL,                   -- e.g. /articles/new-post or a full https:// address
+  hits INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT ${NOW}
+);
+
+-- Addresses that were requested but do not exist (no personal data), to fix with redirects.
+CREATE TABLE IF NOT EXISTS broken_links (
+  path TEXT PRIMARY KEY,
+  hits INTEGER NOT NULL DEFAULT 1,
+  referrer TEXT NOT NULL DEFAULT '',
+  last_seen TEXT NOT NULL DEFAULT ${NOW}
+);
 
 -- Supabase exposes tables in "public" through its REST API using the publishable key.
 -- Row Level Security with no policies blocks that API completely; the website's own
