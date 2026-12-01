@@ -5,7 +5,7 @@ import { sectionForCategory } from "@/lib/labels";
 
 export const dynamic = "force-dynamic";
 
-type SP = Promise<{ category?: string; q?: string }>;
+type SP = Promise<{ category?: string; q?: string; sort?: string }>;
 
 export async function generateMetadata({ searchParams }: { searchParams: SP }): Promise<Metadata> {
   const { q } = await searchParams;
@@ -19,11 +19,11 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
 }
 
 export default async function ArticlesPage({ searchParams }: { searchParams: SP }) {
-  const { category, q } = await searchParams;
+  const { category, q, sort } = await searchParams;
   // Old links like /articles?category=research now live at /research.
   if (category) {
     const s = sectionForCategory(category);
     permanentRedirect(q ? `${s.path}?q=${encodeURIComponent(q)}` : s.path);
   }
-  return <ArticleListing q={q} />;
+  return <ArticleListing q={q} sort={sort} />;
 }

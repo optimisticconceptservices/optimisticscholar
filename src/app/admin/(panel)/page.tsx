@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { query, run } from "@/lib/db";
+import { overview } from "@/lib/analytics";
 import { daysUntil, formatDate } from "@/lib/format";
 
 export default async function Dashboard() {
@@ -27,6 +28,12 @@ export default async function Dashboard() {
       "SELECT id, name, topic, created_at FROM messages WHERE is_read = 0 ORDER BY created_at DESC LIMIT 5"),
   ]);
   const c = Object.fromEntries(counts.map((r) => [r.k, Number(r.n)]));
+  const [week, reopened] = await Promise.all([
+    overview(7),
+    query<{ id: number; title: string; waiting: number; deadline: string | null }>(
+      `SELECT o.id, o.title, o.deadline, COUNT(r.id)::int AS waiting FROM reopen_alerts r JOIN opportunities o ON o.id = r.opportunity_id
+       GROUP BY o.id, o.title, o.deadline ORDER BY (o.deadline >= ?) DESC, waiting DESC LIMIT 5`, [today]),
+  ]);
   const TILES: [string, string, string][] = [
     ["Open opportunities", String(c.opportunities ?? 0), "/admin/opportunities"],
     ["Published articles", String(c.articles ?? 0), "/admin/articles"],
@@ -51,12 +58,23 @@ export default async function Dashboard() {
             <p className="text-sm text-ink-2">{l}</p><p className="mt-1 font-serif text-3xl text-navy">{n}</p></Link></li>
         ))}
       </ul>
-      <div className="mt-8 grid gap-6 lg:grid-cols-3">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-surface px-5 py-4">
+        <p className="text-sm text-ink-2">
+          <strong className="text-ink">Last 7 days:</strong> {week.cur.views.toLocaleString()} page views · {week.cur.visitors.toLocaleString()} visitors ·{" "}
+          {(week.cur.ev.read ?? 0).toLocaleString()} article reads · {(week.cur.ev.apply ?? 0).toLocaleString()} apply clicks · {week.subscribers.toLocaleString()} new subscribers
+        </p>
+        <Link href="/admin/analytics" className="btn btn-outline btn-sm">Open analytics</Link>
+      </div>
+      <div className="mt-8 grid gap-6 lg:grid-cols-2 xl:grid-cols-4">
         <Panel title="Closing soonest" empty="No upcoming deadlines.">
           {soon.map((o) => <Row key={o.id} href={`/admin/opportunities/${o.id}`} title={o.title} meta={`${formatDate(o.deadline)} · ${daysUntil(o.deadline)} days`} />)}
         </Panel>
         <Panel title="Needs re-verifying (90+ days)" empty="Everything is recently verified.">
           {stale.map((o) => <Row key={o.id} href={`/admin/opportunities/${o.id}`} title={o.title} meta={o.verified_on ? `Last checked ${formatDate(o.verified_on)}` : "Never verified"} />)}
+        </Panel>
+        <Panel title="Waiting for reopening" empty="Nobody has asked for a reopen alert yet.">
+          {reopened.map((r) => <Row key={r.id} href={`/admin/opportunities/${r.id}`} title={r.title}
+            meta={`${r.waiting} waiting · ${r.deadline && r.deadline >= today ? "reopened — notify them" : "still closed"}`} />)}
         </Panel>
         <Panel title="Unread messages" empty="No unread messages.">
           {messages.map((m) => <Row key={m.id} href="/admin/messages" title={m.name} meta={`${m.topic} · ${formatDate(m.created_at)}`} />)}

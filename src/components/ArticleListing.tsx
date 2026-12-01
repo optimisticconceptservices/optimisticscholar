@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { articleCounts, listArticles, type Article } from "@/lib/data";
+import { ARTICLE_SORTS, articleCounts, listArticles, type Article } from "@/lib/data";
 import { ARTICLE_SECTIONS, label, ARTICLE_CATEGORIES, type SectionKey } from "@/lib/labels";
 import { formatDate, readingMinutes } from "@/lib/format";
 import { AD_SLOTS } from "@/lib/ads";
@@ -45,19 +45,21 @@ function Card({ a }: { a: Article }) {
 }
 
 /** Article list used by /articles and the three section pages (/research, /knowledge, /learning). */
-export async function ArticleListing({ section, q: rawQ }: { section?: SectionKey; q?: string }) {
+export async function ArticleListing({ section, q: rawQ, sort: rawSort }: { section?: SectionKey; q?: string; sort?: string }) {
   const info = section ? ARTICLE_SECTIONS[section] : ALL;
   const category = section ? ARTICLE_SECTIONS[section].category : undefined;
   const q = rawQ?.trim().slice(0, 100) || "";
-  const [items, counts] = await Promise.all([listArticles(category, 60, q || undefined), articleCounts()]);
+  const sort = rawSort && rawSort in ARTICLE_SORTS ? rawSort : "";
+  const [items, counts] = await Promise.all([listArticles(category, 60, q || undefined, sort || undefined), articleCounts()]);
   const total = Object.values(counts).reduce((a, b) => a + b, 0);
   const tabs = [
     { href: "/articles", label: "All", count: total },
     ...Object.values(ARTICLE_SECTIONS).map((s) => ({ href: s.path, label: s.name, count: counts[s.category] ?? 0 })),
   ];
   // Search results are a plain grid; otherwise the newest (or pinned) article gets the large slot.
-  const lead: Article | undefined = q ? undefined : items[0];
-  const rest = q ? items : items.slice(1);
+  const plain = Boolean(q || sort);
+  const lead: Article | undefined = plain ? undefined : items[0];
+  const rest = plain ? items : items.slice(1);
   const first = rest.slice(0, 6);
   const more = rest.slice(6);
 
@@ -82,9 +84,18 @@ export async function ArticleListing({ section, q: rawQ }: { section?: SectionKe
         </Container>
       </section>
 
-      <Container className="py-10">
+      <Container className="py-10" data-search-results={q ? items.length : undefined}>
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <CategoryTabs tabs={tabs} active={info.path} />
+          <form action={info.path} method="get" className="flex items-center gap-2" aria-label="Sort articles">
+            {q && <input type="hidden" name="q" value={q} />}
+            <label className="flex items-center gap-2 text-sm"><span className="text-ink-2">Sort</span>
+              <select name="sort" defaultValue={sort} className="field h-10 w-auto py-0">
+                <option value="">Featured first</option>
+                {Object.entries(ARTICLE_SORTS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+              </select></label>
+            <button className="btn btn-outline btn-sm h-10">Apply</button>
+          </form>
           {q && (
             <p className="text-sm text-ink-2">
               {items.length} result{items.length === 1 ? "" : "s"} for <strong className="text-ink">&ldquo;{q}&rdquo;</strong> ·{" "}

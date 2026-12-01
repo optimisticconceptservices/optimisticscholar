@@ -57,3 +57,16 @@ export const SITE_NAME = "Optimistic Scholar";
 export function readingMinutes(text: string) {
   return Math.max(1, Math.round(text.trim().split(/\s+/).length / 220));
 }
+
+/**
+ * Rough date the next round of a closed, usually-yearly opportunity opens:
+ * about 8 months after the last deadline (most open 3–5 months before the next
+ * deadline), rolled forward by a year at a time until it is in the future. Always shown as an estimate.
+ */
+export function nextRoundEstimate(deadline: string) {
+  const d = new Date(`${deadline.slice(0, 10)}T00:00:00Z`);
+  d.setUTCMonth(d.getUTCMonth() + 8);
+  const now = Date.now();
+  while (d.getTime() < now) d.setUTCFullYear(d.getUTCFullYear() + 1);
+  return d.toISOString().slice(0, 10);
+}

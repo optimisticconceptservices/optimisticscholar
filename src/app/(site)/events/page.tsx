@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { pastEvents, upcomingEvents, type EventItem } from "@/lib/data";
+import { listEvents, type EventItem } from "@/lib/data";
 import { EVENT_KINDS, EVENT_MODES, label } from "@/lib/labels";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { Container, EmptyState, PageHeader } from "@/components/ui";
@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Academic Events, Webinars & Conferences",
-  description: "Upcoming webinars, workshops and conferences for students and researchers.",
+  description: "Upcoming webinars, workshops and conferences for students and researchers. Filter by online or in person, and sort by date.",
   alternates: { canonical: "/events" },
 };
 
@@ -29,22 +29,49 @@ function EventRow({ e }: { e: EventItem }) {
   );
 }
 
-export default async function EventsPage() {
-  const [upcoming, past] = await Promise.all([upcomingEvents(), pastEvents()]);
+type SP = Promise<{ when?: string; mode?: string; sort?: string }>;
+
+export default async function EventsPage({ searchParams }: { searchParams: SP }) {
+  const sp = await searchParams;
+  const when = sp.when === "past" ? "past" : "upcoming";
+  const mode = sp.mode && sp.mode in EVENT_MODES ? sp.mode : "";
+  const sort = sp.sort === "latest" || sp.sort === "soonest" ? sp.sort : when === "past" ? "latest" : "soonest";
+  const items = await listEvents({ when, mode, sort });
+  const tab = (w: string, text: string) => {
+    const params = new URLSearchParams({ ...(w === "past" ? { when: w } : {}), ...(mode ? { mode } : {}) }).toString();
+    return (
+      <Link href={`/events${params ? `?${params}` : ""}`} aria-current={when === w ? "page" : undefined}
+        className={`rounded-full px-4 py-2 text-sm font-medium ${when === w ? "bg-navy text-white" : "text-ink-2 hover:text-navy"}`}>{text}</Link>
+    );
+  };
+
   return (
     <>
       <PageHeader kicker="Events" title="Webinars, workshops & conferences" intro="Learn from experts and meet other scholars — online and in person." />
       <Container className="py-10">
-        <h2 className="sr-only">Upcoming events</h2>
-        {upcoming.length
-          ? <ol className="divide-y divide-line rounded-2xl border border-line bg-surface">{upcoming.map((e) => <EventRow key={e.id} e={e} />)}</ol>
-          : <EmptyState title="No upcoming events" body="Subscribe to our newsletter to hear about the next one." />}
-        {past.length > 0 && (
-          <section className="reveal mt-14">
-            <h2 className="mb-4 text-2xl">Past events</h2>
-            <ol className="divide-y divide-line rounded-2xl border border-line bg-surface opacity-80">{past.map((e) => <EventRow key={e.id} e={e} />)}</ol>
-          </section>
-        )}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <nav aria-label="Upcoming or past" className="flex gap-1 rounded-full border border-line bg-surface p-1">
+            {tab("upcoming", "Upcoming")}{tab("past", "Past events")}
+          </nav>
+          <form method="get" className="flex flex-wrap items-center gap-2" aria-label="Filter events">
+            {when === "past" && <input type="hidden" name="when" value="past" />}
+            <label className="flex items-center gap-2 text-sm"><span className="text-ink-2">Format</span>
+              <select name="mode" defaultValue={mode} className="field h-10 w-auto py-0">
+                <option value="">Any</option>
+                {Object.entries(EVENT_MODES).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+              </select></label>
+            <label className="flex items-center gap-2 text-sm"><span className="text-ink-2">Sort</span>
+              <select name="sort" defaultValue={sort} className="field h-10 w-auto py-0">
+                <option value="soonest">Date: earliest first</option>
+                <option value="latest">Date: latest first</option>
+              </select></label>
+            <button className="btn btn-outline btn-sm h-10">Apply</button>
+          </form>
+        </div>
+        <h2 className="sr-only">{when === "past" ? "Past events" : "Upcoming events"}</h2>
+        {items.length
+          ? <ol className="reveal-stagger divide-y divide-line rounded-2xl border border-line bg-surface">{items.map((e) => <EventRow key={e.id} e={e} />)}</ol>
+          : <EmptyState title={when === "past" ? "No past events" : "No upcoming events"} body={when === "past" ? undefined : "Join the newsletter to hear about the next one."} />}
       </Container>
     </>
   );

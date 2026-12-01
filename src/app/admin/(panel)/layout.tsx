@@ -16,6 +16,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     (SELECT COUNT(*)::int FROM testimonials WHERE submitted = 1 AND published = 0) AS stories`);
   const NAV: [string, string, number?][] = [
     ["/admin", "Dashboard"],
+    ["/admin/analytics", "Analytics"],
     ["/admin/opportunities", "Opportunities"],
     ["/admin/articles", "Articles"],
     ["/admin/events", "Events"],

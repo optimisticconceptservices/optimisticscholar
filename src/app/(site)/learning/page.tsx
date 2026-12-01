@@ -5,7 +5,7 @@ import { ARTICLE_SECTIONS } from "@/lib/labels";
 export const dynamic = "force-dynamic";
 
 const S = ARTICLE_SECTIONS.learning;
-type SP = Promise<{ q?: string }>;
+type SP = Promise<{ q?: string; sort?: string }>;
 
 export async function generateMetadata({ searchParams }: { searchParams: SP }): Promise<Metadata> {
   const { q } = await searchParams;
@@ -18,5 +18,6 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
 }
 
 export default async function Page({ searchParams }: { searchParams: SP }) {
-  return <ArticleListing section="learning" q={(await searchParams).q} />;
+  const sp = await searchParams;
+  return <ArticleListing section="learning" q={sp.q} sort={sp.sort} />;
 }

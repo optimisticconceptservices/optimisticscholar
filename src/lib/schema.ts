@@ -15,10 +15,10 @@ const STAMPS = `
   created_at TEXT NOT NULL DEFAULT ${NOW},
   updated_at TEXT NOT NULL DEFAULT ${NOW}`;
 
-export const TABLES = ["opportunities", "articles", "events", "subscribers", "messages", "testimonials", "submissions", "schema_meta"];
+export const TABLES = ["opportunities", "articles", "events", "subscribers", "messages", "testimonials", "submissions", "page_views", "site_events", "reopen_alerts", "schema_meta"];
 
 /** Bump this whenever SCHEMA_SQL changes, so existing databases apply the change once. */
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 export const SCHEMA_SQL = `
 -- Runs inside one transaction (see db.ts): all or nothing. SET LOCAL keeps the
@@ -138,6 +138,50 @@ CREATE INDEX IF NOT EXISTS idx_opp_pub ON opportunities (published, deadline);
 CREATE INDEX IF NOT EXISTS idx_art_pub ON articles (published, published_on);
 CREATE INDEX IF NOT EXISTS idx_evt_pub ON events (published, starts_at);
 CREATE INDEX IF NOT EXISTS idx_sub_status ON submissions (status, created_at);
+
+-- ── Version 3: privacy-friendly usage analytics and reopen alerts ──
+-- No cookies, no IP addresses: "visitor" is a hash that changes every day,
+-- so people cannot be recognised across days or identified.
+CREATE TABLE IF NOT EXISTS page_views (
+  id BIGSERIAL PRIMARY KEY,
+  day TEXT NOT NULL,                       -- YYYY-MM-DD (UTC)
+  created_at TEXT NOT NULL DEFAULT ${NOW},
+  path TEXT NOT NULL,                      -- without query string
+  kind TEXT NOT NULL DEFAULT 'page',       -- home, opportunity, article, event, listing, page
+  slug TEXT NOT NULL DEFAULT '',
+  query TEXT NOT NULL DEFAULT '',          -- search words, when the page is a search
+  results INTEGER,                         -- number of search results shown
+  referrer TEXT NOT NULL DEFAULT '',       -- referring website (domain only)
+  country TEXT NOT NULL DEFAULT '',
+  device TEXT NOT NULL DEFAULT '',
+  visitor TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS idx_pv_day ON page_views (day);
+CREATE INDEX IF NOT EXISTS idx_pv_item ON page_views (kind, slug, day);
+
+CREATE TABLE IF NOT EXISTS site_events (
+  id BIGSERIAL PRIMARY KEY,
+  day TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT ${NOW},
+  name TEXT NOT NULL,                      -- read, apply, share, calendar, reminder, popup_shown, popup_joined, popup_dismissed
+  kind TEXT NOT NULL DEFAULT '',
+  slug TEXT NOT NULL DEFAULT '',
+  value TEXT NOT NULL DEFAULT '',          -- e.g. the network for "share"
+  visitor TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS idx_ev_day ON site_events (day, name);
+CREATE INDEX IF NOT EXISTS idx_ev_item ON site_events (name, kind, slug);
+
+-- "Email me when it reopens" for closed opportunities. Deleted once people are notified.
+CREATE TABLE IF NOT EXISTS reopen_alerts (
+  id SERIAL PRIMARY KEY,
+  opportunity_id INTEGER NOT NULL REFERENCES opportunities (id) ON DELETE CASCADE,
+  email TEXT NOT NULL,
+  consent_version TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT ${NOW},
+  UNIQUE (opportunity_id, email)
+);
+CREATE INDEX IF NOT EXISTS idx_alert_opp ON reopen_alerts (opportunity_id);
 
 -- Supabase exposes tables in "public" through its REST API using the publishable key.
 -- Row Level Security with no policies blocks that API completely; the website's own

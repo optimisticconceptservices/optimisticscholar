@@ -53,18 +53,18 @@ export function ShareButtons({ path, title, label = "Share", compact = false }: 
     <div className="flex flex-wrap items-center gap-2">
       {label && !native && <span className={`text-sm font-semibold text-navy ${compact ? "w-full" : "mr-1"}`}>{label}</span>}
       {native && (
-        <button type="button" onClick={shareNative} className="btn btn-navy btn-sm">
+        <button type="button" onClick={shareNative} className="btn btn-navy btn-sm" data-track="share" data-track-value="native">
           <Icon name="share" size={17} /> Share
         </button>
       )}
       {NETWORKS.map((n) => (
         <a key={n.name} href={n.href(url, title)} target={n.name === "Email" ? undefined : "_blank"} rel="noopener noreferrer"
-          aria-label={`Share on ${n.name}`} title={`Share on ${n.name}`}
+          aria-label={`Share on ${n.name}`} title={`Share on ${n.name}`} data-track="share" data-track-value={n.name}
           className={`${btn} hover:bg-(--brand)`} style={{ ["--brand" as string]: n.color }}>
           <Icon name={n.icon} size={size} weight={n.icon === "mail" ? "regular" : "fill"} />
         </a>
       ))}
-      <button type="button" onClick={copy} aria-label="Copy link" title="Copy link" className={`${btn} hover:bg-navy`}>
+      <button type="button" onClick={copy} aria-label="Copy link" title="Copy link" data-track="share" data-track-value="copy-link" className={`${btn} hover:bg-navy`}>
         <Icon name="link" size={size} />
       </button>
       <div role="status" aria-live="polite">

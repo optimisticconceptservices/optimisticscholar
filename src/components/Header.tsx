@@ -20,6 +20,7 @@ const NAV: NavItem[] = [
       { label: "Academic jobs", href: "/opportunities?type=job" },
       { label: "Programmes", href: "/opportunities?type=programme" },
       { label: "All opportunities", href: "/opportunities" },
+      { label: "Closed (reopen alerts)", href: "/opportunities/closed" },
     ],
   },
   { label: "Research", href: "/research" },

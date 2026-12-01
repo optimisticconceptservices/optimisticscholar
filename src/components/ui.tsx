@@ -4,8 +4,8 @@ import type { Opportunity } from "@/lib/data";
 import { deadlineStatus, deadlineText } from "@/lib/format";
 import { FUNDING, LEVELS, OPPORTUNITY_TYPES, label } from "@/lib/labels";
 
-export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto max-w-7xl px-4 sm:px-8 ${className}`}>{children}</div>;
+export function Container({ children, className = "", ...rest }: { children: ReactNode; className?: string } & Omit<React.HTMLAttributes<HTMLDivElement>, "className" | "children"> & { [k: `data-${string}`]: string | number | undefined }) {
+  return <div className={`mx-auto max-w-7xl px-4 sm:px-8 ${className}`} {...rest}>{children}</div>;
 }
 
 export function Kicker({ children }: { children: ReactNode }) {

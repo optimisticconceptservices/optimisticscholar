@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { distinctCountries, listOpportunities } from "@/lib/data";
+import { AVAILABILITY, distinctCountries, listOpportunities, OPPORTUNITY_SORTS } from "@/lib/data";
 import { FUNDING, LEVELS, OPPORTUNITY_TYPES } from "@/lib/labels";
 import { Container, EmptyState, OpportunityCard, PageHeader } from "@/components/ui";
+import { Icon } from "@/components/Icon";
 
 export const dynamic = "force-dynamic";
 
@@ -14,15 +15,19 @@ export const metadata: Metadata = {
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)?.trim().slice(0, 100) || undefined;
+/** The value if it is one of the allowed options, otherwise undefined. */
+const pick = (v: string | undefined, options: Record<string, string>) => (v && v in options ? v : undefined);
 
 export default async function OpportunitiesPage({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const f = {
     q: one(sp.q), type: one(sp.type), level: one(sp.level), country: one(sp.country), funding: one(sp.funding),
-    show: one(sp.show) === "all" ? ("all" as const) : ("open" as const),
+    // "show=all" is the old link format for "all, including closed".
+    status: pick(one(sp.status), AVAILABILITY) ?? (one(sp.show) === "all" ? "all" : "open"),
+    sort: pick(one(sp.sort), OPPORTUNITY_SORTS) ?? "deadline",
   };
   const [items, countries] = await Promise.all([listOpportunities(f), distinctCountries()]);
-  const filtered = Boolean(f.q || f.type || f.level || f.country || f.funding || f.show === "all");
+  const filtered = Boolean(f.q || f.type || f.level || f.country || f.funding || f.status !== "open" || f.sort !== "deadline");
 
   return (
     <>
@@ -54,21 +59,29 @@ export default async function OpportunitiesPage({ searchParams }: { searchParams
                 <option value="">Any funding</option>
                 {Object.entries(FUNDING).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
               </select></label>
-            <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" name="show" value="all" defaultChecked={f.show === "all"} className="h-4 w-4 accent-navy" />
-              Include closed opportunities
-            </label>
+            <label className="block"><span className="label">Availability</span>
+              <select name="status" defaultValue={f.status} className="field">
+                {Object.entries(AVAILABILITY).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+              </select></label>
+            <label className="block"><span className="label">Sort by</span>
+              <select name="sort" defaultValue={f.sort} className="field">
+                {Object.entries(OPPORTUNITY_SORTS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+              </select></label>
             <div className="flex gap-2 pt-1">
               <button type="submit" className="btn btn-navy flex-1">Apply</button>
               {filtered && <Link href="/opportunities" className="btn btn-outline">Clear</Link>}
             </div>
           </form>
+          <Link href="/opportunities/closed" className="mt-4 flex items-center justify-between rounded-2xl border border-line bg-surface p-4 text-sm hover:border-navy/30">
+            <span><span className="block font-semibold text-navy">Closed opportunities</span><span className="text-ink-2">Get an alert when they reopen</span></span>
+            <Icon name="arrow" size={16} className="text-navy" />
+          </Link>
         </aside>
-        <section aria-live="polite">
+        <section aria-live="polite" data-search-results={f.q ? items.length : undefined}>
           <p className="mb-4 text-sm text-ink-2">{items.length} {items.length === 1 ? "opportunity" : "opportunities"}{filtered ? " match your filters" : ""}</p>
           {items.length
             ? <div className="reveal-stagger grid gap-4 md:grid-cols-2">{items.map((o) => <OpportunityCard key={o.id} o={o} />)}</div>
-            : <EmptyState title="Nothing matches those filters" body="Try fewer filters, or include closed opportunities." />}
+            : <EmptyState title="Nothing matches those filters" body="Try fewer filters, choose “All, including closed”, or browse closed opportunities and set a reopen alert." />}
         </section>
       </Container>
     </>

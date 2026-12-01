@@ -8,7 +8,7 @@ function ConsentLine() {
   const [before, after] = CONSENT_TEXT.split("privacy policy");
   return <>{before}<a href="/privacy" className="underline">privacy policy</a>{after}</>;
 }
-import { sendMessage, submitSuggestion, submitTestimonial, subscribe, unsubscribe, type FormState } from "@/app/actions";
+import { sendMessage, submitSuggestion, submitTestimonial, subscribe, subscribeReopen, unsubscribe, type FormState } from "@/app/actions";
 import { CONTACT_TOPICS, NEWSLETTER_TOPICS, SUBMISSION_KINDS } from "@/lib/labels";
 
 function Note({ state }: { state: FormState }) {
@@ -201,6 +201,26 @@ export function SuggestForm({ defaultKind = "opportunity" }: { defaultKind?: str
       </div>
       <p className="text-xs text-ink-3">Listings are free. We verify every submission against its official source before publishing, and may edit for clarity.</p>
       <button type="submit" disabled={pending} className="btn btn-red">{pending ? "Sending…" : "Send suggestion"}</button>
+      <Note state={state} />
+    </form>
+  );
+}
+
+/** "Email me when it reopens" form for a closed opportunity. */
+export function ReopenAlertForm({ opportunityId }: { opportunityId: number }) {
+  const [state, action, pending] = useActionState(subscribeReopen.bind(null, opportunityId), null);
+  if (state?.ok) return <p role="status" className="rounded-xl bg-ok/10 p-3 text-sm font-medium text-ok">{state.message}</p>;
+  return (
+    <form action={action} className="relative space-y-3">
+      <Honeypot />
+      <label className="block"><span className="sr-only">Email address</span>
+        <input name="email" type="email" required autoComplete="email" placeholder="Your email address" className="field h-11" /></label>
+      <label className="flex items-start gap-2.5 text-sm text-ink-2">
+        <input type="checkbox" name="newsletter" className="mt-0.5 h-4 w-4 shrink-0 accent-navy" />
+        Also send me the free newsletter with other open opportunities
+      </label>
+      <button type="submit" disabled={pending} className="btn btn-navy w-full" data-track="reminder" data-track-value="email">{pending ? "Saving…" : "Email me when it reopens"}</button>
+      <p className="text-xs leading-relaxed text-ink-3">We email you once when it reopens, then delete your address. See our <a href="/privacy" className="underline">privacy policy</a>.</p>
       <Note state={state} />
     </form>
   );

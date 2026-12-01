@@ -144,3 +144,9 @@ html[data-scrolled] .site-header { box-shadow: 0 8px 30px rgba(7, 27, 103, 0.08)
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* Admin analytics chart: one series colour per theme (dark is its own step, not a flip). */
+.chart-bar { fill: #2f4fc2; transition: opacity 0.15s; }
+.dark .chart-bar { fill: #8fa6ff; }
+.chart-col:hover .chart-bar { opacity: 0.75; }
+.chart-col:hover > rect { fill: color-mix(in srgb, var(--color-navy) 6%, transparent); }

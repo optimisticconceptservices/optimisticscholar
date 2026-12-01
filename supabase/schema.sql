@@ -1,5 +1,5 @@
 -- ============================================================================
--- Optimistic Scholar — database schema (Postgres / Supabase), version 2
+-- Optimistic Scholar — database schema (Postgres / Supabase), version 3
 -- GENERATED from src/lib/schema.ts by `npm run db:schema` — edit that file, not this one.
 --
 -- You normally do NOT need to run this: the website creates and updates these
@@ -7,7 +7,7 @@
 -- (Supabase → SQL Editor → New query → paste → Run), to review the structure,
 -- or to rebuild an empty database. Every statement is safe to run again.
 --
--- Tables: opportunities, articles, events, subscribers, messages, testimonials, submissions, schema_meta
+-- Tables: opportunities, articles, events, subscribers, messages, testimonials, submissions, page_views, site_events, reopen_alerts, schema_meta
 --   opportunities  scholarships, fellowships, grants, jobs, programmes
 --   articles       Research / Knowledge / Learning posts (category column)
 --   events         conferences, webinars, workshops
@@ -161,6 +161,50 @@ CREATE INDEX IF NOT EXISTS idx_art_pub ON articles (published, published_on);
 CREATE INDEX IF NOT EXISTS idx_evt_pub ON events (published, starts_at);
 CREATE INDEX IF NOT EXISTS idx_sub_status ON submissions (status, created_at);
 
+-- ── Version 3: privacy-friendly usage analytics and reopen alerts ──
+-- No cookies, no IP addresses: "visitor" is a hash that changes every day,
+-- so people cannot be recognised across days or identified.
+CREATE TABLE IF NOT EXISTS page_views (
+  id BIGSERIAL PRIMARY KEY,
+  day TEXT NOT NULL,                       -- YYYY-MM-DD (UTC)
+  created_at TEXT NOT NULL DEFAULT to_char(timezone('UTC', now()), 'YYYY-MM-DD HH24:MI:SS'),
+  path TEXT NOT NULL,                      -- without query string
+  kind TEXT NOT NULL DEFAULT 'page',       -- home, opportunity, article, event, listing, page
+  slug TEXT NOT NULL DEFAULT '',
+  query TEXT NOT NULL DEFAULT '',          -- search words, when the page is a search
+  results INTEGER,                         -- number of search results shown
+  referrer TEXT NOT NULL DEFAULT '',       -- referring website (domain only)
+  country TEXT NOT NULL DEFAULT '',
+  device TEXT NOT NULL DEFAULT '',
+  visitor TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS idx_pv_day ON page_views (day);
+CREATE INDEX IF NOT EXISTS idx_pv_item ON page_views (kind, slug, day);
+
+CREATE TABLE IF NOT EXISTS site_events (
+  id BIGSERIAL PRIMARY KEY,
+  day TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT to_char(timezone('UTC', now()), 'YYYY-MM-DD HH24:MI:SS'),
+  name TEXT NOT NULL,                      -- read, apply, share, calendar, reminder, popup_shown, popup_joined, popup_dismissed
+  kind TEXT NOT NULL DEFAULT '',
+  slug TEXT NOT NULL DEFAULT '',
+  value TEXT NOT NULL DEFAULT '',          -- e.g. the network for "share"
+  visitor TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS idx_ev_day ON site_events (day, name);
+CREATE INDEX IF NOT EXISTS idx_ev_item ON site_events (name, kind, slug);
+
+-- "Email me when it reopens" for closed opportunities. Deleted once people are notified.
+CREATE TABLE IF NOT EXISTS reopen_alerts (
+  id SERIAL PRIMARY KEY,
+  opportunity_id INTEGER NOT NULL REFERENCES opportunities (id) ON DELETE CASCADE,
+  email TEXT NOT NULL,
+  consent_version TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT to_char(timezone('UTC', now()), 'YYYY-MM-DD HH24:MI:SS'),
+  UNIQUE (opportunity_id, email)
+);
+CREATE INDEX IF NOT EXISTS idx_alert_opp ON reopen_alerts (opportunity_id);
+
 -- Supabase exposes tables in "public" through its REST API using the publishable key.
 -- Row Level Security with no policies blocks that API completely; the website's own
 -- server connection (the table owner) is unaffected. Never add public policies here.
@@ -171,9 +215,12 @@ ALTER TABLE subscribers ENABLE ROW LEVEL SECURITY;
 ALTER TABLE messages ENABLE ROW LEVEL SECURITY;
 ALTER TABLE testimonials ENABLE ROW LEVEL SECURITY;
 ALTER TABLE submissions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE page_views ENABLE ROW LEVEL SECURITY;
+ALTER TABLE site_events ENABLE ROW LEVEL SECURITY;
+ALTER TABLE reopen_alerts ENABLE ROW LEVEL SECURITY;
 ALTER TABLE schema_meta ENABLE ROW LEVEL SECURITY;
 
-INSERT INTO schema_meta (id, version) VALUES (1, 2)
+INSERT INTO schema_meta (id, version) VALUES (1, 3)
   ON CONFLICT (id) DO UPDATE SET version = EXCLUDED.version;
 
 COMMIT;

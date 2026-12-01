@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { endSession, passwordMatches, requireAdmin, startSession } from "@/lib/auth";
-import { NOW_SQL, queryOne, run, type SqlValue } from "@/lib/db";
+import { NOW_SQL, query, queryOne, run, type SqlValue } from "@/lib/db";
 import { allow } from "@/lib/ratelimit";
 import { getResource } from "@/lib/resources";
 import { slugify } from "@/lib/format";
@@ -149,4 +149,51 @@ export async function draftFromSubmission(id: number) {
   await run("UPDATE submissions SET status = 'done' WHERE id = ?", [id]);
   revalidatePath("/admin", "layout");
   redirect(`/admin/${table}/${newId}`);
+}
+
+// ── Reopen alerts ──────────────────────────────────────────────
+export type NotifyState = { ok: boolean; message: string } | null;
+
+/**
+ * Emails everyone waiting for this opportunity to reopen (via Resend, when
+ * RESEND_API_KEY and EMAIL_FROM are set), then deletes their addresses.
+ */
+export async function notifyReopen(id: number, _: NotifyState): Promise<NotifyState> {
+  await requireAdmin();
+  const o = await queryOne<{ id: number; title: string; slug: string; deadline: string | null; official_url: string }>(
+    "SELECT id, title, slug, deadline, official_url FROM opportunities WHERE id = ?", [id]);
+  if (!o) return { ok: false, message: "Opportunity not found." };
+  if (!o.deadline || o.deadline < new Date().toISOString().slice(0, 10)) {
+    return { ok: false, message: "Set a new future deadline (and save) before notifying people that it has reopened." };
+  }
+  const key = process.env.RESEND_API_KEY, from = process.env.EMAIL_FROM;
+  if (!key || !from) return { ok: false, message: "Email sending is not set up (RESEND_API_KEY and EMAIL_FROM). Download the list instead, email people from your own tool, then clear it." };
+  const rows = await query<{ email: string }>("SELECT email FROM reopen_alerts WHERE opportunity_id = ?", [id]);
+  if (!rows.length) return { ok: false, message: "Nobody is waiting for this opportunity." };
+
+  const site = (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, "");
+  const url = `${site}/opportunities/${o.slug}`;
+  const deadline = new Date(`${o.deadline}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const text = `Good news: "${o.title}" has reopened.\n\nNew deadline: ${deadline}\nDetails: ${url}\n${o.official_url ? `Apply on the official site: ${o.official_url}\n` : ""}\nYou asked Optimistic Scholar to tell you once when this opportunity reopened. We have now deleted your email address from this alert.\n\nOptimistic Scholar`;
+  let sent = 0;
+  for (let i = 0; i < rows.length; i += 100) {
+    const batch = rows.slice(i, i + 100).map((r) => ({ from, to: [r.email], subject: `Reopened: ${o.title}`, text }));
+    const res = await fetch("https://api.resend.com/emails/batch", {
+      method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: JSON.stringify(batch),
+    });
+    if (!res.ok) {
+      return { ok: false, message: `Sent ${sent} of ${rows.length}; the email service refused the rest (${res.status}). Nobody else was removed — try again or download the list.` };
+    }
+    await run(`DELETE FROM reopen_alerts WHERE opportunity_id = ? AND email IN (${batch.map(() => "?").join(", ")})`, [id, ...batch.map((b) => b.to[0]!)]);
+    sent += batch.length;
+  }
+  revalidatePath("/admin", "layout");
+  return { ok: true, message: `Emailed ${sent} ${sent === 1 ? "person" : "people"}. Their addresses have been deleted.` };
+}
+
+/** After emailing people yourself: delete the waiting list for this opportunity. */
+export async function clearReopenAlerts(id: number) {
+  await requireAdmin();
+  await run("DELETE FROM reopen_alerts WHERE opportunity_id = ?", [id]);
+  revalidatePath("/admin", "layout");
 }

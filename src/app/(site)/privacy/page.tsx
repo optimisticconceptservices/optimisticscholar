@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const UPDATED = "30 November 2026";
+const UPDATED = "1 December 2026";
 
 // Optional details shown in the policy when set (Vercel → Environment Variables).
 const ADDRESS = (process.env.NEXT_PUBLIC_COMPANY_ADDRESS || "").trim();
@@ -46,9 +46,11 @@ Optimistic Scholar is run by **Optimistic Concept Services**, the data controlle
 | **Suggestions** (opportunities, events, articles, organisations): the details you enter, your name and email | To review and, where suitable, publish the suggestion, and to contact you about it | Legitimate interest |
 | **Scholar stories:** name, role/country, story, email | To publish your story (only with the permission you give in the form); your email is never published | Your consent |
 | **Technical data:** IP address, browser type and pages requested, kept briefly in server logs | To keep the site secure and working | Legitimate interest (security) |
+| **Reopen alerts:** your email address and the opportunity you chose | To email you once when a closed opportunity reopens; then deleted | Your consent |
+| **Usage statistics:** pages viewed, searches made on the site, and clicks on buttons such as "Apply" or "Share", with the referring website, country (from your connection) and device type. Instead of your IP address we store a code that changes every day, so you cannot be recognised from one day to the next or identified | To understand which opportunities and guides are useful and improve the site | Legitimate interest |
 | **Page-speed measurements** (Vercel Speed Insights) | To keep pages fast; anonymous, no cookies, you cannot be identified | Legitimate interest |
 
-We collect only what each form needs. We do not use your data for automated decision-making or profiling, and we **do not sell or share** your personal data for cross-context behavioural advertising.
+We collect only what each form needs. Our usage statistics use **no cookies and no stored IP addresses**, and if your browser sends a "Do Not Track" or Global Privacy Control signal, we do not count your visit at all. We do not use your data for automated decision-making or profiling, and we **do not sell or share** your personal data for cross-context behavioural advertising.
 
 ## Cookies and similar storage
 We use only strictly necessary storage, which does not need consent:
@@ -75,6 +77,8 @@ Your data is stored in the European Union (Germany), which has strong data prote
 ## How long we keep it
 - **Newsletter:** until you unsubscribe. We then delete your email address.
 - **Contact messages and suggestions:** up to 24 months, then deleted automatically.
+- **Reopen alerts:** until we email you that the opportunity has reopened, then deleted.
+- **Usage statistics:** 13 months, then deleted automatically.
 - **Published stories:** until you ask us to remove them.
 - **Server logs:** a few days, by our hosting provider.
 

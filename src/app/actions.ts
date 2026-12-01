@@ -1,10 +1,10 @@
 "use server";
 
-import { run } from "@/lib/db";
+import { queryOne, run } from "@/lib/db";
 import { allow } from "@/lib/ratelimit";
 import { CONTACT_TOPICS, NEWSLETTER_TOPICS, SUBMISSION_KINDS } from "@/lib/labels";
 import { slugify } from "@/lib/format";
-import { CONSENT_VERSION, SIGNUP_SOURCES } from "@/lib/community";
+import { CONSENT_VERSION, REOPEN_CONSENT_VERSION, SIGNUP_SOURCES } from "@/lib/community";
 
 export type FormState = { ok: boolean; message: string; values?: Record<string, string> } | null;
 
@@ -100,4 +100,25 @@ export async function submitSuggestion(_: FormState, fd: FormData): Promise<Form
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [v.kind, v.title, v.organisation, v.url, v.country, v.deadline || null, v.details, v.name, v.email]);
   return { ok: true, message: "Thanks — we've received your suggestion. We verify everything against official sources before it goes live, usually within a week." };
+}
+
+
+/** "Email me when it reopens" for a closed opportunity. One email when it reopens, then the address is deleted. */
+export async function subscribeReopen(opportunityId: number, _: FormState, fd: FormData): Promise<FormState> {
+  const done: FormState = { ok: true, message: "Done — we'll email you once when this opportunity reopens." };
+  if (str(fd, "website")) return done; // honeypot
+  if (!(await allow("reopen", 10, 3600))) return { ok: false, message: "Too many attempts. Please try again later." };
+  const email = str(fd, "email").toLowerCase();
+  if (!EMAIL.test(email) || email.length > 254) return { ok: false, message: "Please enter a valid email address." };
+  const opp = await queryOne<{ id: number }>("SELECT id FROM opportunities WHERE id = ? AND published = 1", [opportunityId]);
+  if (!opp) return { ok: false, message: "This opportunity is no longer listed." };
+  await run(`INSERT INTO reopen_alerts (opportunity_id, email, consent_version) VALUES (?, ?, ?)
+    ON CONFLICT (opportunity_id, email) DO NOTHING`, [opportunityId, email, REOPEN_CONSENT_VERSION]);
+  // Optional, separate consent: also join the newsletter.
+  if (fd.get("newsletter")) {
+    await run(`INSERT INTO subscribers (email, source, consent_version, consent_at)
+      VALUES (?, 'reopen', ?, to_char(timezone('UTC', now()), 'YYYY-MM-DD HH24:MI:SS'))
+      ON CONFLICT(email) DO NOTHING`, [email, CONSENT_VERSION]);
+  }
+  return done;
 }

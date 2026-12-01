@@ -7,6 +7,7 @@ import { COMMUNITY_CHANNELS, MEMBER_BENEFITS } from "@/lib/community";
 import { NewsletterForm } from "./Forms";
 import { Icon } from "./Icon";
 import { EASE } from "./Motion";
+import { track } from "./Analytics";
 
 /** Pages where an invitation would get in the way. */
 const SKIP = ["/newsletter", "/submit", "/contact", "/testimonials", "/privacy", "/terms", "/disclaimer"];
@@ -41,10 +42,12 @@ export function JoinPrompt() {
     opener.current = document.activeElement;
     try { sessionStorage.setItem("os_join_shown", "1"); } catch { /* ignore */ }
     setOpen(true);
+    track("popup_shown");
   }, [open]);
 
   const close = useCallback((snooze: boolean) => {
     setOpen(false);
+    track(localStorage.getItem("os_subscribed") ? "popup_joined" : "popup_dismissed");
     if (snooze) { try { localStorage.setItem("os_join_snoozed", String(Date.now())); } catch { /* ignore */ } }
     (opener.current as HTMLElement | null)?.focus?.();
   }, []);

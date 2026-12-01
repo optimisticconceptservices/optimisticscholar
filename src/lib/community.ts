@@ -25,8 +25,11 @@ export const MEMBER_BENEFITS = [
 ] as const;
 
 /** Where a sign-up came from (stored with the subscriber, for consent records). */
-export const SIGNUP_SOURCES = ["home", "popup", "footer", "newsletter-page", "article", "listing"] as const;
+export const SIGNUP_SOURCES = ["home", "popup", "footer", "newsletter-page", "article", "listing", "reopen"] as const;
 
 /** Bump when the consent wording below changes, so each subscriber's record shows what they agreed to. */
 export const CONSENT_VERSION = "newsletter-2026-11";
 export const CONSENT_TEXT = "By joining, you agree to receive emails from Optimistic Scholar and to our privacy policy. Unsubscribe any time.";
+
+/** Consent wording version for "email me when it reopens" alerts. */
+export const REOPEN_CONSENT_VERSION = "reopen-alert-2026-12";

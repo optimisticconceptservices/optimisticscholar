@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { SiteEffects } from "@/components/SiteEffects";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { JoinPrompt } from "@/components/JoinPrompt";
+import { Analytics } from "@/components/Analytics";
 import { MotionProvider } from "@/components/Motion";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -18,6 +19,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <SiteEffects />
       <SmoothScroll />
       <JoinPrompt />
+      <Analytics />
       {/* Real-visitor loading speed, shown in Vercel → Speed Insights. Served from this domain, no cookies. */}
       <SpeedInsights />
       {/* AdSense (Auto ads + manual units) — public pages only, never the admin. Google's consent message for EEA/UK visitors loads through this too. */}

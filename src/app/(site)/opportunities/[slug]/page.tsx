@@ -9,6 +9,7 @@ import { FUNDING, LEVELS, OPPORTUNITY_TYPES, label } from "@/lib/labels";
 import { deadlineStatus, deadlineText, formatDate, SITE_URL } from "@/lib/format";
 import { Breadcrumbs, Container, OpportunityCard, StatusBadge } from "@/components/ui";
 import { Markdown } from "@/components/Markdown";
+import { ReopenPanel } from "@/components/ReopenPanel";
 import { ShareButtons } from "@/components/ShareButtons";
 import { CalendarButtons } from "@/components/CalendarButtons";
 import { deadlineCalItem } from "@/lib/cal-items";
@@ -62,7 +63,7 @@ export default async function OpportunityPage({ params }: Props) {
             <h1 className="mt-4 text-4xl leading-tight sm:text-5xl">{o.title}</h1>
             <p className="mt-4 text-lg text-ink-2">{o.summary}</p>
             {o.official_url && !closed && (
-              <a href={o.official_url} target="_blank" rel="noopener noreferrer" className="btn btn-red mt-6 w-full sm:w-auto lg:hidden">Apply on official site <Icon name="external" size={17} /></a>
+              <a href={o.official_url} target="_blank" rel="noopener noreferrer" className="btn btn-red mt-6 w-full sm:w-auto lg:hidden" data-track="apply">Apply on official site <Icon name="external" size={17} /></a>
             )}
 
             <dl className="mt-8 grid gap-x-8 gap-y-4 rounded-2xl border border-line bg-muted p-6 sm:grid-cols-2">
@@ -83,12 +84,14 @@ export default async function OpportunityPage({ params }: Props) {
 
           <aside className="lg:sticky lg:top-24 lg:self-start">
             <div className="rounded-2xl border border-line bg-surface p-6 shadow-[var(--shadow-card)]">
-              <p className="text-sm text-ink-3">Deadline</p>
-              <p className="font-semibold">{deadlineText(o.deadline)}</p>
-              {o.official_url && (closed
-                ? <p className="mt-4 rounded-xl bg-soft p-3 text-sm text-ink-2">This opportunity has closed. Check the official page for the next cycle.</p>
-                : <a href={o.official_url} target="_blank" rel="noopener noreferrer" className="btn btn-red mt-4 w-full">Apply on official site <Icon name="external" size={17} /></a>)}
-              {o.official_url && <a href={o.official_url} target="_blank" rel="noopener noreferrer" className="mt-3 block text-center text-sm text-navy underline">View official page</a>}
+              {closed ? <ReopenPanel o={o} /> : (
+                <>
+                  <p className="text-sm text-ink-3">Deadline</p>
+                  <p className="font-semibold">{deadlineText(o.deadline)}</p>
+                  {o.official_url && <a href={o.official_url} target="_blank" rel="noopener noreferrer" className="btn btn-red mt-4 w-full" data-track="apply">Apply on official site <Icon name="external" size={17} /></a>}
+                </>
+              )}
+              {o.official_url && <a href={o.official_url} target="_blank" rel="noopener noreferrer" className="mt-3 block text-center text-sm text-navy underline" data-track="apply" data-track-value="official-page">View official page</a>}
               {o.deadline && !closed && (
                 <div className="mt-5 border-t border-line pt-5">
                   <CalendarButtons item={deadlineCalItem(o)} icsHref={`/opportunities/${o.slug}/reminder.ics`} label="Remind me before the deadline" />
