@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CREDIT } from "@/lib/credit";
 import { Container, PageHeader } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -45,6 +46,10 @@ export default function AboutPage() {
           <p className="font-serif text-2xl text-navy">Want to list an opportunity or work with us?</p>
           <Link href="/contact?topic=partnership" className="btn btn-navy">Get in touch</Link>
         </div>
+        <p className="mt-8 text-sm text-ink-3">
+          This website was designed and built by{" "}
+          <a href={CREDIT.aboutHref} target="_blank" rel="noopener" className="font-semibold text-navy underline underline-offset-4 hover:text-red">{CREDIT.name}</a>.
+        </p>
       </Container>
     </>
   );

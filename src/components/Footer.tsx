@@ -3,6 +3,7 @@ import { Logo } from "./Header";
 import { Icon } from "./Icon";
 import { NewsletterForm } from "./Forms";
 import { COMMUNITY_CHANNELS } from "@/lib/community";
+import { CREDIT } from "@/lib/credit";
 
 const COLUMNS: { title: string; links: [string, string][] }[] = [
   { title: "Quick Links", links: [["/", "Home"], ["/opportunities", "Opportunities"], ["/research", "Research"], ["/knowledge", "Knowledge"], ["/learning", "Learning"], ["/events", "Events"], ["/about", "About Us"]] },
@@ -58,7 +59,13 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-2 px-4 py-4 text-xs text-white/60 sm:flex-row sm:px-8">
           <p>© {new Date().getFullYear()} Optimistic Scholar, a brand of Optimistic Concept Services. All rights reserved.</p>
-          <p>Knowledge. Opportunity. A Brighter Future.</p>
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>Knowledge. Opportunity. A Brighter Future.</span>
+            <span>
+              Website by{" "}
+              <a href={CREDIT.footerHref} target="_blank" rel="nofollow noopener" className="font-semibold text-white/80 underline-offset-4 hover:text-white hover:underline">{CREDIT.name}</a>
+            </span>
+          </p>
         </div>
       </div>
     </footer>
