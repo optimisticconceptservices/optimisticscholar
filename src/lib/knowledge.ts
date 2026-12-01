@@ -132,6 +132,7 @@ Last updated: ${today()}. Every link below also has a clean Markdown version (sh
 - [Research](${SITE_URL}/research), [Knowledge](${SITE_URL}/knowledge), [Learning](${SITE_URL}/learning): the three article sections; [all articles](${SITE_URL}/articles)
 - [Events](${SITE_URL}/events): upcoming conferences, webinars and workshops
 - [Suggest something](${SITE_URL}/submit) · [Newsletter](${SITE_URL}/newsletter) · [Scholar stories](${SITE_URL}/testimonials)
+- [Our family of services](${SITE_URL}/our-family): Optimistic Scholar is part of Optimistic Concept Services (https://optimisticservice.nl/), alongside the peer-reviewed IJCRIC journal (https://ijcric.org/), research support, training, media and travel services
 - [About & how we verify](${SITE_URL}/about) · [Privacy](${SITE_URL}/privacy) · [Disclaimer & editorial policy](${SITE_URL}/disclaimer) · [Contact](${SITE_URL}/contact)
 
 ${FAQ}

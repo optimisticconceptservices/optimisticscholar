@@ -19,7 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/opportunities/closed`, lastModified: oppsUpdated, changeFrequency: "weekly", priority: 0.5 },
     ...["/articles", "/research", "/knowledge", "/learning"].map((p) => ({ url: `${SITE_URL}${p}`, lastModified: artsUpdated, changeFrequency: "weekly" as const, priority: 0.7 })),
     ...["/events", "/testimonials", "/newsletter", "/submit"].map((p) => ({ url: `${SITE_URL}${p}`, changeFrequency: "weekly" as const, priority: 0.5 })),
-    ...["/about", "/contact", "/privacy", "/terms", "/disclaimer"].map((p) => ({ url: `${SITE_URL}${p}`, changeFrequency: "yearly" as const, priority: 0.3 })),
+    ...["/about", "/our-family", "/contact", "/privacy", "/terms", "/disclaimer"].map((p) => ({ url: `${SITE_URL}${p}`, changeFrequency: "yearly" as const, priority: 0.3 })),
   ];
 
   // Keyword landing pages: every type page, plus level / funding / country pages that have open listings.

@@ -25,10 +25,11 @@ export const metadata: Metadata = {
   alternates: { types: { "application/rss+xml": [{ url: "/feed.xml", title: `${SITE_NAME} — latest` }] } },
 };
 
-export const viewport: Viewport = { themeColor: "#071B67", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#0b1328", colorScheme: "dark light", width: "device-width", initialScale: 1 };
 
-/** Runs before the page paints: marks JS as on, and applies the saved (or system) theme so there is no flash. */
-const THEME_SCRIPT = `(function(){var d=document.documentElement;d.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dark")}catch(e){}})()`;
+/** Runs before the page paints: marks JS as on, and applies the theme so there is no flash. */
+// Dark is the site's default look; a visitor who switches to light keeps light (remembered on their device).
+const THEME_SCRIPT = `(function(){var d=document.documentElement;d.classList.add("js");var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light")d.classList.add("dark")})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

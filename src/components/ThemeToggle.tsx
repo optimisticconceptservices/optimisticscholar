@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Icon } from "./Icon";
 
-/** Sun/moon switch. Remembers the choice; until one is made, the site follows the device setting. */
+/** Sun/moon switch. The site starts in dark mode; a choice of light is remembered on the device. */
 export function ThemeToggle({ className = "" }: { className?: string }) {
   const [dark, setDark] = useState<boolean | null>(null);
 

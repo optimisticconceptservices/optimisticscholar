@@ -10,6 +10,7 @@ import { NewsletterForm } from "./Forms";
 import { CategoryTabs } from "./CategoryTabs";
 import { FadeIn } from "./Motion";
 import { AdSlot } from "./AdSlot";
+import { IjcricCallout } from "./IjcricCallout";
 
 const ALL = {
   path: "/articles", kicker: "Guides & Research",
@@ -148,6 +149,8 @@ export async function ArticleListing({ section, q: rawQ, sort: rawSort }: { sect
             )}
           </>
         )}
+
+        {section === "research" && <div className="mt-14"><IjcricCallout placement="research_section" /></div>}
 
         <p className="mt-14 border-t border-line pt-8 text-ink-2">
           Researchers, lecturers and past scholarship winners can write for us.{" "}

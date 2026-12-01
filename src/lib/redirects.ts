@@ -20,6 +20,39 @@ export const normalisePath = (p: string) => {
 // Probes by bots looking for weaknesses: never redirect or log these.
 const NOISE = /\.(php|env|git|aspx?|jsp|cgi|sql|bak|ini|yml|yaml|zip|tar|gz)(\/|$)|wp-admin|wp-login|wp-includes|xmlrpc|\/\.well-known\/(?!security\.txt)|favicon\.ico|apple-touch-icon/;
 
+// Pages of the current WordPress site (optimisticscholar.com) and where they now live.
+const OLD_PAGES: Record<string, string> = {
+  "about-us": "/about", "contact-us": "/contact", "privacy-policy": "/privacy", "privacy-policy-3": "/privacy",
+  "read-history": "/", "morningnews-home": "/", "home": "/", "blog": "/articles",
+};
+
+// The 38 WordPress categories (and tags with the same names), mapped to the closest new page.
+const OLD_CATEGORIES: Record<string, string> = {
+  "success-stories": "/testimonials", "scholar-spotlight": "/testimonials", "educator-spotlight": "/testimonials", "storytelling": "/testimonials",
+  "webinar": "/events", "workshop": "/events", "conference": "/events", "public-lecture": "/events",
+  "inaugural-lectures": "/events", "training": "/events", "phd-defence": "/events",
+  "academic-careers": "/academic-jobs", "academic-job-market": "/academic-jobs",
+  "fellowship-programs": "/fellowships", "postdoc": "/fellowships", "grant-opportunities": "/research-grants",
+  "internship": "/programmes", "volunteers": "/programmes", "digital-society-school": "/programmes",
+  "scholarship-insights-tips": "/learning", "course": "/learning", "lecture-note": "/learning", "academic-resources": "/learning",
+  "research-dissemination": "/research", "publishing-peer-review": "/research", "insights-for-researchers": "/research",
+  "library-and-information-science": "/research", "book-review": "/research",
+  "ijcric": "/our-family",
+  "health-commnication": "/knowledge", "health-infomation": "/knowledge", "professional-news": "/knowledge",
+  "scholar-digest": "/knowledge", "scholar-opinions": "/knowledge", "editorial": "/knowledge", "optimistic-point": "/knowledge",
+  "children-development": "/knowledge", "uncategorized": "/articles",
+};
+
+const guessSection = (slug: string) => {
+  const col = Object.values(COLLECTIONS).find((c) => slug.includes(c.type) || slug.includes(c.path.slice(1)));
+  if (col) return col.path;
+  if (/scholarship/.test(slug)) return "/scholarships";
+  if (/research|journal|publish|thesis|proposal/.test(slug)) return "/research";
+  if (/guide|tips|how-to|apply|essay|cv|interview/.test(slug)) return "/learning";
+  if (/event|webinar|conference|workshop|seminar/.test(slug)) return "/events";
+  return "/articles";
+};
+
 export async function resolveLegacy(rawPath: string): Promise<string | null> {
   const path = normalisePath(rawPath);
   if (NOISE.test(path)) return null;
@@ -35,9 +68,12 @@ export async function resolveLegacy(rawPath: string): Promise<string | null> {
   if (first === "feed" || first === "rss" || path === "/comments/feed") return "/feed.xml";
   if (first === "page") return "/";
   if (first === "author") return "/about";
-  if (first === "tag" && second) return `/articles?q=${encodeURIComponent(second.replace(/-/g, " "))}`;
+  if (segs.length === 1 && OLD_PAGES[first!]) return OLD_PAGES[first!]!;
+  // Tags go to the closest section (never to a ?q= search page, which robots.txt keeps out of search engines).
+  if (first === "tag" && second) return OLD_CATEGORIES[second] ?? guessSection(second);
   if (first === "category" && second) {
     const name = segs.at(-1)!;
+    if (OLD_CATEGORIES[name]) return OLD_CATEGORIES[name];
     const col = Object.values(COLLECTIONS).find((c) => c.path.slice(1) === name || name.startsWith(c.type));
     if (col) return col.path;
     const sec = Object.values(ARTICLE_SECTIONS).find((s) => name.includes(s.path.slice(1)) || name.includes(s.category));

@@ -11,7 +11,7 @@ import { allow, clientIp } from "@/lib/ratelimit";
  * visitors sending Do Not Track / Global Privacy Control are not counted.
  */
 const BOT = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|quora link|whatsapp|telegrambot|preview|headless|lighthouse|pingdom|uptime|monitor|curl|wget|python|axios|node-fetch|go-http/i;
-const EVENTS = new Set(["read", "apply", "share", "calendar", "reminder", "popup_shown", "popup_joined", "popup_dismissed"]);
+const EVENTS = new Set(["read", "apply", "share", "calendar", "reminder", "popup_shown", "popup_joined", "popup_dismissed", "partner"]);
 const KINDS = new Set(["home", "opportunity", "article", "event", "listing", "page"]);
 
 const clip = (v: unknown, n: number) => (typeof v === "string" ? v.slice(0, n) : "");

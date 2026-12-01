@@ -4,11 +4,12 @@ import { Icon } from "./Icon";
 import { NewsletterForm } from "./Forms";
 import { COMMUNITY_CHANNELS } from "@/lib/community";
 import { CREDIT } from "@/lib/credit";
+import { PARENT, withUtm } from "@/lib/network";
 
 const COLUMNS: { title: string; links: [string, string][] }[] = [
   { title: "Quick Links", links: [["/", "Home"], ["/opportunities", "Opportunities"], ["/research", "Research"], ["/knowledge", "Knowledge"], ["/learning", "Learning"], ["/events", "Events"], ["/about", "About Us"]] },
   { title: "Resources", links: [["/scholarships", "Scholarships"], ["/scholarships/fully-funded", "Fully Funded Scholarships"], ["/fellowships", "Fellowships"], ["/research-grants", "Research Grants"], ["/academic-jobs", "Academic Careers"], ["/articles", "All Guides & Research"], ["/about#how-we-verify", "How We Verify"]] },
-  { title: "Support", links: [["/contact", "Contact Us"], ["/contact?topic=partnership", "Advertise & Partner"], ["/submit", "Submit Content"], ["/newsletter", "Newsletter"], ["/testimonials", "Scholar Stories"], ["/privacy", "Privacy Policy"], ["/terms", "Terms of Use"], ["/disclaimer", "Disclaimer"], ["/feed.xml", "RSS Feed"]] },
+  { title: "Support", links: [["/contact", "Contact Us"], ["/contact?topic=partnership", "Advertise & Partner"], ["/submit", "Submit Content"], ["/newsletter", "Newsletter"], ["/testimonials", "Scholar Stories"], ["/privacy", "Privacy Policy"], ["/terms", "Terms of Use"], ["/our-family", "Our Family of Services"], ["/disclaimer", "Disclaimer"], ["/feed.xml", "RSS Feed"]] },
 ];
 
 export function Footer() {
@@ -58,7 +59,8 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-2 px-4 py-4 text-xs text-white/60 sm:flex-row sm:px-8">
-          <p>© {new Date().getFullYear()} Optimistic Scholar, a brand of Optimistic Concept Services. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Optimistic Scholar, a brand of{" "}
+            <a href={withUtm(PARENT.url, "footer")} target="_blank" rel="nofollow noopener" data-track="partner" data-track-value="ocs" className="text-white/80 underline-offset-4 hover:text-white hover:underline">{PARENT.name}</a>. All rights reserved.</p>
           <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span>Knowledge. Opportunity. A Brighter Future.</span>
             <span>

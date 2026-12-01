@@ -7,6 +7,7 @@ import { formatDate, SITE_NAME, SITE_URL } from "@/lib/format";
 import { EmptyState, StatusBadge } from "@/components/ui";
 import { NewsletterForm } from "@/components/Forms";
 import { COMMUNITY_CHANNELS, MEMBER_BENEFITS } from "@/lib/community";
+import { PARENT } from "@/lib/network";
 import { FadeIn } from "@/components/Motion";
 import { Icon, type IconName } from "@/components/Icon";
 import { Avatar, Thumb } from "@/components/Thumb";
@@ -50,7 +51,7 @@ export default async function Home() {
     "@graph": [
       { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/logo.png`,
         description: "Verified scholarships, research grants, academic jobs, events and practical guides for students and researchers worldwide.",
-        parentOrganization: { "@type": "Organization", name: "Optimistic Concept Services" },
+        parentOrganization: { "@type": "Organization", name: PARENT.name, url: PARENT.url },
         contactPoint: { "@type": "ContactPoint", contactType: "customer support", url: `${SITE_URL}/contact` },
         ...(COMMUNITY_CHANNELS.length ? { sameAs: COMMUNITY_CHANNELS.map((c) => c.href) } : {}) },
       { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: SITE_NAME, url: SITE_URL, publisher: { "@id": `${SITE_URL}/#org` },

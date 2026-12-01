@@ -11,6 +11,7 @@ import { Breadcrumbs, Container } from "@/components/ui";
 import { Markdown } from "@/components/Markdown";
 import { NewsletterForm } from "@/components/Forms";
 import { ShareButtons } from "@/components/ShareButtons";
+import { IjcricCallout } from "@/components/IjcricCallout";
 import { ReadingProgress, TableOfContents } from "@/components/SiteEffects";
 import { Icon } from "@/components/Icon";
 
@@ -91,6 +92,8 @@ export default async function ArticlePage({ params }: Props) {
               <p className="mt-1 text-sm text-ink-2">Someone in your group chat might be looking for exactly this.</p>
               <div className="mt-4"><ShareButtons path={path} title={a.title} label="" /></div>
             </div>
+
+            {a.category === "research" && <div className="mt-8"><IjcricCallout placement="research_article" /></div>}
 
             <div className="reveal mt-8 rounded-2xl border border-line bg-muted p-6">
               <p className="font-serif text-xl text-navy">Get new guides by email</p>

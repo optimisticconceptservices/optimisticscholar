@@ -79,6 +79,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
     referrers(days), countries(days), devices(days), searches(days), eventBreakdown("share", days),
     eventBreakdown("calendar", days), signupSources(days),
   ]);
+  const partners = await eventBreakdown("partner", days);
   const ev = o.cur.ev;
   const shown = ev.popup_shown ?? 0, joined = ev.popup_joined ?? 0;
   const totalViews = Math.max(1, o.cur.views);
@@ -165,6 +166,8 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
           </dl>
           <p className="mb-2 mt-5 text-xs font-semibold uppercase tracking-wide text-ink-3">Shares by network</p>
           <Ranked empty="No shares yet." rows={shares.map((s) => ({ label: s.value || "Other", value: s.c }))} />
+          <p className="mb-2 mt-5 text-xs font-semibold uppercase tracking-wide text-ink-3">Visitors sent to sister sites</p>
+          <Ranked empty="No clicks to sister sites yet." rows={partners.map((s) => ({ label: s.value.toUpperCase(), value: s.c }))} />
           <p className="mb-2 mt-5 text-xs font-semibold uppercase tracking-wide text-ink-3">Calendar adds</p>
           <Ranked empty="No calendar adds yet." rows={cal.map((s) => ({ label: s.value || "Other", value: s.c }))} />
         </Panel>
