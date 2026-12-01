@@ -125,7 +125,7 @@ export async function ArticleListing({ section, q: rawQ }: { section?: SectionKe
                 <h2 className="text-2xl text-white sm:text-3xl">New articles by email</h2>
                 <p className="mt-2 text-white/80">A short email when new scholarships and guides are published. Unsubscribe any time.</p>
               </div>
-              <NewsletterForm dark />
+              <NewsletterForm dark source="listing" button="Join" />
             </FadeIn>
 
             <AdSlot slot={AD_SLOTS.list} />

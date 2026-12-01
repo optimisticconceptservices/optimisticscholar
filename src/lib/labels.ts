@@ -81,6 +81,7 @@ export const CONTACT_TOPICS = {
   partnership: "Partnership",
   submit: "Submit an opportunity",
   correction: "Report an error",
+  privacy: "Privacy / data request (see, correct or delete my data)",
 } as const;
 
 export const SUBMISSION_KINDS = {

@@ -13,6 +13,11 @@ export const metadata: Metadata = {
   description: "Verified scholarships, fellowships, research grants, academic jobs, guides and events for students and researchers worldwide.",
   openGraph: { siteName: SITE_NAME, type: "website", locale: "en_GB" },
   twitter: { card: "summary_large_image" },
+  // Search Console / Bing Webmaster ownership checks (set the codes in the environment).
+  verification: {
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } } : {}),
+  },
   // Lets AdSense verify site ownership.
   ...(ADS_ENABLED ? { other: { "google-adsense-account": ADSENSE_CLIENT } } : {}),
   alternates: { types: { "application/rss+xml": [{ url: "/feed.xml", title: `${SITE_NAME} — latest` }] } },

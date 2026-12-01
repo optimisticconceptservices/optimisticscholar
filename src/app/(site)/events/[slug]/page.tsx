@@ -26,12 +26,21 @@ export default async function EventPage({ params }: Props) {
   if (!e) notFound();
   const ended = (e.ends_at ?? e.starts_at).slice(0, 10) < new Date().toISOString().slice(0, 10);
   const mode = { online: "OnlineEventAttendanceMode", in_person: "OfflineEventAttendanceMode", hybrid: "MixedEventAttendanceMode" }[e.mode];
-  const jsonLd = {
-    "@context": "https://schema.org", "@type": "Event", name: e.title, description: e.summary,
+  const eventLd = {
+    "@type": "Event", name: e.title, description: e.summary, url: `${SITE_URL}/events/${e.slug}`,
+    eventStatus: "https://schema.org/EventScheduled",
     startDate: e.starts_at, ...(e.ends_at ? { endDate: e.ends_at } : {}),
     eventAttendanceMode: `https://schema.org/${mode ?? "OnlineEventAttendanceMode"}`,
     location: e.mode === "online" ? { "@type": "VirtualLocation", url: e.registration_url || `${SITE_URL}/events/${e.slug}` } : { "@type": "Place", name: e.location, address: e.location },
     organizer: { "@type": "Organization", name: e.organiser || "Optimistic Scholar" },
+  };
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [eventLd, { "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Events", item: `${SITE_URL}/events` },
+      { "@type": "ListItem", position: 3, name: e.title, item: `${SITE_URL}/events/${e.slug}` },
+    ] }],
   };
   const facts: [string, string][] = [
     ["Date", formatDateTime(e.starts_at) + (e.ends_at ? ` – ${formatDateTime(e.ends_at)}` : "")],

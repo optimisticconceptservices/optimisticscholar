@@ -25,6 +25,13 @@ const csp = [
 const config: NextConfig = {
   poweredByHeader: false,
   serverExternalPackages: ["postgres", "@electric-sql/pglite"],
+  // Clean Markdown versions of pages for AI assistants: /articles/<slug>.md → /md/articles/<slug>
+  async rewrites() {
+    return ["articles", "opportunities", "events"].map((type) => ({
+      source: `/${type}/:slug([^/.]+)\.md`,
+      destination: `/md/${type}/:slug`,
+    }));
+  },
   async headers() {
     return [
       {
@@ -36,7 +43,7 @@ const config: NextConfig = {
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
           // Browsers remember to always use HTTPS (only sent in production, where the site has a certificate).
-          ...(isDev ? [] : [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" }]),
+          ...(isDev ? [] : [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" }]),
           // "allow-popups" so ad clicks and share windows open normally.
           { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
         ],

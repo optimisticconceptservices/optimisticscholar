@@ -33,12 +33,26 @@ export default async function ArticlePage({ params }: Props) {
   const headings = [...a.body.matchAll(/^##\s+(.+)$/gm)].map((m) => ({ text: m[1]!.trim(), id: headingId(m[1]!.trim()) }));
   const minutes = readingMinutes(a.body);
   const path = `/articles/${a.slug}`;
+  const section = sectionForCategory(a.category);
   const jsonLd = {
-    "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.excerpt,
-    datePublished: a.published_on, dateModified: a.updated_at.slice(0, 10),
-    author: { "@type": "Organization", name: a.author || SITE_NAME },
-    publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` } },
-    mainEntityOfPage: `${SITE_URL}${path}`,
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article", "@id": `${SITE_URL}${path}#article`, headline: a.title, description: a.excerpt,
+        datePublished: a.published_on, dateModified: a.updated_at.slice(0, 10), inLanguage: "en",
+        articleSection: section.name, wordCount: a.body.trim().split(/\s+/).length, isAccessibleForFree: true,
+        ...(a.focus_keyword ? { keywords: a.focus_keyword } : {}),
+        ...(a.image_url ? { image: a.image_url } : {}),
+        author: { "@type": a.author && a.author !== SITE_NAME && !/editors?$/i.test(a.author) ? "Person" : "Organization", name: a.author || SITE_NAME },
+        publisher: { "@id": `${SITE_URL}/#org` },
+        mainEntityOfPage: `${SITE_URL}${path}`,
+      },
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: section.kicker, item: `${SITE_URL}${section.path}` },
+        { "@type": "ListItem", position: 3, name: a.title, item: `${SITE_URL}${path}` },
+      ] },
+    ],
   };
 
   return (
@@ -75,7 +89,7 @@ export default async function ArticlePage({ params }: Props) {
 
             <div className="reveal mt-8 rounded-2xl border border-line bg-muted p-6">
               <p className="font-serif text-xl text-navy">Get new guides by email</p>
-              <div className="mt-4"><NewsletterForm /></div>
+              <div className="mt-4"><NewsletterForm source="article" button="Join" /></div>
             </div>
           </article>
           <aside className="hidden lg:block">

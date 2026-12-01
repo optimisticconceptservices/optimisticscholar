@@ -10,7 +10,7 @@ export function itemMetadata(item: Seo & { title: string }, opts: {
   return {
     title: { absolute: item.seo_title?.trim() ? title : `${title} | Optimistic Scholar` },
     description,
-    alternates: { canonical: opts.path },
+    alternates: { canonical: opts.path, types: { "text/markdown": `${opts.path}.md` } },
     ...(item.focus_keyword?.trim() ? { keywords: [item.focus_keyword.trim()] } : {}),
     ...(opts.authors ? { authors: opts.authors.map((name) => ({ name })) } : {}),
     robots: item.noindex ? { index: false, follow: true } : undefined,

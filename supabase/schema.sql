@@ -1,5 +1,5 @@
 -- ============================================================================
--- Optimistic Scholar — database schema (Postgres / Supabase), version 1
+-- Optimistic Scholar — database schema (Postgres / Supabase), version 2
 -- GENERATED from src/lib/schema.ts by `npm run db:schema` — edit that file, not this one.
 --
 -- You normally do NOT need to run this: the website creates and updates these
@@ -105,8 +105,16 @@ CREATE TABLE IF NOT EXISTS subscribers (
   email TEXT NOT NULL UNIQUE,
   name TEXT NOT NULL DEFAULT '',
   interests TEXT NOT NULL DEFAULT '',
+  -- Consent record (NDPA / GDPR): which form, which wording, and when.
+  source TEXT NOT NULL DEFAULT '',
+  consent_version TEXT NOT NULL DEFAULT '',
+  consent_at TEXT,
   created_at TEXT NOT NULL DEFAULT to_char(timezone('UTC', now()), 'YYYY-MM-DD HH24:MI:SS')
 );
+-- Added in schema version 2 (no-ops on databases created with them).
+ALTER TABLE subscribers ADD COLUMN IF NOT EXISTS source TEXT NOT NULL DEFAULT '';
+ALTER TABLE subscribers ADD COLUMN IF NOT EXISTS consent_version TEXT NOT NULL DEFAULT '';
+ALTER TABLE subscribers ADD COLUMN IF NOT EXISTS consent_at TEXT;
 
 CREATE TABLE IF NOT EXISTS messages (
   id SERIAL PRIMARY KEY,
@@ -165,7 +173,7 @@ ALTER TABLE testimonials ENABLE ROW LEVEL SECURITY;
 ALTER TABLE submissions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE schema_meta ENABLE ROW LEVEL SECURITY;
 
-INSERT INTO schema_meta (id, version) VALUES (1, 1)
+INSERT INTO schema_meta (id, version) VALUES (1, 2)
   ON CONFLICT (id) DO UPDATE SET version = EXCLUDED.version;
 
 COMMIT;

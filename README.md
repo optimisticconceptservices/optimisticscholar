@@ -31,7 +31,7 @@ Generate a session secret with:
 node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
 ```
 
-With `DATABASE_URL=pglite:data/pg` the database lives in `data/pg`. Point
+With `DATABASE_URL=pglite:` the local database lives in `~/.optimistic-scholar/pg`, outside cloud-synced folders (OneDrive or Dropbox syncing half-written database files corrupts them); `pglite:memory` gives a throwaway one. Point
 `DATABASE_URL` at Supabase to work against the real database instead.
 Tables are created automatically on first run (every statement is safe to
 re-run), with sample content marked "(Sample)". Edit or delete it from

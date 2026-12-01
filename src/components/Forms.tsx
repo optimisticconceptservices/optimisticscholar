@@ -1,6 +1,13 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { CONSENT_TEXT } from "@/lib/community";
+
+/** The consent wording (CONSENT_TEXT) with the privacy policy linked. Keep the two identical in meaning. */
+function ConsentLine() {
+  const [before, after] = CONSENT_TEXT.split("privacy policy");
+  return <>{before}<a href="/privacy" className="underline">privacy policy</a>{after}</>;
+}
 import { sendMessage, submitSuggestion, submitTestimonial, subscribe, unsubscribe, type FormState } from "@/app/actions";
 import { CONTACT_TOPICS, NEWSLETTER_TOPICS, SUBMISSION_KINDS } from "@/lib/labels";
 
@@ -20,20 +27,31 @@ function Honeypot() {
   );
 }
 
-export function NewsletterForm({ dark = false }: { dark?: boolean }) {
+/** Marks this browser as subscribed, so the join pop-up is not shown again. */
+export function rememberSubscribed() {
+  try { localStorage.setItem("os_subscribed", "1"); } catch { /* private mode */ }
+}
+
+export function NewsletterForm({ dark = false, source = "home", button = "Subscribe", compact = false }: {
+  dark?: boolean; source?: string; button?: string; compact?: boolean;
+}) {
   const [state, action, pending] = useActionState(subscribe, null);
+  useEffect(() => { if (state?.ok) rememberSubscribed(); }, [state]);
   if (state?.ok) return <p role="status" className={`font-medium ${dark ? "text-white" : "text-ok"}`}>{state.message}</p>;
   return (
     <form action={action} className="relative">
       <Honeypot />
+      <input type="hidden" name="source" value={source} />
       <div className="flex flex-col gap-2 sm:flex-row">
         <label className="flex-1">
           <span className="sr-only">Email address</span>
-          <input name="email" type="email" required autoComplete="email" placeholder="Your email address" className="field h-12" />
+          <input name="email" type="email" required autoComplete="email" placeholder="Your email address" className={`field ${compact ? "h-11" : "h-12"}`} />
         </label>
-        <button type="submit" disabled={pending} className="btn btn-red h-12">{pending ? "Subscribing…" : "Subscribe"}</button>
+        <button type="submit" disabled={pending} className={`btn btn-red ${compact ? "h-11" : "h-12"}`}>{pending ? "Joining…" : button}</button>
       </div>
-      <p className={`mt-2 text-xs ${dark ? "text-white/70" : "text-ink-3"}`}>No spam. Unsubscribe any time. See our <a href="/privacy" className="underline">privacy policy</a>.</p>
+      <p className={`mt-2 text-xs leading-relaxed ${dark ? "text-white/70" : "text-ink-3"}`}>
+        <ConsentLine /> Under 18? Please ask a parent or guardian first.
+      </p>
       {state && !state.ok && <Note state={state} />}
     </form>
   );
@@ -72,10 +90,12 @@ function Done({ state }: { state: NonNullable<FormState> }) {
 /** Full newsletter sign-up with name and topic choices (for the /newsletter page). */
 export function NewsletterSignup() {
   const [state, action, pending] = useActionState(subscribe, null);
+  useEffect(() => { if (state?.ok) rememberSubscribed(); }, [state]);
   if (state?.ok) return <Done state={state} />;
   return (
     <form action={action} className="relative space-y-5">
       <Honeypot />
+      <input type="hidden" name="source" value="newsletter-page" />
       <div className="grid gap-5 sm:grid-cols-2">
         <label><span className="label">First name <span className="font-normal text-ink-3">(optional)</span></span><input name="name" maxLength={80} autoComplete="given-name" className="field" /></label>
         <label><span className="label">Email address</span><input name="email" type="email" required autoComplete="email" className="field" /></label>
@@ -91,7 +111,7 @@ export function NewsletterSignup() {
         </div>
       </fieldset>
       <button type="submit" disabled={pending} className="btn btn-red">{pending ? "Subscribing…" : "Subscribe for free"}</button>
-      <p className="text-xs text-ink-3">We only use your email to send this newsletter. Unsubscribe any time. See our <a href="/privacy" className="underline">privacy policy</a>.</p>
+      <p className="text-xs leading-relaxed text-ink-3"><ConsentLine /> We only use your email for this newsletter. Under 18? Please ask a parent or guardian first.</p>
       <Note state={state} />
     </form>
   );

@@ -1,13 +1,15 @@
 import "server-only";
 import { mkdirSync } from "node:fs";
+import { homedir } from "node:os";
+import { join } from "node:path";
 import { SCHEMA_SQL, SCHEMA_VERSION } from "./schema";
 import { seedSampleData, seedTestimonials } from "./seed";
 
 /**
  * One Postgres database for the whole app.
  * - Production: Supabase (DATABASE_URL=postgresql://…), via the `postgres` driver.
- * - Local: PGlite, a real Postgres engine running inside Node, stored in data/pg
- *   (used when DATABASE_URL is empty or starts with "pglite:").
+ * - Local: PGlite, a real Postgres engine running inside Node (used when DATABASE_URL
+ *   is empty or starts with "pglite:"), stored in ~/.optimistic-scholar/pg by default.
  * Both run identical SQL, so what works locally works on Supabase.
  */
 export type SqlValue = string | number | boolean | null;
@@ -99,11 +101,24 @@ async function connect(): Promise<Driver> {
     };
   }
 
-  const dir = url.startsWith("pglite:") ? url.slice(7) : "data/pg";
-  mkdirSync(dir, { recursive: true });
+  // Local database (PGlite). "pglite:memory" = throwaway in-memory database; "pglite:<folder>" = that folder;
+  // otherwise ~/.optimistic-scholar/pg, kept OUTSIDE cloud-synced folders (OneDrive/Dropbox syncing
+  // half-written database files corrupts them).
+  const requested = url.startsWith("pglite:") ? url.slice(7).trim() : "";
   const { PGlite } = await import("@electric-sql/pglite");
-  const pg = new PGlite(dir);
+  let pg: InstanceType<typeof PGlite>;
+  if (requested === "memory") {
+    pg = new PGlite();
+  } else {
+    const dir = requested || join(homedir(), ".optimistic-scholar", "pg");
+    mkdirSync(dir, { recursive: true });
+    pg = new PGlite(dir);
+  }
   await pg.waitReady;
+  // Close cleanly when the server stops, so the files are never left half-written.
+  const closeDb = () => { pg.close().catch(() => {}).finally(() => process.exit(0)); };
+  process.once("SIGINT", closeDb);
+  process.once("SIGTERM", closeDb);
   return {
     async query(text, params) {
       const r = await pg.query<Record<string, unknown>>(toPg(text), params);

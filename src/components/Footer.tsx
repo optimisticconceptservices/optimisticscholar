@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Logo } from "./Header";
 import { Icon } from "./Icon";
+import { NewsletterForm } from "./Forms";
+import { COMMUNITY_CHANNELS } from "@/lib/community";
 
 const COLUMNS: { title: string; links: [string, string][] }[] = [
   { title: "Quick Links", links: [["/", "Home"], ["/opportunities", "Opportunities"], ["/research", "Research"], ["/knowledge", "Knowledge"], ["/learning", "Learning"], ["/events", "Events"], ["/about", "About Us"]] },
@@ -11,6 +13,25 @@ const COLUMNS: { title: string; links: [string, string][] }[] = [
 export function Footer() {
   return (
     <footer className="bg-navy-dark text-white/80">
+      <div className="border-b border-white/10">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+          <div>
+            <p className="font-serif text-2xl text-white">Join the community</p>
+            <p className="mt-1 text-sm text-white/75">New verified scholarships, grants and guides by email. Free, and you can leave any time.</p>
+            {COMMUNITY_CHANNELS.length > 0 && (
+              <div className="mt-4 flex flex-wrap gap-2">
+                {COMMUNITY_CHANNELS.map((c) => (
+                  <a key={c.name} href={c.href} target="_blank" rel="noopener noreferrer" aria-label={c.name} title={c.name}
+                    className="grid h-10 w-10 place-items-center rounded-full border border-white/20 text-white hover:bg-white/10">
+                    <Icon name={c.icon} size={18} weight="fill" />
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+          <NewsletterForm dark source="footer" button="Join" compact />
+        </div>
+      </div>
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.3fr_repeat(3,1fr)_1.5fr]">
         <div>
           <Logo light />

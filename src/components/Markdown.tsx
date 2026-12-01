@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
  * Small, safe Markdown renderer. Builds React elements (never raw HTML), so
  * nothing typed in the admin can inject scripts.
  * Supports: ## / ### headings, paragraphs, - and 1. lists, > quotes,
- * **bold**, *italic*, [links](https://…), ![images](https://…) on their own line, and --- dividers.
+ * **bold**, *italic*, [links](https://…), ![images](https://…) on their own line, --- dividers and | tables |.
  */
 export function Markdown({ source }: { source: string }) {
   const blocks: ReactNode[] = [];
@@ -37,6 +37,24 @@ export function Markdown({ source }: { source: string }) {
       i++; continue;
     }
 
+    // Tables: | a | b | rows, with a |---|---| line under the header.
+    if (/^\s*\|.*\|\s*$/.test(line) && i + 1 < lines.length && /^\s*\|?\s*:?-{3,}/.test(lines[i + 1]!)) {
+      const cells = (row: string) => row.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+      const head = cells(line);
+      i += 2;
+      const rows: string[][] = [];
+      while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i]!)) rows.push(cells(lines[i++]!));
+      blocks.push(
+        <div key={key++} className="table-wrap">
+          <table>
+            <thead><tr>{head.map((h, n) => <th key={n} scope="col">{inline(h)}</th>)}</tr></thead>
+            <tbody>{rows.map((r, n) => <tr key={n}>{head.map((_, c) => <td key={c}>{inline(r[c] ?? "")}</td>)}</tr>)}</tbody>
+          </table>
+        </div>,
+      );
+      continue;
+    }
+
     if (/^\s*(-{3,}|\*{3,})\s*$/.test(line)) { blocks.push(<hr key={key++} className="border-line" />); i++; continue; }
 
     if (/^\s*[-*]\s+/.test(line)) {
@@ -61,7 +79,7 @@ export function Markdown({ source }: { source: string }) {
     }
 
     const para: string[] = [];
-    while (i < lines.length && lines[i]!.trim() && !/^(#{2,4}\s|>|\s*[-*]\s|\s*\d+[.)]\s|!\[|\s*-{3,}\s*$)/.test(lines[i]!)) para.push(lines[i++]!);
+    while (i < lines.length && lines[i]!.trim() && !/^(#{2,4}\s|>|\s*[-*]\s|\s*\d+[.)]\s|!\[|\s*-{3,}\s*$|\s*\|)/.test(lines[i]!)) para.push(lines[i++]!);
     if (!para.length) { i++; continue; }
     blocks.push(<p key={key++}>{inline(para.join(" "))}</p>);
   }

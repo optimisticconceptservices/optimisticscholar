@@ -6,6 +6,7 @@ import { ARTICLE_CATEGORIES, LEVELS, OPPORTUNITY_TYPES, label } from "@/lib/labe
 import { formatDate, SITE_NAME, SITE_URL } from "@/lib/format";
 import { EmptyState, StatusBadge } from "@/components/ui";
 import { NewsletterForm } from "@/components/Forms";
+import { COMMUNITY_CHANNELS, MEMBER_BENEFITS } from "@/lib/community";
 import { FadeIn } from "@/components/Motion";
 import { Icon, type IconName } from "@/components/Icon";
 import { Avatar, Thumb } from "@/components/Thumb";
@@ -48,7 +49,10 @@ export default async function Home() {
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/logo.png`,
-        parentOrganization: { "@type": "Organization", name: "Optimistic Concept Services" } },
+        description: "Verified scholarships, research grants, academic jobs, events and practical guides for students and researchers worldwide.",
+        parentOrganization: { "@type": "Organization", name: "Optimistic Concept Services" },
+        contactPoint: { "@type": "ContactPoint", contactType: "customer support", url: `${SITE_URL}/contact` },
+        ...(COMMUNITY_CHANNELS.length ? { sameAs: COMMUNITY_CHANNELS.map((c) => c.href) } : {}) },
       { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: SITE_NAME, url: SITE_URL, publisher: { "@id": `${SITE_URL}/#org` },
         potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/opportunities?q={query}`, "query-input": "required name=query" } },
     ],
@@ -222,30 +226,50 @@ export default async function Home() {
       </div>
 
       {/* ── Community ────────────────────────────────────── */}
-      <section id="community" className="bg-soft">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-8 lg:grid-cols-[1fr_2.6fr] lg:items-center">
-          <div className="rounded-2xl bg-navy p-7 text-center text-white sm:bg-transparent sm:p-0 sm:text-left sm:text-ink">
-            <h2 className="border-red text-2xl text-white sm:border-l-4 sm:pl-3 sm:text-[1.7rem] sm:text-navy">Our Scholarly Community</h2>
-            <p className="mt-3 text-sm text-white/80 sm:text-ink-2">Join a global community of scholars, researchers and academics advancing knowledge together.</p>
-            <div className="mt-5 flex flex-wrap justify-center gap-2 sm:justify-start">
-              <Link href="/newsletter" className="btn btn-red btn-sm">Join Our Community <Icon name="arrow" size={15} /></Link>
-              <Link href="/testimonials#share" className="btn btn-sm border border-white/50 text-white hover:bg-white/10 sm:border-navy/25 sm:text-navy sm:hover:bg-soft">Share your story</Link>
-            </div>
-            <Link href="/testimonials" className="mt-4 inline-block text-sm font-semibold text-white underline sm:text-navy">Read all scholar stories</Link>
-          </div>
-          {testimonials.length > 0 && (
-            <ul className="reveal-stagger grid gap-6 sm:grid-cols-3">
-              {testimonials.map((t) => (
-                <li key={t.id} className="flex gap-4">
-                  <Avatar name={t.title} src={t.photo_url} />
-                  <figure>
-                    <blockquote className="text-sm leading-relaxed text-ink">&ldquo;{t.quote}&rdquo;</blockquote>
-                    <figcaption className="mt-2 text-xs"><span className="font-semibold text-navy">— {t.title}</span><span className="block text-ink-3">{t.role}</span></figcaption>
-                  </figure>
-                </li>
+      <section id="community" className="scroll-mt-24 border-y border-line bg-soft">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+          <div className="reveal">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-red">Community</p>
+            <h2 className="mt-2 text-3xl leading-tight sm:text-[2.1rem]">Join the Optimistic Scholar community</h2>
+            <p className="mt-3 max-w-xl text-ink-2">Students, researchers and academics who get new opportunities and guides first. Free, and you can leave any time.</p>
+            <ul className="mt-5 space-y-2.5">
+              {MEMBER_BENEFITS.map((b) => (
+                <li key={b} className="flex items-start gap-2.5 text-ink"><Icon name="check" size={20} weight="fill" className="mt-0.5 text-ok" />{b}</li>
               ))}
             </ul>
-          )}
+            <div className="mt-6 max-w-xl"><NewsletterForm source="home" button="Join the community" /></div>
+            {COMMUNITY_CHANNELS.length > 0 && (
+              <div className="mt-6 flex flex-wrap items-center gap-2">
+                <span className="mr-1 text-sm font-medium text-ink-2">Also on</span>
+                {COMMUNITY_CHANNELS.map((c) => (
+                  <a key={c.name} href={c.href} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm"><Icon name={c.icon} size={16} weight="fill" />{c.name}</a>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="reveal">
+            <div className="flex items-baseline justify-between gap-4">
+              <p className="font-serif text-xl text-navy">Scholar stories</p>
+              <Link href="/testimonials" className="text-sm font-semibold text-navy hover:text-red">Read all stories</Link>
+            </div>
+            {testimonials.length > 0 ? (
+              <ul className="mt-4 space-y-4">
+                {testimonials.map((t) => (
+                  <li key={t.id}>
+                    <figure className="flex gap-4 rounded-xl border border-line bg-surface p-5">
+                      <Avatar name={t.title} src={t.photo_url} />
+                      <div>
+                        <blockquote className="leading-relaxed text-ink">&ldquo;{t.quote}&rdquo;</blockquote>
+                        <figcaption className="mt-2 text-sm"><span className="font-semibold text-navy">{t.title}</span><span className="text-ink-3"> · {t.role}</span></figcaption>
+                      </div>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            ) : <p className="mt-4 text-ink-2">Stories from our community will appear here.</p>}
+            <p className="mt-4 text-sm text-ink-2">Did we help you? <Link href="/testimonials#share" className="font-semibold text-navy underline underline-offset-4">Share your story</Link></p>
+          </div>
         </div>
       </section>
 
@@ -264,19 +288,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ── Newsletter strip ─────────────────────────────── */}
-      <section id="newsletter" className="reveal scroll-mt-24 border-b border-line bg-surface">
-        <div className="mx-auto grid max-w-7xl gap-5 px-4 py-8 sm:px-8 md:grid-cols-[1fr_1.1fr] md:items-center">
-          <div className="flex items-start gap-4">
-            <Icon name="mail" size={30} stroke={1.5} className="mt-1 text-navy" />
-            <div>
-              <h2 className="text-xl">Stay Informed. Never Miss an Opportunity.</h2>
-              <p className="mt-1 text-sm text-ink-2">Get the latest scholarships, research insights and events delivered to your inbox.</p>
-            </div>
-          </div>
-          <NewsletterForm />
-        </div>
-      </section>
     </>
   );
 }

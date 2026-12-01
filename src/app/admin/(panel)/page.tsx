@@ -1,11 +1,17 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
-import { query } from "@/lib/db";
+import { query, run } from "@/lib/db";
 import { daysUntil, formatDate } from "@/lib/format";
 
 export default async function Dashboard() {
   await requireAdmin();
   const today = new Date().toISOString().slice(0, 10);
+  // Data retention (privacy policy): contact messages and suggestions are kept for 24 months.
+  const cutoff = to24MonthsAgo();
+  await Promise.all([
+    run("DELETE FROM messages WHERE created_at < ?", [cutoff]),
+    run("DELETE FROM submissions WHERE created_at < ?", [cutoff]),
+  ]);
   const [counts, soon, stale, messages] = await Promise.all([
     query<{ k: string; n: number }>(`
       SELECT 'opportunities' AS k, COUNT(*)::int AS n FROM opportunities WHERE published = 1 AND (deadline IS NULL OR deadline >= ?1)
@@ -73,4 +79,11 @@ function Row({ href, title, meta }: { href: string; title: string; meta: string 
   return (
     <li><Link href={href} className="block py-2.5 hover:text-navy"><span className="block truncate text-sm font-medium">{title}</span><span className="text-xs text-ink-3">{meta}</span></Link></li>
   );
+}
+
+/** "YYYY-MM-DD HH:MM:SS" for 24 months ago (UTC), comparable with stored timestamps. */
+function to24MonthsAgo() {
+  const d = new Date();
+  d.setUTCMonth(d.getUTCMonth() - 24);
+  return d.toISOString().slice(0, 19).replace("T", " ");
 }

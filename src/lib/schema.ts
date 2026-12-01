@@ -18,7 +18,7 @@ const STAMPS = `
 export const TABLES = ["opportunities", "articles", "events", "subscribers", "messages", "testimonials", "submissions", "schema_meta"];
 
 /** Bump this whenever SCHEMA_SQL changes, so existing databases apply the change once. */
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export const SCHEMA_SQL = `
 -- Runs inside one transaction (see db.ts): all or nothing. SET LOCAL keeps the
@@ -85,8 +85,16 @@ CREATE TABLE IF NOT EXISTS subscribers (
   email TEXT NOT NULL UNIQUE,
   name TEXT NOT NULL DEFAULT '',
   interests TEXT NOT NULL DEFAULT '',
+  -- Consent record (NDPA / GDPR): which form, which wording, and when.
+  source TEXT NOT NULL DEFAULT '',
+  consent_version TEXT NOT NULL DEFAULT '',
+  consent_at TEXT,
   created_at TEXT NOT NULL DEFAULT ${NOW}
 );
+-- Added in schema version 2 (no-ops on databases created with them).
+ALTER TABLE subscribers ADD COLUMN IF NOT EXISTS source TEXT NOT NULL DEFAULT '';
+ALTER TABLE subscribers ADD COLUMN IF NOT EXISTS consent_version TEXT NOT NULL DEFAULT '';
+ALTER TABLE subscribers ADD COLUMN IF NOT EXISTS consent_at TEXT;
 
 CREATE TABLE IF NOT EXISTS messages (
   id SERIAL PRIMARY KEY,

@@ -4,6 +4,7 @@ import { run } from "@/lib/db";
 import { allow } from "@/lib/ratelimit";
 import { CONTACT_TOPICS, NEWSLETTER_TOPICS, SUBMISSION_KINDS } from "@/lib/labels";
 import { slugify } from "@/lib/format";
+import { CONSENT_VERSION, SIGNUP_SOURCES } from "@/lib/community";
 
 export type FormState = { ok: boolean; message: string; values?: Record<string, string> } | null;
 
@@ -17,9 +18,15 @@ export async function subscribe(_: FormState, fd: FormData): Promise<FormState> 
   if (!EMAIL.test(email) || email.length > 254) return { ok: false, message: "Please enter a valid email address." };
   const name = str(fd, "name").slice(0, 80);
   const interests = fd.getAll("interests").map(String).filter((t) => t in NEWSLETTER_TOPICS).join(",");
-  await run(`INSERT INTO subscribers (email, name, interests) VALUES (?, ?, ?)
+  const rawSource = str(fd, "source");
+  const source = (SIGNUP_SOURCES as readonly string[]).includes(rawSource) ? rawSource : "other";
+  // Consent record: the form it came from, the wording version shown, and the time (UTC).
+  await run(`INSERT INTO subscribers (email, name, interests, source, consent_version, consent_at)
+    VALUES (?, ?, ?, ?, ?, to_char(timezone('UTC', now()), 'YYYY-MM-DD HH24:MI:SS'))
     ON CONFLICT(email) DO UPDATE SET name = CASE WHEN excluded.name != '' THEN excluded.name ELSE subscribers.name END,
-      interests = CASE WHEN excluded.interests != '' THEN excluded.interests ELSE subscribers.interests END`, [email, name, interests]);
+      interests = CASE WHEN excluded.interests != '' THEN excluded.interests ELSE subscribers.interests END,
+      consent_version = excluded.consent_version, consent_at = excluded.consent_at`,
+    [email, name, interests, source, CONSENT_VERSION]);
   // Same answer whether or not the address was already on the list.
   return { ok: true, message: "Thanks — you're subscribed." };
 }

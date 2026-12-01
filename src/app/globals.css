@@ -50,6 +50,10 @@
 .prose-os a { @apply font-medium text-navy underline decoration-red/50 underline-offset-2 hover:decoration-red; }
 .prose-os blockquote { @apply rounded-xl border-l-4 border-red bg-soft px-5 py-4 text-ink-2; }
 .prose-os strong { @apply font-semibold text-ink; }
+.prose-os .table-wrap { @apply overflow-x-auto rounded-xl border border-line; }
+.prose-os table { @apply w-full border-collapse text-left text-[0.95rem]; }
+.prose-os th { @apply bg-soft px-4 py-3 text-sm font-semibold text-navy; }
+.prose-os td { @apply border-t border-line px-4 py-3 align-top; }
 
 .skip-link { @apply sr-only; }
 .skip-link:focus { @apply not-sr-only fixed left-4 top-4 z-[100] rounded-lg bg-navy px-4 py-2 text-white; }
