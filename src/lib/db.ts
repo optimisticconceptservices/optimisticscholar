@@ -149,7 +149,10 @@ async function needsSchema(d: Driver) {
 
 async function init(d: Driver) {
   if (await needsSchema(d)) await d.exec(SCHEMA_SQL);
-  if (process.env.SEED_SAMPLE_DATA !== "false") {
+  // Sample content is only for local testing: it must be asked for explicitly, and never on the live site
+  // (an empty table there is real, e.g. after every listing closed, and must stay empty).
+  const live = process.env.VERCEL_ENV === "production" || /supabase\.(co|com)/.test(process.env.DATABASE_URL || "");
+  if (process.env.SEED_SAMPLE_DATA === "true" && !live) {
     const count = async (t: string) => Number((await d.query(`SELECT COUNT(*)::int AS n FROM ${t}`, [])).rows[0]?.n ?? 0);
     const exec = async (sql: string, args: SqlValue[]) => { await write(d, sql, args); };
     if ((await count("opportunities")) === 0) await seedSampleData(exec);
