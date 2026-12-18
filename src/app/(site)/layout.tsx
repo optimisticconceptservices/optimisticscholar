@@ -8,6 +8,7 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { JoinPrompt } from "@/components/JoinPrompt";
 import { Analytics } from "@/components/Analytics";
 import { MotionProvider } from "@/components/Motion";
+import { SeasonalGreeting } from "@/components/SeasonalGreeting";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -19,6 +20,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <SiteEffects />
       <SmoothScroll />
       <JoinPrompt />
+      <SeasonalGreeting />
       <Analytics />
       {/* Real-visitor loading speed, shown in Vercel → Speed Insights. Served from this domain, no cookies. */}
       <SpeedInsights />

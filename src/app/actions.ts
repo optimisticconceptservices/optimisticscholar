@@ -1,6 +1,8 @@
 "use server";
 
-import { queryOne, run } from "@/lib/db";
+import { after } from "next/server";
+import { query, queryOne, run } from "@/lib/db";
+import { emailReady, emailLayout, markdownToEmailHtml, markdownToText, sendMany, unsubscribeHeaders, unsubscribeUrl, verifyUnsubscribe } from "@/lib/email";
 import { allow } from "@/lib/ratelimit";
 import { CONTACT_TOPICS, NEWSLETTER_TOPICS, SUBMISSION_KINDS } from "@/lib/labels";
 import { slugify } from "@/lib/format";
@@ -21,12 +23,15 @@ export async function subscribe(_: FormState, fd: FormData): Promise<FormState> 
   const rawSource = str(fd, "source");
   const source = (SIGNUP_SOURCES as readonly string[]).includes(rawSource) ? rawSource : "other";
   // Consent record: the form it came from, the wording version shown, and the time (UTC).
-  await run(`INSERT INTO subscribers (email, name, interests, source, consent_version, consent_at)
+  const fresh = await query<{ fresh: boolean }>(`INSERT INTO subscribers (email, name, interests, source, consent_version, consent_at)
     VALUES (?, ?, ?, ?, ?, to_char(timezone('UTC', now()), 'YYYY-MM-DD HH24:MI:SS'))
     ON CONFLICT(email) DO UPDATE SET name = CASE WHEN excluded.name != '' THEN excluded.name ELSE subscribers.name END,
       interests = CASE WHEN excluded.interests != '' THEN excluded.interests ELSE subscribers.interests END,
-      consent_version = excluded.consent_version, consent_at = excluded.consent_at`,
+      consent_version = excluded.consent_version, consent_at = excluded.consent_at
+    RETURNING (xmax = 0) AS fresh`,
     [email, name, interests, source, CONSENT_VERSION]);
+  // A welcome email for new subscribers only, sent after the reply so the form stays fast.
+  if (fresh[0]?.fresh && emailReady()) after(() => sendWelcome(email, name).catch(() => {}));
   // Same answer whether or not the address was already on the list.
   return { ok: true, message: "Thanks — you're subscribed." };
 }
@@ -123,4 +128,35 @@ export async function subscribeReopen(opportunityId: number, _: FormState, fd: F
       ON CONFLICT(email) DO NOTHING`, [email, CONSENT_VERSION]);
   }
   return done;
+}
+
+async function sendWelcome(email: string, name: string) {
+  const md = `## Welcome${name ? `, ${name.split(" ")[0]}` : ""}!
+
+Thank you for joining the Optimistic Scholar newsletter. You will get a short email when new verified scholarships, grants, fellowships and guides are published, so you never miss a deadline.
+
+**Start here:**
+
+- [Open opportunities, closing soonest first](/opportunities?sort=deadline)
+- [Fully funded scholarships](/scholarships/fully-funded)
+- [Step-by-step application guides](/learning)
+
+Every listing links to its official source and shows when we last checked it. Good luck with your applications!
+
+The Optimistic Scholar team`;
+  const reason = "You are receiving this because you joined the Optimistic Scholar newsletter.";
+  await sendMany([{
+    to: email, subject: "Welcome to Optimistic Scholar",
+    html: emailLayout({ body: markdownToEmailHtml(md), preheader: "Verified scholarships and guides, straight to your inbox.", email, reason }),
+    text: `${markdownToText(md)}\n\n---\n${reason}\nUnsubscribe: ${unsubscribeUrl(email)}`,
+    headers: unsubscribeHeaders(email),
+  }]);
+}
+
+/** Unsubscribe from a signed link (the page's button). */
+export async function unsubscribeAction(_: FormState, fd: FormData): Promise<FormState> {
+  const email = verifyUnsubscribe(str(fd, "e"), str(fd, "t"));
+  if (!email) return { ok: false, message: "This unsubscribe link is not valid. Please use the link in your latest email, or contact us." };
+  await run("DELETE FROM subscribers WHERE email = ?", [email]);
+  return { ok: true, message: "You have been unsubscribed and your email address has been deleted from our list." };
 }

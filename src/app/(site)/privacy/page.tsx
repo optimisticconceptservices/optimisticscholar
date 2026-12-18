@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const UPDATED = "1 December 2026";
+const UPDATED = "18 December 2026";
 
 // Optional details shown in the policy when set (Vercel → Environment Variables).
 const ADDRESS = (process.env.NEXT_PUBLIC_COMPANY_ADDRESS || "").trim();
@@ -55,7 +55,7 @@ We collect only what each form needs. Our usage statistics use **no cookies and 
 ## Cookies and similar storage
 We use only strictly necessary storage, which does not need consent:
 
-- your light/dark theme choice and whether you have dismissed or completed the "join" invitation, kept in your browser's local storage;
+- your light/dark theme choice, whether you have dismissed or completed the "join" invitation, and whether you have closed the seasonal greeting, kept in your browser's local storage;
 - a secure sign-in cookie for site administrators only.
 
 None of these are used to track you.
@@ -67,7 +67,7 @@ We use trusted service providers ("processors") under written agreements that re
 
 - **Vercel Inc.**: website hosting (our servers run in Frankfurt, Germany; Vercel is a US company).
 - **Supabase**: database hosting, in Frankfurt, Germany (EU). Data is encrypted at rest and in transit.
-- **Our email service provider**, when newsletters are sent.
+- **Resend, Inc.** (United States): sends our newsletter and the alerts you ask for. It receives only your email address and the message.
 ${ADS_ENABLED ? "- **Google**: advertising (see above).\n" : ""}
 We never give your data to anyone else, except where the law requires it.
 
@@ -88,7 +88,7 @@ Depending on where you live, you can:
 - **see** the personal data we hold about you (access) and get a copy (portability);
 - **correct** it if it is wrong, or **delete** it;
 - **object to** or **restrict** how we use it, including any direct marketing;
-- **withdraw consent** at any time. [Unsubscribe here](/newsletter#unsubscribe); withdrawing does not affect what we did before.
+- **withdraw consent** at any time. Every email has an **Unsubscribe** link at the bottom that removes you in one click, or [use this page](/newsletter#unsubscribe); withdrawing does not affect what we did before.
 
 To use these rights, ${CONTACT_LINE}. We reply within **30 days** and do not charge for reasonable requests. We may need to confirm your identity first.
 

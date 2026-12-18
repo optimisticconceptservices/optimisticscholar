@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { listEvents, type EventItem } from "@/lib/data";
+import { listEvents, type EventItem, upcomingEvents } from "@/lib/data";
 import { EVENT_KINDS, EVENT_MODES, label } from "@/lib/labels";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { Container, EmptyState, PageHeader } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+const BASE: Metadata = {
   title: "Academic Events, Webinars & Conferences",
   description: "Upcoming webinars, workshops and conferences for students and researchers. Filter by online or in person, and sort by date.",
   alternates: { canonical: "/events" },
 };
+
+// An empty page is thin content: keep it out of Google until it has entries.
+export async function generateMetadata(): Promise<Metadata> {
+  return (await upcomingEvents(1)).length ? BASE : { ...BASE, robots: { index: false, follow: true } };
+}
 
 function EventRow({ e }: { e: EventItem }) {
   return (

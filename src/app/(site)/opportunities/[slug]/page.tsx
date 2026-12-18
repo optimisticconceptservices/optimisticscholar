@@ -133,6 +133,11 @@ ${markdownToText(o.body)}`.trim();
               We check every listing against its official source, but details can change. Always confirm on the provider&apos;s website.{" "}
               <Link href="/contact?topic=correction" className="underline">Report an error</Link>.
             </p>
+            <Link href="/share-your-story" data-track="story_prompt" data-track-value={o.slug}
+              className="mt-4 flex items-center gap-3 rounded-2xl border border-dashed border-line px-4 py-3 text-sm text-ink-2 hover:border-navy/40 hover:text-navy">
+              <Icon name="trophy" size={20} weight="duotone" className="shrink-0 text-navy" />
+              <span>Won this, or did it help you? <strong className="text-navy">Share your story</strong></span>
+            </Link>
           </aside>
         </div>
 

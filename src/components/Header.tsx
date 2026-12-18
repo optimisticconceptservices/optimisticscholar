@@ -32,6 +32,7 @@ const NAV: NavItem[] = [
       { label: "About us", href: "/about" },
       { label: "How we verify", href: "/about#how-we-verify" },
       { label: "Scholar stories", href: "/testimonials" },
+      { label: "Share your story", href: "/share-your-story" },
       { label: "Our family of services", href: "/our-family" },
       { label: "Suggest an opportunity", href: "/submit" },
       { label: "Newsletter", href: "/newsletter" },

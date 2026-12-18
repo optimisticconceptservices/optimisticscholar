@@ -15,10 +15,10 @@ const STAMPS = `
   created_at TEXT NOT NULL DEFAULT ${NOW},
   updated_at TEXT NOT NULL DEFAULT ${NOW}`;
 
-export const TABLES = ["opportunities", "articles", "events", "subscribers", "messages", "testimonials", "submissions", "page_views", "site_events", "reopen_alerts", "redirects", "broken_links", "schema_meta"];
+export const TABLES = ["opportunities", "articles", "events", "subscribers", "messages", "testimonials", "submissions", "page_views", "site_events", "reopen_alerts", "redirects", "broken_links", "newsletters", "schema_meta"];
 
 /** Bump this whenever SCHEMA_SQL changes, so existing databases apply the change once. */
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 
 export const SCHEMA_SQL = `
 -- Runs inside one transaction (see db.ts): all or nothing. SET LOCAL keeps the
@@ -203,6 +203,20 @@ CREATE TABLE IF NOT EXISTS broken_links (
 
 -- ── Version 5: what the person achieved, shown with their story ──
 ALTER TABLE testimonials ADD COLUMN IF NOT EXISTS achievement TEXT NOT NULL DEFAULT '';
+
+-- ── Version 6: newsletters written and sent from the admin ──
+CREATE TABLE IF NOT EXISTS newsletters (
+  id SERIAL PRIMARY KEY,
+  subject TEXT NOT NULL,
+  preheader TEXT NOT NULL DEFAULT '',
+  body TEXT NOT NULL DEFAULT '',
+  audience TEXT NOT NULL DEFAULT 'all',     -- 'all' or a newsletter topic
+  status TEXT NOT NULL DEFAULT 'draft',     -- draft | sent
+  sent_count INTEGER NOT NULL DEFAULT 0,
+  sent_at TEXT,
+  created_at TEXT NOT NULL DEFAULT ${NOW},
+  updated_at TEXT NOT NULL DEFAULT ${NOW}
+);
 
 -- Supabase exposes tables in "public" through its REST API using the publishable key.
 -- Row Level Security with no policies blocks that API completely; the website's own

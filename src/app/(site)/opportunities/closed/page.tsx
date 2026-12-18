@@ -8,11 +8,16 @@ import { Icon } from "@/components/Icon";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+const BASE: Metadata = {
   title: "Closed Opportunities — Get Reopen Alerts",
   description: "Scholarships, fellowships and grants whose deadlines have passed. See when the next round is likely to open and get an email or calendar reminder.",
   alternates: { canonical: "/opportunities/closed" },
 };
+
+// Empty until deadlines pass: keep it out of Google until then.
+export async function generateMetadata(): Promise<Metadata> {
+  return (await closedOpportunities()).length ? BASE : { ...BASE, robots: { index: false, follow: true } };
+}
 
 export default async function ClosedOpportunitiesPage() {
   const items = await closedOpportunities();

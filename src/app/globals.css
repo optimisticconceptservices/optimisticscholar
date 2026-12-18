@@ -150,3 +150,8 @@ html[data-scrolled] .site-header { box-shadow: 0 8px 30px rgba(7, 27, 103, 0.08)
 .dark .chart-bar { fill: #8fa6ff; }
 .chart-col:hover .chart-bar { opacity: 0.75; }
 .chart-col:hover > rect { fill: color-mix(in srgb, var(--color-navy) 6%, transparent); }
+
+/* Seasonal greeting: slides in gently (instant for reduced motion). */
+.season-toast { animation: season-in 500ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes season-in { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { .season-toast { animation: none; } }

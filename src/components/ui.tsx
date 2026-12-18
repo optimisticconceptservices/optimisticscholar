@@ -64,16 +64,22 @@ export function EmptyState({ title, body }: { title: string; body?: string }) {
   );
 }
 
+// Traffic-light colours: green = open (apply now), amber = closing within 14 days, red = closed.
+// Each badge also says it in words and carries a dot, so colour is never the only signal.
 const STATUS_STYLE = {
-  open: ["Open", "bg-ok/10 text-ok"],
-  closing: ["Closing soon", "bg-red/10 text-bad"],
-  closed: ["Closed", "bg-line text-ink-2"],
-  rolling: ["Rolling", "bg-navy/10 text-navy"],
+  open: ["Open", "bg-ok/12 text-ok", "bg-ok"],
+  rolling: ["Open · rolling", "bg-ok/12 text-ok", "bg-ok"],
+  closing: ["Closing soon", "bg-warn/15 text-warn", "bg-warn"],
+  closed: ["Closed", "bg-bad/10 text-bad", "bg-bad"],
 } as const;
 
 export function StatusBadge({ deadline }: { deadline: string | null }) {
-  const [text, cls] = STATUS_STYLE[deadlineStatus(deadline)];
-  return <span className={`whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${cls}`}>{text}</span>;
+  const [text, cls, dot] = STATUS_STYLE[deadlineStatus(deadline)];
+  return (
+    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${cls}`}>
+      <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${dot}`} />{text}
+    </span>
+  );
 }
 
 export function Tag({ children }: { children: ReactNode }) {

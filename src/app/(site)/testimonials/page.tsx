@@ -9,11 +9,16 @@ import { Icon } from "@/components/Icon";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+const BASE: Metadata = {
   title: "Scholar Stories",
   description: "Students, researchers and academics share how Optimistic Scholar helped them find funding, apply and grow. Share your own story.",
   alternates: { canonical: "/testimonials" },
 };
+
+// An empty page is thin content: keep it out of Google until it has entries.
+export async function generateMetadata(): Promise<Metadata> {
+  return (await listTestimonials(1)).length ? BASE : { ...BASE, robots: { index: false, follow: true } };
+}
 
 export default async function TestimonialsPage() {
   const items = await listTestimonials(60);

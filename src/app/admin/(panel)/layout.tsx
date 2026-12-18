@@ -24,6 +24,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     ["/admin/submissions", "Submissions", Number(badges?.subs ?? 0)],
     ["/admin/messages", "Messages", Number(badges?.unread ?? 0)],
     ["/admin/subscribers", "Subscribers"],
+    ["/admin/newsletter", "Newsletter"],
     ["/admin/redirects", "Redirects"],
   ];
   return (
