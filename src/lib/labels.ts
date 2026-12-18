@@ -68,6 +68,7 @@ export const EVENT_KINDS = {
   conference: "Conference",
   workshop: "Workshop",
   info_session: "Info session",
+  training: "Training / course",
 } as const;
 
 export const EVENT_MODES = {

@@ -109,6 +109,21 @@ ${markdownToText(o.body)}`.trim();
               <p className="font-serif text-xl text-navy">Know someone who should apply?</p>
               <p className="mt-1 text-sm text-ink-2">Share this opportunity with a friend, classmate or colleague.</p>
               <div className="mt-4"><ShareButtons path={`/opportunities/${o.slug}`} title={o.title} label="" /></div>
+              {!closed && (
+                <div className="mt-6 flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/opportunities/${o.slug}/graphic/square`} alt={`Graphic for ${o.title}`} width={160} height={160} loading="lazy"
+                    className="h-40 w-40 shrink-0 rounded-xl border border-line object-cover" />
+                  <div>
+                    <p className="font-semibold text-ink">Share it as a picture</p>
+                    <p className="mt-1 text-sm text-ink-2">Ready-made graphics with the deadline, for your status, group chats and social media.</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      <a href={`/opportunities/${o.slug}/graphic/square?download=1`} download className="btn btn-outline btn-sm" data-track="graphic" data-track-value="square"><Icon name="download" size={16} />Post (square)</a>
+                      <a href={`/opportunities/${o.slug}/graphic/story?download=1`} download className="btn btn-outline btn-sm" data-track="graphic" data-track-value="story"><Icon name="download" size={16} />Status (tall)</a>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           </article>
 

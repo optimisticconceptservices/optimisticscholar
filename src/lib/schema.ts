@@ -18,7 +18,7 @@ const STAMPS = `
 export const TABLES = ["opportunities", "articles", "events", "subscribers", "messages", "testimonials", "submissions", "page_views", "site_events", "reopen_alerts", "redirects", "broken_links", "newsletters", "schema_meta"];
 
 /** Bump this whenever SCHEMA_SQL changes, so existing databases apply the change once. */
-export const SCHEMA_VERSION = 6;
+export const SCHEMA_VERSION = 7;
 
 export const SCHEMA_SQL = `
 -- Runs inside one transaction (see db.ts): all or nothing. SET LOCAL keeps the
@@ -217,6 +217,9 @@ CREATE TABLE IF NOT EXISTS newsletters (
   created_at TEXT NOT NULL DEFAULT ${NOW},
   updated_at TEXT NOT NULL DEFAULT ${NOW}
 );
+
+-- ── Version 7: event fee ("Free", "₦100,000", "$50") ──
+ALTER TABLE events ADD COLUMN IF NOT EXISTS fee TEXT NOT NULL DEFAULT '';
 
 -- Supabase exposes tables in "public" through its REST API using the publishable key.
 -- Row Level Security with no policies blocks that API completely; the website's own

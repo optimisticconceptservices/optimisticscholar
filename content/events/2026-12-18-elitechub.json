@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "elitech-hub-ai-powered-cybersecurity-course-jan-2027",
+    "title": "Learn AI-Powered Cybersecurity: 6-Week Live Course by Elitech Hub",
+    "kind": "training",
+    "mode": "online",
+    "starts_at": "2027-01-30",
+    "location": "",
+    "organiser": "Elitech Hub",
+    "fee": "₦100,000",
+    "registration_url": "https://elitechub.com/ai-training",
+    "summary": "Start from zero. 4 weeks of live training, then 2 weeks applying it through internship experience. No prior coding or IT experience required. Starts Saturday 30 January 2027.",
+    "seo_title": "AI-Powered Cybersecurity Course (6 Weeks): Starts 30 Jan 2027",
+    "seo_description": "Live online cybersecurity course for beginners by Elitech Hub: Linux, Python, AI security and a capstone, plus an internship task. ₦100,000. Starts 30 January.",
+    "body": "## Start from zero\n\nYou don't need to know how to code. You don't need an IT background. This course is built for beginners, IT staff and anyone switching careers into security.\n\nYou get **4 weeks of live, instructor-led training**. Then you spend **2 weeks applying it** on a real task from a partner company, and you finish with a stamped internship report.\n\n## What you will learn\n\n**Training 1: Foundations**\n- Linux (Ubuntu) on the command line\n- PowerShell administration\n- Networking basics and how systems are put together\n\n**Training 2: Automation**\n- Python for security\n- Scripting and working with APIs\n- Reading and analysing logs\n- Automating the boring, repetitive work\n\n**Training 3: AI security**\n- Prompt engineering for security operations\n- Building AI-assisted scanners\n- AI-driven threat hunting\n- A final capstone project\n\n## The details\n\n| | |\n| --- | --- |\n| Starts | Saturday 30 January 2027 |\n| Length | 6 weeks: 4 weeks of training + 2 weeks of internship experience |\n| Classes | Live online. Days and times are chosen by vote, usually weekends. Every class is recorded. |\n| Fee | ₦100,000, one-time payment |\n| Seats | 10 in this class |\n| Certificate | A verifiable certificate anyone can check on elitechub.com |\n| You need | A laptop with at least 8 GB RAM (16 GB recommended) and a reliable internet connection |\n\n## Be honest with yourself\n\nSix weeks is an entry point, not the finish line. You will leave with solid foundations and practical skills you can build on. Elitech Hub does not promise you a job at the end.\n\nPayments are non-refundable, so ask your questions first. Message the team on WhatsApp: **+234 708 196 8062**.\n\n*Details from elitechub.com, checked on 18 December 2026.*"
+  },
+  {
+    "slug": "elitech-hub-ai-security-reverse-engineering-course-jan-2027",
+    "title": "AI Security and Reverse Engineering: 8-Week Live Course by Elitech Hub",
+    "kind": "training",
+    "mode": "online",
+    "starts_at": "2027-01-30",
+    "location": "",
+    "organiser": "Elitech Hub",
+    "fee": "₦200,000",
+    "registration_url": "https://elitechub.com/programs/ai-security",
+    "summary": "Learn how AI apps are attacked and how to protect them. Then learn to take a program apart and find the weakness inside it. With one-to-one mentoring. Starts Saturday 30 January 2027.",
+    "seo_title": "AI Security & Reverse Engineering Course: Starts 30 Jan 2027",
+    "seo_description": "8-week live online course by Elitech Hub: prompt injection, OWASP LLM Top 10, Ghidra, fuzzing and a final project, with mentoring. ₦200,000. Starts 30 Jan.",
+    "body": "## Learn to break it, then learn to fix it\n\nLearn how AI apps are attacked and how to protect them. Then learn to take a program apart and find the weakness inside it.\n\nThis is **not for complete beginners**. You should already be comfortable with basic Linux, networking and a little Python. Starting from zero? Take the 6-week AI-Powered Cybersecurity course first.\n\n## Week by week\n\n- **Week 1: Foundations.** How AI apps work, where they can be attacked, and setting up your own safe lab.\n- **Week 2: Attacking AI apps.** Prompt injection, data leaks, jailbreaks and the OWASP Top 10 for LLM applications.\n- **Week 3: Defending AI apps and agents.** Agent permissions, filters, logging and human approval.\n- **Week 4: Reverse engineering basics.** Reading simple assembly and working in Ghidra.\n- **Week 5: Finding vulnerabilities.** Memory bugs and buffer overflows, the debugger, fuzzing and patch comparison.\n- **Week 6: Final project.** AI-assisted reverse engineering, rating severity, writing the report and responsible disclosure.\n- **Weeks 7–8: Internship experience.** A real task, finished with a stamped report.\n\n## How it runs\n\nEvery training week has **two 2-hour live classes** and **one 2-hour guided lab**, plus optional live hours. Plan for **6 to 8 hours a week**. One-to-one mentoring is included.\n\n## The details\n\n| | |\n| --- | --- |\n| Starts | Saturday 30 January 2027 |\n| Length | 8 weeks: 6 weeks of training + 2 weeks of internship experience |\n| Classes | Live online. Class days are chosen by vote. |\n| Fee | ₦200,000, one payment for the full 8 weeks |\n| Seats | 15 |\n| Certificate | A certificate anyone can verify |\n| You need | A laptop (16 GB RAM recommended for the lab) and a reliable internet connection |\n\nPayments are non-refundable and made in full, so ask your questions first. Message the team on WhatsApp: **+234 708 196 8062**.\n\n*Details from elitechub.com, checked on 18 December 2026.*"
+  }
+]

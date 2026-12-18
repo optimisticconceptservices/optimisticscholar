@@ -6,13 +6,14 @@ import {
   ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, BookOpenText, Briefcase, CalendarDots, CaretDown, CheckCircle,
   Clock, Envelope, FacebookLogo, Flask, Globe, GraduationCap, Handshake, LinkSimple, LinkedinLogo, List,
   MagnifyingGlass, MapPin, Moon, ShareNetwork, SlidersHorizontal, Stack, Sun, TelegramLogo, Trophy, User,
-  UsersThree, WhatsappLogo, X, XLogo, Lightbulb, Exam, Medal, Megaphone, PencilSimpleLine, Tree, Sparkle,
+  UsersThree, WhatsappLogo, X, XLogo, Lightbulb, Exam, Medal, Megaphone, PencilSimpleLine, Tree, Sparkle, DownloadSimple,
 } from "@phosphor-icons/react/dist/ssr";
 import type { Icon as PhosphorIcon, IconWeight } from "@phosphor-icons/react";
 
 const ICONS = {
   tree: Tree,
   sparkle: Sparkle,
+  download: DownloadSimple,
   search: MagnifyingGlass,
   arrow: ArrowRight,
   back: ArrowLeft,

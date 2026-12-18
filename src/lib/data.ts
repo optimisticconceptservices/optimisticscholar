@@ -15,7 +15,7 @@ export type Article = {
 export interface Testimonial { id: number; title: string; quote: string; role: string; photo_url: string; achievement: string }
 export type EventItem = {
   id: number; slug: string; title: string; kind: string; starts_at: string; ends_at: string | null; mode: string;
-  location: string; organiser: string; summary: string; body: string; registration_url: string; published: number;
+  location: string; organiser: string; summary: string; body: string; registration_url: string; fee: string; published: number;
   created_at: string; updated_at: string;
 } & Seo;
 
