@@ -15,7 +15,7 @@ const confirm = process.argv.includes("--confirm");
 if (!file) { console.error("Give the JSON file to add."); process.exit(1); }
 const items = JSON.parse(readFileSync(file, "utf8")) as Record<string, string | null>[];
 const today = new Date().toISOString().slice(0, 10);
-const COLS = ["slug", "title", "kind", "mode", "starts_at", "ends_at", "location", "organiser", "fee", "registration_url", "summary", "body", "seo_title", "seo_description", "focus_keyword"];
+const COLS = ["slug", "title", "kind", "mode", "starts_at", "ends_at", "listed_until", "location", "organiser", "fee", "registration_url", "summary", "body", "seo_title", "seo_description", "focus_keyword"];
 
 const problems: string[] = [];
 for (const o of items) {
@@ -48,7 +48,7 @@ let added = 0, updated = 0;
 await sql.begin(async (tx) => {
   for (const o of items) {
     const cols = [...COLS, "published"];
-    const vals = [...COLS.map((c) => o[c] ?? (c === "ends_at" ? null : "")), 1];
+    const vals = [...COLS.map((c) => o[c] ?? (c === "ends_at" || c === "listed_until" ? null : "")), 1];
     const set = cols.filter((c) => c !== "slug").map((c) => `${c} = EXCLUDED.${c}`).join(", ");
     const r = await tx.unsafe(`INSERT INTO events (${cols.join(", ")}) VALUES (${cols.map((_, i) => `$${i + 1}`).join(", ")})
       ON CONFLICT (slug) DO UPDATE SET ${set}, updated_at = to_char(timezone('UTC', now()), 'YYYY-MM-DD HH24:MI:SS') RETURNING (xmax = 0) AS fresh`, vals as never[]);

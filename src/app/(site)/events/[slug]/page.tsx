@@ -10,7 +10,7 @@ import { ShareButtons } from "@/components/ShareButtons";
 import { CalendarButtons } from "@/components/CalendarButtons";
 import { eventCalItem } from "@/lib/cal-items";
 import { Icon } from "@/components/Icon";
-import { partnerFor, type PartnerBrand } from "@/lib/partners";
+import { partnerFor, partnerWhatsApp, type PartnerBrand } from "@/lib/partners";
 
 // Cached and served instantly; rebuilt at most every 10 minutes, and immediately
 // whenever the admin saves (revalidatePath). Pages are generated on first visit,
@@ -38,12 +38,13 @@ export default async function EventPage({ params }: Props) {
   const e = await getEvent((await params).slug);
   if (!e) notFound();
   const partner = partnerFor(e.organiser);
-  const ended = (e.ends_at ?? e.starts_at).slice(0, 10) < new Date().toISOString().slice(0, 10);
+  const ended = (e.listed_until || e.ends_at || e.starts_at).slice(0, 10) < new Date().toISOString().slice(0, 10);
+  const chat = partner && !ended ? partnerWhatsApp(partner, e.title) : "";
   const mode = { online: "OnlineEventAttendanceMode", in_person: "OfflineEventAttendanceMode", hybrid: "MixedEventAttendanceMode" }[e.mode];
   const eventLd = {
     "@type": "Event", name: e.title, description: e.summary, url: `${SITE_URL}/events/${e.slug}`,
     eventStatus: "https://schema.org/EventScheduled",
-    image: [`${SITE_URL}/og/events/${e.slug}`],
+    image: [`${SITE_URL}/og/events/${e.slug}`, ...(partner ? [`${SITE_URL}${partner.logo}`] : [])],
     startDate: e.starts_at, ...(e.ends_at ? { endDate: e.ends_at } : {}),
     eventAttendanceMode: `https://schema.org/${mode ?? "OnlineEventAttendanceMode"}`,
     // Online → VirtualLocation; in person → Place; hybrid → both (as Google's event guidelines describe).
@@ -52,8 +53,10 @@ export default async function EventPage({ params }: Props) {
       const place = { "@type": "Place", name: e.location || "Venue to be confirmed", address: { "@type": "PostalAddress", addressLocality: e.location.split(",")[0]?.trim() || e.location, addressCountry: e.location.split(",").at(-1)?.trim() || "" } };
       return e.mode === "online" ? online : e.mode === "hybrid" ? [place, online] : place;
     })(),
-    organizer: { "@type": "Organization", name: e.organiser || "Optimistic Scholar", url: partnerFor(e.organiser)?.url ?? (e.organiser && e.organiser !== "Optimistic Scholar" ? (e.registration_url || SITE_URL) : SITE_URL) },
-    ...(e.registration_url ? { offers: { "@type": "Offer", url: e.registration_url, availability: "https://schema.org/InStock", validFrom: e.created_at.slice(0, 10), ...feeOffer(e.fee) } } : {}),
+    organizer: partner
+      ? { "@type": "Organization", name: partner.name, url: partner.url, logo: `${SITE_URL}${partner.logo}`, ...(partner.whatsapp ? { telephone: `+${partner.whatsapp}` } : {}) }
+      : { "@type": "Organization", name: e.organiser || "Optimistic Scholar", url: e.organiser && e.organiser !== "Optimistic Scholar" ? (e.registration_url || SITE_URL) : SITE_URL },
+    ...(e.registration_url ? { offers: { "@type": "Offer", url: e.registration_url, availability: "https://schema.org/InStock", validFrom: e.created_at.slice(0, 10), ...(e.listed_until ? { validThrough: e.listed_until.slice(0, 10) } : {}), ...feeOffer(e.fee) } } : {}),
   };
   const jsonLd = {
     "@context": "https://schema.org",
@@ -98,6 +101,8 @@ export default async function EventPage({ params }: Props) {
                 ? <p className="rounded-xl bg-soft p-3 text-sm text-ink-2">This event has ended.</p>
                 : e.registration_url && <a href={e.registration_url} target="_blank" rel="noopener noreferrer" className="btn btn-red w-full" data-track="apply" data-track-value="register"
                     style={partner ? { background: partner.colors.accent } : undefined}>{partner ? `Apply on ${partner.name}` : "Register"} <Icon name="external" size={17} /></a>}
+              {chat && <a href={chat} target="_blank" rel="noopener noreferrer" data-track="apply" data-track-value="partner-whatsapp"
+                className="btn w-full bg-[#1a9e4b] text-white hover:bg-[#168a41]"><Icon name="whatsapp" size={18} weight="fill" />Ask on WhatsApp</a>}
               {!ended && <div className="border-t border-line pt-4"><CalendarButtons item={eventCalItem(e)} icsHref={`/events/${e.slug}/calendar.ics`} /></div>}
               <div className="border-t border-line pt-4"><ShareButtons path={`/events/${e.slug}`} title={e.title} label="Share" compact /></div>
             </dl>
@@ -141,6 +146,11 @@ function PartnerHero({ e, p, ended }: { e: NonNullable<Awaited<ReturnType<typeof
         <a href={e.registration_url} target="_blank" rel="noopener noreferrer" data-track="apply" data-track-value="partner-register"
           className="relative mt-8 inline-flex items-center gap-2 rounded-xl px-6 py-3 font-semibold text-white transition-opacity hover:opacity-90"
           style={{ background: c.accent }}>Secure your spot <Icon name="external" size={17} /></a>
+      )}
+      {!ended && p.whatsapp && (
+        <a href={partnerWhatsApp(p, e.title)} target="_blank" rel="noopener noreferrer" data-track="apply" data-track-value="partner-whatsapp"
+          className="relative ml-0 mt-3 inline-flex items-center gap-2 rounded-xl border px-6 py-3 font-semibold transition-colors hover:bg-white/5 sm:ml-3"
+          style={{ borderColor: "#25D366", color: "#25D366" }}><Icon name="whatsapp" size={18} weight="fill" />Chat on WhatsApp</a>
       )}
       <p className="relative mt-6 text-xs" style={{ color: c.muted }}>Run by {p.name}. Admission and payment are handled by {p.name}, not by Optimistic Scholar.</p>
     </section>

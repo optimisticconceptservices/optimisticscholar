@@ -14,7 +14,7 @@ export type Article = {
 } & Seo;
 export interface Testimonial { id: number; title: string; quote: string; role: string; photo_url: string; achievement: string }
 export type EventItem = {
-  id: number; slug: string; title: string; kind: string; starts_at: string; ends_at: string | null; mode: string;
+  id: number; slug: string; title: string; kind: string; starts_at: string; ends_at: string | null; listed_until: string | null; mode: string;
   location: string; organiser: string; summary: string; body: string; registration_url: string; fee: string; published: number;
   created_at: string; updated_at: string;
 } & Seo;
@@ -117,21 +117,21 @@ export const getArticle = (slug: string) =>
 
 // ── Events ─────────────────────────────────────────────────────
 export const upcomingEvents = (limit = 50) => query<EventItem>(
-  "SELECT * FROM events WHERE published = 1 AND COALESCE(ends_at, starts_at) >= ? ORDER BY starts_at ASC LIMIT ?",
+  "SELECT * FROM events WHERE published = 1 AND COALESCE(NULLIF(listed_until, ''), ends_at, starts_at) >= ? ORDER BY starts_at ASC LIMIT ?",
   [today(), limit]);
 
 export async function listEvents(f: { when?: string; mode?: string; sort?: string } = {}, limit = 100) {
   const where = ["published = 1"];
   const args: SqlValue[] = [];
   const past = f.when === "past";
-  where.push(past ? "COALESCE(ends_at, starts_at) < ?" : "COALESCE(ends_at, starts_at) >= ?"); args.push(today());
+  where.push(past ? "COALESCE(NULLIF(listed_until, ''), ends_at, starts_at) < ?" : "COALESCE(NULLIF(listed_until, ''), ends_at, starts_at) >= ?"); args.push(today());
   if (f.mode && ["online", "in_person", "hybrid"].includes(f.mode)) { where.push("mode = ?"); args.push(f.mode); }
   const order = f.sort === "latest" || (past && f.sort !== "soonest") ? "starts_at DESC" : "starts_at ASC";
   return query<EventItem>(`SELECT * FROM events WHERE ${where.join(" AND ")} ORDER BY ${order} LIMIT ?`, [...args, limit]);
 }
 
 export const pastEvents = (limit = 12) => query<EventItem>(
-  "SELECT * FROM events WHERE published = 1 AND COALESCE(ends_at, starts_at) < ? ORDER BY starts_at DESC LIMIT ?",
+  "SELECT * FROM events WHERE published = 1 AND COALESCE(NULLIF(listed_until, ''), ends_at, starts_at) < ? ORDER BY starts_at DESC LIMIT ?",
   [today(), limit]);
 
 export const getEvent = (slug: string) =>

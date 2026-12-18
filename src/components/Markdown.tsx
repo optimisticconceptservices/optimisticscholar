@@ -4,7 +4,8 @@ import type { ReactNode } from "react";
  * Small, safe Markdown renderer. Builds React elements (never raw HTML), so
  * nothing typed in the admin can inject scripts.
  * Supports: ## / ### headings, paragraphs, - and 1. lists, > quotes,
- * **bold**, *italic*, [links](https://…), ![images](https://…) on their own line, --- dividers and | tables |.
+ * **bold**, *italic*, [links](https://…), ![images](https://… or /images/…) on their own line, --- dividers,
+ * | tables | and - [ ] checklists. Quotes keep their line breaks (useful for email templates).
  */
 export function Markdown({ source }: { source: string }) {
   const blocks: ReactNode[] = [];
@@ -25,7 +26,7 @@ export function Markdown({ source }: { source: string }) {
       i++; continue;
     }
 
-    const img = /^!\[([^\]]*)\]\((https:\/\/[^)\s]+)\)\s*$/.exec(line.trim());
+    const img = /^!\[([^\]]*)\]\((https:\/\/[^)\s]+|\/(?:images|wp-content)\/[^)\s]+)\)\s*$/.exec(line.trim());
     if (img) {
       blocks.push(
         <figure key={key++}>
@@ -60,7 +61,13 @@ export function Markdown({ source }: { source: string }) {
     if (/^\s*[-*]\s+/.test(line)) {
       const items: string[] = [];
       while (i < lines.length && /^\s*[-*]\s+/.test(lines[i]!)) items.push(lines[i++]!.replace(/^\s*[-*]\s+/, ""));
-      blocks.push(<ul key={key++}>{items.map((t, n) => <li key={n}>{inline(t)}</li>)}</ul>);
+      const check = items.every((t) => /^\[[ xX]\]\s/.test(t));
+      blocks.push(check
+        ? <ul key={key++} className="checklist">{items.map((t, n) => {
+            const done = /^\[[xX]\]/.test(t);
+            return <li key={n}><span aria-hidden className="checkbox">{done ? "☑" : "☐"}</span>{done ? <span className="sr-only">Done: </span> : null}{inline(t.replace(/^\[[ xX]\]\s+/, ""))}</li>;
+          })}</ul>
+        : <ul key={key++}>{items.map((t, n) => <li key={n}>{inline(t)}</li>)}</ul>);
       continue;
     }
 
@@ -74,7 +81,11 @@ export function Markdown({ source }: { source: string }) {
     if (line.startsWith(">")) {
       const parts: string[] = [];
       while (i < lines.length && lines[i]!.startsWith(">")) parts.push(lines[i++]!.replace(/^>\s?/, ""));
-      blocks.push(<blockquote key={key++}>{inline(parts.join(" "))}</blockquote>);
+      // Blank "> " lines separate paragraphs; other line breaks are kept.
+      const paras = parts.join("\n").split(/\n\s*\n/).filter((x) => x.trim());
+      blocks.push(<blockquote key={key++}>{paras.map((para, n) => (
+        <p key={n}>{para.split("\n").map((ln, j) => <span key={j}>{j > 0 && <br />}{inline(ln)}</span>)}</p>
+      ))}</blockquote>);
       continue;
     }
 

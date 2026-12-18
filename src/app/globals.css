@@ -49,6 +49,10 @@
 .prose-os li + li { margin-top: 0.35em; }
 .prose-os a { @apply font-medium text-navy underline decoration-red/50 underline-offset-2 hover:decoration-red; }
 .prose-os blockquote { @apply rounded-xl border-l-4 border-red bg-soft px-5 py-4 text-ink-2; }
+.prose-os blockquote p + p { @apply mt-3; }
+.prose-os ul.checklist { @apply list-none rounded-xl border border-line bg-muted py-3 pl-4 pr-4; }
+.prose-os ul.checklist li { @apply flex gap-2.5; }
+.prose-os ul.checklist .checkbox { @apply shrink-0 text-navy; }
 .prose-os strong { @apply font-semibold text-ink; }
 .prose-os .table-wrap { @apply overflow-x-auto rounded-xl border border-line; }
 .prose-os table { @apply w-full border-collapse text-left text-[0.95rem]; }

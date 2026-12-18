@@ -8,6 +8,7 @@ import { EmptyState, StatusBadge } from "@/components/ui";
 import { NewsletterForm } from "@/components/Forms";
 import { COMMUNITY_CHANNELS, MEMBER_BENEFITS } from "@/lib/community";
 import { CONTACT, PARENT } from "@/lib/network";
+import { partnerFor } from "@/lib/partners";
 import { FadeIn } from "@/components/Motion";
 import { Icon, type IconName } from "@/components/Icon";
 import { Avatar, Thumb } from "@/components/Thumb";
@@ -219,8 +220,12 @@ export default async function Home() {
                   </time>
                   <div className="min-w-0">
                     <h3 className="font-sans text-sm font-semibold leading-snug text-ink"><Link href={`/events/${e.slug}`} className="after:absolute after:inset-0 group-hover:underline">{e.title}</Link></h3>
-                    <p className="mt-1 flex items-center gap-1 text-xs text-ink-2"><Icon name="pin" size={12} />{e.mode === "online" ? "Online" : e.location || "TBC"}</p>
+                    <p className="mt-1 flex items-center gap-1 text-xs text-ink-2"><Icon name="pin" size={12} />{e.mode === "online" ? "Online" : e.location || "TBC"}{e.fee ? <> · {e.fee}</> : null}</p>
                   </div>
+                  {(() => { const p = partnerFor(e.organiser); return p ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={p.logo} alt={`${p.name} logo`} title={`Partner event by ${p.name}`} width={44} height={44} className="ml-auto h-11 w-11 shrink-0 rounded-lg bg-white p-1 ring-1 ring-line" />
+                  ) : null; })()}
                 </li>
               ))}
             </ul>

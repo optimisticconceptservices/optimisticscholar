@@ -84,6 +84,7 @@ export const RESOURCES: Record<"opportunities" | "articles" | "events", Resource
       { name: "mode", label: "Format", type: "select", options: EVENT_MODES, required: true, half: true },
       { name: "starts_at", label: "Starts", type: "datetime", required: true, half: true },
       { name: "ends_at", label: "Ends", type: "datetime", half: true },
+      { name: "listed_until", label: "Show on site until (optional)", type: "date", half: true, help: "For courses with late enrolment: keeps it listed after it starts. Hidden from the site after this date." },
       { name: "location", label: "Location", type: "text", max: 200, half: true, help: "City and country, or leave blank if online." },
       { name: "organiser", label: "Organiser", type: "text", max: 200, half: true },
       { name: "registration_url", label: "Registration link", type: "url", max: 500, half: true },
