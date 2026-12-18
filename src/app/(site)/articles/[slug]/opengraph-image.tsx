@@ -46,7 +46,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={img} alt="" width={1200} height={630} style={{ position: "absolute", left: 0, top: 0, width: 1200, height: 630, objectFit: "cover" }} />
         <div style={{ position: "absolute", left: 0, top: 0, width: 1200, height: 630, display: "flex", background: "rgba(6,19,63,0.30)" }} />
-        <div style={{ position: "absolute", left: 0, bottom: 0, width: 1200, height: 400, display: "flex", backgroundImage: "linear-gradient(to bottom, rgba(6,19,63,0), rgba(6,19,63,0.92) 45%, rgba(6,19,63,0.98))" }} />
+        <div style={{ position: "absolute", left: 0, top: 230, width: 1200, height: 110, display: "flex", backgroundImage: "linear-gradient(to bottom, rgba(6,19,63,0), rgba(6,19,63,0.95))" }} />
+        <div style={{ position: "absolute", left: 0, top: 340, width: 1200, height: 290, display: "flex", background: "rgba(6,19,63,0.95)" }} />
         <div style={{ position: "absolute", left: 0, bottom: 0, width: 1200, height: 12, background: "#e51b23", display: "flex" }} />
         <div style={{ position: "absolute", left: 40, top: 32, display: "flex", background: "rgba(6,19,63,0.88)", borderRadius: 14, padding: "12px 18px" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
