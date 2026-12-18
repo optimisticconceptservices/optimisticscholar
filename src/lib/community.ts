@@ -7,12 +7,16 @@ import type { IconName } from "@/components/Icon";
  */
 type Channel = { name: string; icon: IconName; href: string };
 
+/** The Optimistic Scholar WhatsApp group: free scholarship and opportunity updates. */
+export const WHATSAPP_GROUP = process.env.NEXT_PUBLIC_COMMUNITY_WHATSAPP_URL || "https://chat.whatsapp.com/D4Sxst5zokHGpl9givTAaN";
+
+// Defaults are Optimistic Concept Services' public pages (from optimisticservice.nl); env vars override.
 const ALL_CHANNELS: Channel[] = [
-  { name: "WhatsApp channel", icon: "whatsapp", href: process.env.NEXT_PUBLIC_COMMUNITY_WHATSAPP_URL || "" },
+  { name: "WhatsApp group", icon: "whatsapp", href: WHATSAPP_GROUP },
   { name: "Telegram", icon: "telegram", href: process.env.NEXT_PUBLIC_COMMUNITY_TELEGRAM_URL || "" },
-  { name: "LinkedIn", icon: "linkedin", href: process.env.NEXT_PUBLIC_COMMUNITY_LINKEDIN_URL || "" },
-  { name: "Facebook", icon: "facebook", href: process.env.NEXT_PUBLIC_COMMUNITY_FACEBOOK_URL || "" },
-  { name: "X", icon: "x", href: process.env.NEXT_PUBLIC_COMMUNITY_X_URL || "" },
+  { name: "LinkedIn", icon: "linkedin", href: process.env.NEXT_PUBLIC_COMMUNITY_LINKEDIN_URL || "https://www.linkedin.com/company/optimistic-concept-services/" },
+  { name: "Facebook", icon: "facebook", href: process.env.NEXT_PUBLIC_COMMUNITY_FACEBOOK_URL || "https://www.facebook.com/OptimisticService" },
+  { name: "X", icon: "x", href: process.env.NEXT_PUBLIC_COMMUNITY_X_URL || "https://x.com/OptimisticPoint" },
 ];
 
 export const COMMUNITY_CHANNELS = ALL_CHANNELS.filter((c) => /^https:\/\//.test(c.href));

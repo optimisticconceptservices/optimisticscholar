@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CREDIT } from "@/lib/credit";
 import { Container, PageHeader } from "@/components/ui";
+import { AUTHORS } from "@/lib/authors";
+import { AuthorAvatar } from "@/components/AuthorBox";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -42,6 +44,17 @@ export default function AboutPage() {
             </ol>
           </section>
         </div>
+        <section id="who-we-are" className="reveal mt-14 scroll-mt-24">
+          <h2 className="text-3xl">Who writes for us</h2>
+          <div className="mt-5 grid gap-5 md:grid-cols-2">
+            {AUTHORS.map((w) => (
+              <Link key={w.slug} href={`/authors/${w.slug}`} className="flex gap-4 rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-navy/30">
+                <AuthorAvatar author={w} size={56} />
+                <div><p className="font-semibold text-navy">{w.name}</p><p className="text-sm text-ink-3">{w.role}</p><p className="mt-2 text-sm text-ink-2">{w.short}</p></div>
+              </Link>
+            ))}
+          </div>
+        </section>
         <div className="mt-14 flex flex-col items-start gap-4 rounded-2xl bg-soft p-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-serif text-2xl text-navy">Want to list an opportunity or work with us?</p>
           <Link href="/contact?topic=partnership" className="btn btn-navy">Get in touch</Link>

@@ -4,7 +4,7 @@ import { Icon } from "./Icon";
 import { NewsletterForm } from "./Forms";
 import { COMMUNITY_CHANNELS } from "@/lib/community";
 import { CREDIT } from "@/lib/credit";
-import { PARENT, withUtm } from "@/lib/network";
+import { CONTACT, PARENT, withUtm } from "@/lib/network";
 
 const COLUMNS: { title: string; links: [string, string][] }[] = [
   { title: "Quick Links", links: [["/", "Home"], ["/opportunities", "Opportunities"], ["/research", "Research"], ["/knowledge", "Knowledge"], ["/learning", "Learning"], ["/events", "Events"], ["/about", "About Us"]] },
@@ -54,6 +54,11 @@ export function Footer() {
           <p className="text-sm leading-relaxed">
             A leading academic platform dedicated to connecting scholars with verified opportunities, knowledge and a global community.
           </p>
+          <ul className="mt-4 space-y-1.5 text-sm">
+            <li><a href={`mailto:${CONTACT.email}`} className="hover:text-white hover:underline">{CONTACT.email}</a></li>
+            <li><a href={CONTACT.support.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-white hover:underline"><Icon name="whatsapp" size={15} weight="fill" />{CONTACT.support.display}</a></li>
+            <li className="text-white/60">Ibadan, Nigeria · Enschede, Netherlands</li>
+          </ul>
           <Link href="/about" className="btn btn-red btn-sm mt-4 h-9">Learn More <Icon name="arrow" size={14} /></Link>
         </div>
       </div>

@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+import { WhatsAppCallout } from "@/components/WhatsAppCallout";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { permanentRedirect } from "next/navigation";
@@ -86,7 +88,12 @@ export default async function OpportunitiesPage({ searchParams }: { searchParams
         <section aria-live="polite" data-search-results={f.q ? items.length : undefined}>
           <p className="mb-4 text-sm text-ink-2">{items.length} {items.length === 1 ? "opportunity" : "opportunities"}{filtered ? " match your filters" : ""}</p>
           {items.length
-            ? <div className="reveal-stagger grid gap-4 md:grid-cols-2">{items.map((o) => <OpportunityCard key={o.id} o={o} />)}</div>
+            ? <div className="reveal-stagger grid gap-4 md:grid-cols-2">{items.map((o, i) => (
+                <Fragment key={o.id}>
+                  <OpportunityCard o={o} />
+                  {i === Math.min(3, items.length - 1) && <WhatsAppCallout placement="opportunities" compact className="md:col-span-2" />}
+                </Fragment>
+              ))}</div>
             : <EmptyState title="Nothing matches those filters" body="Try fewer filters, choose “All, including closed”, or browse closed opportunities and set a reopen alert." />}
         </section>
       </Container>

@@ -1,3 +1,4 @@
+import { WhatsAppCallout } from "./WhatsAppCallout";
 import Link from "next/link";
 import { ARTICLE_SORTS, articleCounts, listArticles, type Article } from "@/lib/data";
 import { ARTICLE_SECTIONS, label, ARTICLE_CATEGORIES, type SectionKey } from "@/lib/labels";
@@ -140,6 +141,7 @@ export async function ArticleListing({ section, q: rawQ, sort: rawSort }: { sect
               <NewsletterForm dark source="listing" button="Join" />
             </FadeIn>
 
+            <WhatsAppCallout placement="articles" className="mb-12" />
             <AdSlot slot={AD_SLOTS.list} />
 
             {more.length > 0 && (

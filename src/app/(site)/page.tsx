@@ -7,7 +7,7 @@ import { formatDate, SITE_NAME, SITE_URL } from "@/lib/format";
 import { EmptyState, StatusBadge } from "@/components/ui";
 import { NewsletterForm } from "@/components/Forms";
 import { COMMUNITY_CHANNELS, MEMBER_BENEFITS } from "@/lib/community";
-import { PARENT } from "@/lib/network";
+import { CONTACT, PARENT } from "@/lib/network";
 import { FadeIn } from "@/components/Motion";
 import { Icon, type IconName } from "@/components/Icon";
 import { Avatar, Thumb } from "@/components/Thumb";
@@ -52,7 +52,9 @@ export default async function Home() {
       { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/logo.png`,
         description: "Verified scholarships, research grants, academic jobs, events and practical guides for students and researchers worldwide.",
         parentOrganization: { "@type": "Organization", name: PARENT.name, url: PARENT.url },
-        contactPoint: { "@type": "ContactPoint", contactType: "customer support", url: `${SITE_URL}/contact` },
+        email: CONTACT.email,
+        contactPoint: { "@type": "ContactPoint", contactType: "customer support", url: `${SITE_URL}/contact`, email: CONTACT.email, telephone: CONTACT.support.tel, availableLanguage: ["English"] },
+        address: CONTACT.offices.map((o) => ({ "@type": "PostalAddress", streetAddress: o.street, addressLocality: o.locality, addressRegion: o.region, addressCountry: o.countryCode })),
         ...(COMMUNITY_CHANNELS.length ? { sameAs: COMMUNITY_CHANNELS.map((c) => c.href) } : {}) },
       { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: SITE_NAME, url: SITE_URL, publisher: { "@id": `${SITE_URL}/#org` },
         potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/opportunities?q={query}`, "query-input": "required name=query" } },

@@ -8,6 +8,7 @@ import { getOpportunity, relatedOpportunities } from "@/lib/data";
 import { FUNDING, LEVELS, OPPORTUNITY_TYPES, label } from "@/lib/labels";
 import { deadlineStatus, deadlineText, formatDate, SITE_NAME, SITE_URL } from "@/lib/format";
 import { Breadcrumbs, Container, OpportunityCard, StatusBadge } from "@/components/ui";
+import { WhatsAppCallout } from "@/components/WhatsAppCallout";
 import { Markdown } from "@/components/Markdown";
 import { ReopenPanel } from "@/components/ReopenPanel";
 import { COLLECTIONS, collectionForType, countryPhrase, countrySlug, LEVEL_FACETS } from "@/lib/collections";
@@ -103,6 +104,7 @@ ${markdownToText(o.body)}`.trim();
             </dl>
 
             <div className="mt-10"><Markdown source={o.body} /></div>
+            <WhatsAppCallout placement="opportunity" className="mt-10" />
 
             <AdSlot slot={AD_SLOTS.inArticle} />
             <div className="mt-12 rounded-2xl border border-line p-6">

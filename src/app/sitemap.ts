@@ -1,3 +1,4 @@
+import { AUTHORS } from "@/lib/authors";
 import type { MetadataRoute } from "next";
 import { closedOpportunities, listOpportunities, listTestimonials, sitemapRows, upcomingEvents } from "@/lib/data";
 import { COLLECTIONS, countrySlug, LEVEL_FACETS } from "@/lib/collections";
@@ -20,6 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...["/articles", "/research", "/knowledge", "/learning"].map((p) => ({ url: `${SITE_URL}${p}`, lastModified: artsUpdated, changeFrequency: "weekly" as const, priority: 0.7 })),
     // Empty listing pages are noindex, so they are left out until they have entries.
     ...["/newsletter", "/submit", ...(events.length ? ["/events"] : []), ...(stories.length ? ["/testimonials"] : [])].map((p) => ({ url: `${SITE_URL}${p}`, changeFrequency: "weekly" as const, priority: 0.5 })),
+    ...AUTHORS.map((a) => ({ url: `${SITE_URL}/authors/${a.slug}`, lastModified: artsUpdated, changeFrequency: "monthly" as const, priority: 0.4 })),
     ...["/about", "/our-family", "/contact", "/privacy", "/terms", "/disclaimer"].map((p) => ({ url: `${SITE_URL}${p}`, changeFrequency: "yearly" as const, priority: 0.3 })),
   ];
 

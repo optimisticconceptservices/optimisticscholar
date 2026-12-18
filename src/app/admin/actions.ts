@@ -39,7 +39,9 @@ export async function saveItem(table: string, id: number | null, _: SaveState, f
     if (f.type === "checkbox") { values[f.name] = fd.get(f.name) ? 1 : 0; continue; }
     if (f.max && raw.length > f.max) fieldErrors[f.name] = `Keep this under ${f.max.toLocaleString()} characters.`;
     if (f.required && !raw && f.name !== "slug") fieldErrors[f.name] = "This field is required.";
-    if (raw && f.type === "url" && !/^https?:\/\/[^\s]+$/i.test(raw)) fieldErrors[f.name] = "Enter a full link starting with https://";
+    // Image fields may also point at a file on this site (/images/…), so they survive a domain change.
+    const sitePath = f.name === "image_url" && /^\/(images|wp-content)\/[\w\-./]+$/.test(raw) && !raw.includes("..");
+    if (raw && f.type === "url" && !sitePath && !/^https?:\/\/[^\s]+$/i.test(raw)) fieldErrors[f.name] = "Enter a full link starting with https://";
     if (raw && f.type === "date" && !/^\d{4}-\d{2}-\d{2}$/.test(raw)) fieldErrors[f.name] = "Enter a valid date.";
     if (raw && f.type === "datetime" && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(raw)) fieldErrors[f.name] = "Enter a valid date and time.";
     if (raw && f.type === "select" && f.options && !(raw in f.options)) fieldErrors[f.name] = "Choose an option from the list.";

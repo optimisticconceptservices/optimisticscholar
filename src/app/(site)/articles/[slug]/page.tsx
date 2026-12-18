@@ -14,6 +14,23 @@ import { ShareButtons } from "@/components/ShareButtons";
 import { IjcricCallout } from "@/components/IjcricCallout";
 import { ReadingProgress, TableOfContents } from "@/components/SiteEffects";
 import { Icon } from "@/components/Icon";
+import { authorFor } from "@/lib/authors";
+import { AuthorBox, authorJsonLd } from "@/components/AuthorBox";
+import { WhatsAppCallout } from "@/components/WhatsAppCallout";
+
+/** Splits an article so the WhatsApp invitation sits between sections (before the 3rd "##" heading). */
+function splitForCallout(body: string): [string, string] {
+  const starts = [...body.matchAll(/^##\s/gm)].map((m) => m.index!);
+  let at = starts.length >= 3 ? starts[2]! : starts.length === 2 ? starts[1]! : -1;
+  if (at < 0) {
+    // No headings: after the paragraph closest to the middle, only in longer articles.
+    if (body.length < 2500) return [body, ""];
+    const gaps = [...body.matchAll(/\n\n(?![|>\-*\d])/g)].map((m) => m.index!);
+    at = gaps.reduce((best, g) => (Math.abs(g - body.length / 2) < Math.abs(best - body.length / 2) ? g : best), -1);
+    if (at < 0) return [body, ""];
+  }
+  return [body.slice(0, at), body.slice(at)];
+}
 
 // Cached and served instantly; rebuilt at most every 10 minutes, and immediately
 // whenever the admin saves (revalidatePath). Pages are generated on first visit,
@@ -39,6 +56,7 @@ export default async function ArticlePage({ params }: Props) {
   const minutes = readingMinutes(a.body);
   const path = `/articles/${a.slug}`;
   const section = sectionForCategory(a.category);
+  const author = authorFor(a.author);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -47,9 +65,10 @@ export default async function ArticlePage({ params }: Props) {
         datePublished: a.published_on, dateModified: a.updated_at.slice(0, 10), inLanguage: "en",
         articleSection: section.name, wordCount: a.body.trim().split(/\s+/).length, isAccessibleForFree: true,
         ...(a.focus_keyword ? { keywords: a.focus_keyword } : {}),
-        image: [a.image_url || `${SITE_URL}/og/articles/${a.slug}`],
-        author: { "@type": a.author && a.author !== SITE_NAME && !/editors?$/i.test(a.author) ? "Person" : "Organization", name: a.author || SITE_NAME },
-        publisher: { "@id": `${SITE_URL}/#org` },
+        // The 1200px-wide generated image first: Google Discover needs large images.
+        image: [`${SITE_URL}/og/articles/${a.slug}`, ...(a.image_url ? [a.image_url.startsWith("/") ? `${SITE_URL}${a.image_url}` : a.image_url] : [])],
+        author: authorJsonLd(author),
+        publisher: { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SITE_NAME, url: SITE_URL, logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` } },
         mainEntityOfPage: `${SITE_URL}${path}`,
       },
       { "@type": "BreadcrumbList", itemListElement: [
@@ -73,7 +92,7 @@ export default async function ArticlePage({ params }: Props) {
             <p className="mt-4 text-lg text-ink-2">{a.excerpt}</p>
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
               <p className="text-sm text-ink-3">
-                By <span className="font-medium text-ink">{a.author}</span>
+                By <Link href={`/authors/${author.slug}`} rel="author" className="font-medium text-ink underline-offset-2 hover:underline">{author.name}</Link>
                 {a.published_on && <> · <time dateTime={a.published_on}>{formatDate(a.published_on)}</time></>}
                 {a.published_on && a.updated_at.slice(0, 10) > a.published_on && <> · Updated <time dateTime={a.updated_at.slice(0, 10)}>{formatDate(a.updated_at)}</time></>}
                 {" · "}{minutes} min read
@@ -82,9 +101,29 @@ export default async function ArticlePage({ params }: Props) {
             </div>
             {a.image_url && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={a.image_url} alt={a.title} fetchPriority="high" className="mt-8 aspect-[16/9] w-full rounded-2xl border border-line object-cover" />
+              <img src={a.image_url} alt={a.title} width={1200} height={675} fetchPriority="high" className="mt-8 aspect-[16/9] w-full rounded-2xl border border-line object-cover" />
             )}
-            <div className="mt-8"><Markdown source={a.body} /></div>
+            {(() => {
+              const [top, rest] = splitForCallout(a.body);
+              return rest ? (
+                <>
+                  <div className="mt-8"><Markdown source={top} /></div>
+                  <WhatsAppCallout placement="article" className="my-10" />
+                  <Markdown source={rest} />
+                </>
+              ) : (
+                <>
+                  <div className="mt-8"><Markdown source={a.body} /></div>
+                  <WhatsAppCallout placement="article" className="mt-10" />
+                </>
+              );
+            })()}
+
+            <AuthorBox author={author} />
+            <p className="mt-4 text-xs leading-relaxed text-ink-3">
+              Written by people, checked against official sources and kept up to date.{" "}
+              <Link href="/disclaimer" className="underline">How we work</Link> · <Link href="/contact?topic=correction" className="underline">Report an error</Link>
+            </p>
 
             <AdSlot slot={AD_SLOTS.inArticle} />
             <div className="mt-12 rounded-2xl border border-line p-6">
