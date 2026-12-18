@@ -1,0 +1,13 @@
+{
+  "_help": "Edit this file to correct the WordPress import, then run `npm run wp:clean` again. authors: WordPress user name -> name shown on the site. posts: keyed by the old WordPress slug. Use {\"as\": \"article\", \"category\": \"guides|research|knowledge\"}, {\"as\": \"opportunity\", \"type\": \"scholarship|fellowship|grant|job|programme\", \"level\": \"...\", \"provider\": \"...\", \"country\": \"...\", \"deadline\": \"YYYY-MM-DD\", \"official_url\": \"https://...\"}, {\"noindex\": true}, {\"skip\": \"reason\"} or {\"keep\": true} (import a post the cleaner left out as expired, off-topic or thin) (skipped posts are redirected to their section).",
+  "authors": {
+    "Samotechnology": "Optimistic Scholar Editors",
+    "ayoalonge": "Dr. Ayodele John Alonge"
+  },
+  "posts": {
+    "2025-canadian-university-dubai-scholarship": {
+      "country": "United Arab Emirates",
+      "provider": "Canadian University Dubai"
+    }
+  }
+}

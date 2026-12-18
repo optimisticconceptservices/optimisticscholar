@@ -15,3 +15,6 @@ data/
 
 .vercel
 .env*
+
+# WordPress import working files (raw downloads, may hold personal data)
+.wp-import/

@@ -11,7 +11,11 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "db:schema": "node --experimental-strip-types --no-warnings scripts/export-schema.ts"
+    "db:schema": "node --experimental-strip-types --no-warnings scripts/export-schema.ts",
+    "wp:fetch": "node --experimental-strip-types --no-warnings scripts/wp-import/fetch.ts",
+    "wp:clean": "node --experimental-strip-types --no-warnings scripts/wp-import/clean.ts",
+    "wp:load": "node --experimental-strip-types --no-warnings scripts/wp-import/load.ts",
+    "wp:media": "node --experimental-strip-types --no-warnings scripts/wp-import/media.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.3.16",
@@ -30,6 +34,7 @@
     "@types/node": "^22.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "node-html-parser": "^6.1.13",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.9.0"
   }
