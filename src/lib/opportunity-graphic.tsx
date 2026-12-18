@@ -42,9 +42,9 @@ export function opportunityGraphic(o: Opportunity, format: GraphicFormat, siteHo
   const countdown = days === null ? "" : days < 0 ? "Deadline passed" : days === 0 ? "Closes today" : days === 1 ? "1 day left" : `${days} days left`;
 
   const title = cut(imageText(o.title), wide ? 95 : 120);
-  const titleSize = wide ? (title.length > 70 ? 46 : title.length > 45 ? 54 : 62) : s(title.length > 80 ? 56 : title.length > 50 ? 64 : 74);
+  const titleSize = wide ? (title.length > 70 ? 46 : title.length > 45 ? 54 : 62) : s(story ? (title.length > 80 ? 60 : title.length > 50 ? 68 : 76) : (title.length > 70 ? 50 : title.length > 45 ? 58 : 68));
   const facts = [
-    ["Funding", o.amount ? cut(imageText(o.amount), wide ? 52 : 70) : label(FUNDING, o.funding)],
+    ["Funding", o.amount ? cut(imageText(o.amount), wide ? 52 : 95) : label(FUNDING, o.funding)],
     ["Level", o.level === "any" ? "All levels" : label(LEVELS, o.level)],
     ["Where", cut(o.country || "Worldwide", 50)],
   ].filter(([, v]) => v).slice(0, wide ? 2 : 3) as [string, string][];
@@ -69,8 +69,8 @@ export function opportunityGraphic(o: Opportunity, format: GraphicFormat, siteHo
   const Facts = (
     <div style={{ display: "flex", flexDirection: wide ? "row" : "column", gap: s(wide ? 28 : 18) }}>
       {facts.map(([k, v]) => (
-        <div key={k} style={wide ? { display: "flex", flexDirection: "column", alignItems: "flex-start", maxWidth: 320 } : { display: "flex", flexDirection: "row", alignItems: "baseline" }}>
-          <div style={{ display: "flex", fontSize: s(18), letterSpacing: 3, color: "#ff8a8f", fontWeight: 700, ...(wide ? {} : { width: s(150) }) }}>{k.toUpperCase()}</div>
+        <div key={k} style={wide ? { display: "flex", flexDirection: "column", alignItems: "flex-start", maxWidth: 320 } : { display: "flex", flexDirection: "row", alignItems: "flex-start" }}>
+          <div style={{ display: "flex", fontSize: s(18), letterSpacing: 3, color: "#ff8a8f", fontWeight: 700, ...(wide ? {} : { width: s(150), marginTop: s(8) }) }}>{k.toUpperCase()}</div>
           <div style={{ display: "flex", fontSize: s(wide ? 22 : 30), lineHeight: 1.25, color: "rgba(255,255,255,0.92)", marginTop: wide ? 4 : 0, flex: 1 }}>{v}</div>
         </div>
       ))}
@@ -93,12 +93,12 @@ export function opportunityGraphic(o: Opportunity, format: GraphicFormat, siteHo
         </div>
 
         {/* Title block */}
-        <div style={{ display: "flex", flexDirection: "column", marginTop: wide ? 10 : 0 }}>
+        <div style={{ display: "flex", flexDirection: "column", marginTop: wide ? 10 : s(36) }}>
           <div style={{ display: "flex", alignItems: "center", fontSize: s(24), letterSpacing: 4, color: "#ff8a8f", fontWeight: 700 }}>
             <div style={{ width: s(44), height: 4, background: RED, marginRight: s(16), display: "flex" }} />{kicker}{o.provider ? ` · ${cut(o.provider, wide ? 40 : 34).toUpperCase()}` : ""}
           </div>
           <div style={{ display: "flex", marginTop: s(18), fontSize: titleSize, lineHeight: 1.08, fontWeight: 700, maxWidth: wide ? 1070 : 950 }}>{title}</div>
-          {!wide && o.summary && <div style={{ display: "flex", marginTop: s(24), fontSize: s(28), lineHeight: 1.4, color: "rgba(255,255,255,0.8)" }}>{cut(imageText(o.summary), story ? 230 : 150)}</div>}
+          {story && o.summary && <div style={{ display: "flex", marginTop: s(20), fontSize: s(story ? 28 : 25), lineHeight: 1.4, color: "rgba(255,255,255,0.8)" }}>{cut(imageText(o.summary), story ? 230 : 105)}</div>}
         </div>
 
         {wide ? (
