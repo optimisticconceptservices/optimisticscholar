@@ -40,6 +40,7 @@ He is a lecturer in the Department of Library, Archival and Information Studies 
 He founded Optimistic Scholar to help students and researchers find real, verified opportunities and the practical know-how to win them.`,
     expertise: ["Scholarship and grant applications", "Research and academic publishing", "Library and information science", "Digital transformation and AI in education"],
     image: "/wp-content/uploads/2024/11/Ayodele-John-300x300.jpg",
+    sameAs: ["https://www.linkedin.com/in/ayoalonge", "https://x.com/DrAlongeAJ"],
     affiliations: [
       { name: "University of Ibadan" },
       { name: "Karatina University" },
