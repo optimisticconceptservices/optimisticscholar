@@ -3,6 +3,7 @@ slug: how-to-ask-for-a-recommendation-letter
 title: "How to Ask a Lecturer for a Recommendation Letter (With Email Templates)"
 category: guides
 author: Optimistic Scholar Editors
+image_url: /images/articles/how-to-ask-for-a-recommendation-letter/hero.jpg
 excerpt: Who to ask, when to ask, what to send them and exactly what to write. Two email templates you can adapt, plus how to follow up politely when the deadline is close.
 seo_title: How to Ask for a Recommendation Letter (Templates)
 seo_description: Who to ask for a scholarship reference, when to ask, what to send, and two email templates you can adapt, plus how to follow up politely.

@@ -3,6 +3,7 @@ slug: scholarship-scams-red-flags
 title: "Scholarship Scams: 7 Red Flags and How to Check Any Opportunity"
 category: guides
 author: Optimistic Scholar Editors
+image_url: /images/articles/scholarship-scams-red-flags/hero.jpg
 excerpt: Fake scholarships target students who want to study abroad. Seven warning signs, a five-minute way to check any opportunity, and what to do if you have already paid.
 seo_title: "Scholarship Scams: 7 Red Flags and How to Check"
 seo_description: "How to spot fake scholarships: seven warning signs, a five-minute way to verify any opportunity, and what to do if you have already paid a scammer."

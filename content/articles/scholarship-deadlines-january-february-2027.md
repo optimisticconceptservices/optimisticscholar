@@ -3,6 +3,7 @@ slug: scholarship-deadlines-january-february-2027
 title: Scholarship Deadlines for January and February 2027: 8 Verified Opportunities
 category: guides
 author: Optimistic Scholar Editors
+image_url: /images/articles/scholarship-deadlines-january-february-2027/hero.jpg
 featured: 1
 excerpt: Eight scholarships, fellowships, grants and jobs closing between 6 January and 15 February 2027, each checked on its official website, with what they pay, who can apply and what to do this week.
 seo_title: Scholarship Deadlines Jan–Feb 2027: 8 Verified Picks

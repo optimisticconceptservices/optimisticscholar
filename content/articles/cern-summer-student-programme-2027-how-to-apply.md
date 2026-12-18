@@ -3,6 +3,7 @@ slug: cern-summer-student-programme-2027-how-to-apply
 title: "CERN Summer Student Programme 2027: How to Apply Before 21 January (Step by Step)"
 category: guides
 author: Optimistic Scholar Editors
+image_url: /images/articles/cern-summer-student-programme-2027-how-to-apply/hero.jpg
 excerpt: A paid summer at the world's largest physics laboratory, open to every nationality. Who qualifies, what CERN pays, the documents you need and how to make your application stand out before 21 January 2027.
 seo_title: "CERN Summer Student Programme 2027: How to Apply"
 seo_description: "CERN's paid summer programme pays CHF 94 a day and is open to all nationalities. Eligibility, documents and tips to apply before 21 January 2027."

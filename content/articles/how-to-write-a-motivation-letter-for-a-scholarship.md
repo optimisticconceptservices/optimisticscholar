@@ -3,6 +3,7 @@ slug: how-to-write-a-motivation-letter-for-a-scholarship
 title: How to Write a Motivation Letter That Gets You Shortlisted (With an Example)
 category: guides
 author: Optimistic Scholar Editors
+image_url: /images/articles/how-to-write-a-motivation-letter-for-a-scholarship/hero.jpg
 excerpt: A clear five-part structure for scholarship motivation letters and personal statements, the mistakes that get letters rejected, and a short example you can learn from.
 seo_title: How to Write a Scholarship Motivation Letter (Example)
 seo_description: A five-part structure for scholarship motivation letters, the mistakes reviewers reject, and an example paragraph showing what a strong letter looks like.

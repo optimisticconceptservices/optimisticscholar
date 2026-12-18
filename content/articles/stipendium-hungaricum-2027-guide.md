@@ -3,6 +3,7 @@ slug: stipendium-hungaricum-2027-guide
 title: "Stipendium Hungaricum 2027/28: Which Countries Qualify, What It Pays and How to Apply"
 category: guides
 author: Optimistic Scholar Editors
+image_url: /images/articles/stipendium-hungaricum-2027-guide/hero.jpg
 excerpt: "Hungary's government scholarship covers tuition, a monthly stipend, housing and insurance. Which African countries are eligible for 2027/28 (Ghana is not), the exact amounts, and how the two-part application works."
 seo_title: "Stipendium Hungaricum 2027/28: Eligibility and Amounts"
 seo_description: "Stipendium Hungaricum 2027/28: the eligible countries, the exact stipend and housing amounts, and how to apply before 15 January 2027 at 2 p.m. CET."

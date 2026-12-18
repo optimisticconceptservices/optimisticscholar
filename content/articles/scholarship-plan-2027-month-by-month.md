@@ -3,6 +3,7 @@ slug: scholarship-plan-2027-month-by-month
 title: "Your 2027 Scholarship Plan: What to Do Month by Month"
 category: guides
 author: Optimistic Scholar Editors
+image_url: /images/articles/scholarship-plan-2027-month-by-month/hero.jpg
 excerpt: Winning a scholarship is a year-long project, not a last-minute sprint. A simple month-by-month plan for 2027, from choosing your targets in January to preparing for interviews and results.
 seo_title: "Your 2027 Scholarship Plan: Month by Month"
 seo_description: "A simple month-by-month plan to win a scholarship in 2027: when to research, take tests, ask referees, write letters and submit before the deadlines."
