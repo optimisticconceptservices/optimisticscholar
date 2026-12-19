@@ -7,6 +7,7 @@ excerpt: The Stellenbosch Institute for Advanced Study funds early-career Africa
 seo_title: "STIAS Iso Lomso Fellowship 2028: How to Apply"
 seo_description: "STIAS Iso Lomso Fellowship: a funded research residency in Stellenbosch for African academics aged 42 or under with a recent PhD. Apply by 15 February."
 focus_keyword: Iso Lomso Fellowship
+image_url: /images/articles/stias-iso-lomso-fellowship-2028-guide/hero.jpg
 ---
 **Short answer:** the **Iso Lomso Fellowship** from the **Stellenbosch Institute for Advanced Study (STIAS)** gives **early-career African academics** a funded research residency in **Stellenbosch, South Africa**: **return flights, accommodation, a monthly stipend and an office**. You must be an **African national**, **42 or younger** on 1 January 2027, with a **PhD earned after 1 January 2019**, a completed **postdoc** (or equivalent), and a post at an **African institution**. The deadline is **15 February 2027 at 12:00 UTC**, for residencies starting in **2028**.
 
@@ -15,6 +16,8 @@ focus_keyword: Iso Lomso Fellowship
 *Iso Lomso* is isiXhosa for **"the eye of tomorrow"**. The programme invests in the African academics who will lead research on the continent in the coming decades.
 
 ## Why this fellowship matters
+
+![An early-career academic writing in a quiet office.](/images/articles/stias-iso-lomso-fellowship-2028-guide/1-who.jpg)
 
 Early-career African academics are often buried in teaching, marking and administration, with little time to write. A STIAS residency gives you exactly what is usually missing: **uninterrupted time**, a quiet office, good library access, and daily conversations with scholars from many disciplines and countries.
 
@@ -32,6 +35,8 @@ For a lecturer in Nigeria, Kenya or Ghana trying to turn a thesis into a book, o
 You arrange your own **health insurance**: check first whether your home insurer covers you in South Africa.
 
 ## Who can apply
+
+![Illustration of the eligibility checklist and two referees.](/images/articles/stias-iso-lomso-fellowship-2028-guide/2-apply.jpg)
 
 You must tick **every** box:
 

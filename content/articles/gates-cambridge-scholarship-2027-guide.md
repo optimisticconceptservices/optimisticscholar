@@ -7,6 +7,7 @@ excerpt: Gates Cambridge pays the full cost of a PhD or one-year master's at Cam
 seo_title: "Gates Cambridge Scholarship 2027: Full Guide"
 seo_description: "Gates Cambridge 2027: full fees, £23,152 a year, flights and visa costs. Who can apply, the four selection criteria and how to meet the 6 January 2027 deadline."
 focus_keyword: Gates Cambridge Scholarship
+image_url: /images/articles/gates-cambridge-scholarship-2027-guide/hero.jpg
 ---
 **Short answer:** the **Gates Cambridge Scholarship** pays the **full cost** of a postgraduate degree at the **University of Cambridge**: fees, a **£23,152 yearly maintenance allowance** (2026-27 rate), flights, visa costs and the health surcharge. It is open to **citizens of any country outside the UK** applying for a **PhD, MLitt or one-year master's**. The 8 December round has closed, but **courses with the 6 January 2027 funding deadline are still open**. Your complete application, **including references**, must be in by **23:59 GMT**.
 
@@ -26,11 +27,15 @@ Cambridge has two main funding deadlines for 2027-28 entry: **8 December 2026** 
 
 ## Who can apply
 
+![A young researcher leading a community health workshop.](/images/articles/gates-cambridge-scholarship-2027-guide/1-who.jpg)
+
 - **Any nationality except British**
 - Applying for a **PhD** (full-time, or part-time under a pilot), **MLitt**, or a **full-time one-year postgraduate course**, such as most MPhils
 - Not for undergraduate degrees, MASt, MBA, EMBA, MFin, PGCE and some other professional or fully funded programmes
 
 ## The four criteria
+
+![Illustration of the four selection criteria around a scholarship badge.](/images/articles/gates-cambridge-scholarship-2027-guide/2-apply.jpg)
 
 Gates Cambridge picks scholars who meet **four criteria** to a very high level:
 

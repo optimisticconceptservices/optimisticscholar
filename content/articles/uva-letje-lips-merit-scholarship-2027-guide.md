@@ -7,10 +7,13 @@ excerpt: The University of Amsterdam's Letje Lips Merit Scholarship offers four 
 seo_title: "UvA Letje Lips Scholarship 2027: Full Guide"
 seo_description: "University of Amsterdam Letje Lips Scholarship 2027: €23,500 or a €40,000 full ride for a humanities master's. Who qualifies, steps and the 15 January deadline."
 focus_keyword: Letje Lips Amsterdam Merit Scholarship
+image_url: /images/articles/uva-letje-lips-merit-scholarship-2027-guide/hero.jpg
 ---
 **Short answer:** the **Letje Lips Amsterdam Merit Scholarship (LLAMS)** at the **University of Amsterdam (UvA)** offers **four tuition scholarships of €23,500** and **one full-ride scholarship of €40,000** for 2027-2028. It is for **non-EU/EEA students from a non-privileged background** starting a **one-year English-taught humanities master's**. Submit your complete master's application, with the LLAMS box ticked, by **15 January 2027 at 23:59 CET**.
 
 ## Who this scholarship is for
+
+![A young woman reading in a library.](/images/articles/uva-letje-lips-merit-scholarship-2027-guide/1-who.jpg)
 
 LLAMS is unusual: it is designed for students **who could not do this master's without financial help**, and who care about a **just, inclusive and multicultural world**. It is named after Letje Lips, who coordinated internationalisation at UvA's Faculty of Humanities for many years.
 
@@ -40,6 +43,8 @@ All of these must be true:
 - You can meet the **visa rules** and enrol full-time by **31 August 2027**
 
 ## How to apply: two steps
+
+![Illustration of the two steps: the master's application, then the scholarship questionnaire.](/images/articles/uva-letje-lips-merit-scholarship-2027-guide/2-apply.jpg)
 
 ### Step 1: your master's application (by 15 January)
 
