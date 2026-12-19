@@ -129,6 +129,19 @@ ${markdownToText(o.body)}`.trim();
             </div>
           </article>
 
+          {/* Phones and tablets: Apply stays on screen while reading. */}
+          {o.official_url && !closed && (
+            <div className="apply-bar fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 px-4 py-3 shadow-[0_-8px_24px_rgba(0,0,0,0.12)] backdrop-blur lg:hidden" style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}>
+              <div className="mx-auto flex max-w-3xl items-center gap-3">
+                <div className="min-w-0 flex-1">
+                  <p className="text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-ink-3">Deadline</p>
+                  <p className="truncate text-sm font-semibold text-ink">{deadlineText(o.deadline)}</p>
+                </div>
+                <a href={o.official_url} target="_blank" rel="noopener noreferrer" className="btn btn-red h-11 shrink-0 px-5" data-track="apply" data-track-value="mobile-bar">Apply now <Icon name="external" size={16} /></a>
+              </div>
+            </div>
+          )}
+
           <aside className="lg:sticky lg:top-24 lg:self-start">
             <div className="rounded-2xl border border-line bg-surface p-6 shadow-[var(--shadow-card)]">
               {closed ? <ReopenPanel o={o} /> : (

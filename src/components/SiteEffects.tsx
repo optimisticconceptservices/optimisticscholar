@@ -29,7 +29,7 @@ export function SiteEffects() {
           initial={{ opacity: 0, y: 16, scale: 0.8 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 16, scale: 0.8 }}
           whileHover={{ y: -3 }} whileTap={{ scale: 0.9 }} transition={{ type: "spring", stiffness: 420, damping: 28 }}
           onClick={() => scrollToPosition(0)}
-          className="fixed bottom-5 right-5 z-40 grid h-12 w-12 place-items-center rounded-full bg-navy text-white shadow-[var(--shadow-pop)] hover:bg-red sm:bottom-8 sm:right-8">
+          className="to-top fixed bottom-5 right-5 z-40 grid h-12 w-12 place-items-center rounded-full bg-navy text-white shadow-[var(--shadow-pop)] hover:bg-red sm:bottom-8 sm:right-8">
           <Icon name="up" size={20} weight="bold" />
         </motion.button>
       )}

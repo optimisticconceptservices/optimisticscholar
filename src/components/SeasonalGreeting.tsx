@@ -96,7 +96,7 @@ export function SeasonalGreeting() {
       {snow && <Snow />}
       {open && (
         <div role="status" aria-live="polite"
-          className="season-toast fixed bottom-5 left-4 z-[45] flex max-w-[calc(100vw-6.5rem)] items-start gap-3 rounded-2xl border border-line bg-surface/95 p-4 pr-10 shadow-[var(--shadow-pop)] backdrop-blur sm:bottom-8 sm:left-8 sm:max-w-sm">
+          className="season-toast lift-over-bar fixed bottom-5 left-4 z-[45] flex max-w-[calc(100vw-6.5rem)] items-start gap-3 rounded-2xl border border-line bg-surface/95 p-4 pr-10 shadow-[var(--shadow-pop)] backdrop-blur sm:bottom-8 sm:left-8 sm:max-w-sm">
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-red/10 text-red">
             <Icon name={season.icon} size={22} weight="duotone" />
           </span>

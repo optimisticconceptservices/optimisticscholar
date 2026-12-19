@@ -159,3 +159,9 @@ html[data-scrolled] .site-header { box-shadow: 0 8px 30px rgba(7, 27, 103, 0.08)
 .season-toast { animation: season-in 500ms cubic-bezier(.2,.8,.2,1) both; }
 @keyframes season-in { from { opacity: 0; transform: translateY(14px); } }
 @media (prefers-reduced-motion: reduce) { .season-toast { animation: none; } }
+
+/* Opportunity pages on phones: keep floating buttons above the fixed Apply bar. */
+@media (max-width: 1023px) {
+  body:has(.apply-bar) { padding-bottom: 5rem; }
+  body:has(.apply-bar) .to-top, body:has(.apply-bar) .lift-over-bar { bottom: 6rem; }
+}

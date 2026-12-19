@@ -71,6 +71,18 @@ style.
 Alt text: Six-step scholarship application timeline.
 ```
 
+### Opportunity blogs (scholarships, grants, fellowships): at least 3 images
+
+Every blog about a specific opportunity gets **three images**:
+
+| File | Where it goes | What it shows |
+|---|---|---|
+| `hero.png` | Top of the article, Google Discover, share image | **The opportunity itself, not a stock person.** A symbolic scene someone can recognise at a glance: the host country's landmark or architecture, plus objects from the field (books and a graduation cap for study, lab glassware for science grants, a library for LIS, a microphone and camera for communication). Show the country through its landscape, architecture or colours, and keep any people small or seen from behind. |
+| `1-who.png` | After "Who can apply" / "What it covers" | A realistic scene of the kind of person it is for, in the right setting (a researcher in a lab, a master's student in a seminar). |
+| `2-apply.png` | Before "How to apply" | A clean flat illustration of the application steps or documents, in brand colours. |
+
+Example hero idea for a Hungarian scholarship: *"Budapest's Parliament building across the Danube at dawn, seen through an open window of a study room; on the windowsill a stack of books, a graduation cap and a folded acceptance envelope with a red wax seal; no people."* Someone scrolling Discover sees Hungary and studying before they read a word.
+
 ### House style for every prompt
 
 - **Photos:** realistic editorial photography, natural light, warm tones with navy accents, diverse and mostly African students and researchers in real settings (libraries, labs, campuses, offices), dignified and hopeful, never stereotypes or poverty imagery.
