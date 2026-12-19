@@ -17,7 +17,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   // Search Console / Bing Webmaster ownership checks (set the codes in the environment).
   verification: {
-    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : {}),
+    // Google Search Console ownership (public value, safe to commit). An env var can override it.
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "3_KB3GvBgarj7d2JKPcmpYdiAJSy3ESfjbGb2Zkz-XE",
     ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } } : {}),
   },
   // Lets AdSense verify site ownership.
