@@ -7,10 +7,13 @@ excerpt: Study journalism in Aarhus, then Amsterdam, Prague, London, Munich or H
 seo_title: "Erasmus Mundus Journalism Scholarship 2027: Full Guide"
 seo_description: "Win the Erasmus Mundus Journalism scholarship 2027: €1,400 a month and fees waived. Eligibility, the journalism-experience rule and tips before 10 January."
 focus_keyword: Erasmus Mundus Journalism scholarship
+image_url: /images/articles/erasmus-mundus-journalism-scholarship-2027-guide/hero.jpg
 ---
 **Short answer:** the **Erasmus Mundus Master's in Journalism, Media and Globalisation** is a two-year master's: year one in **Aarhus, Denmark**, year two at a specialist university in **Amsterdam, Prague, London, Munich or Hamburg**. For 2027–2029 the consortium expects to award **10 to 15 full scholarships**, covering **all tuition, €1,400 a month for up to 24 months, and insurance**. You need a good bachelor's degree, **at least three months of journalism experience** and **C1 English**. The deadline is **10 January 2027 at 13:00 CET**.
 
 ## Who this is for
+
+![A young journalist interviewing a trader in a market.](/images/articles/erasmus-mundus-journalism-scholarship-2027-guide/1-who.jpg)
 
 If you write, report, edit, produce or present news, in print, radio, TV or online, and you want to understand journalism in a global context, this programme is built for you. It is an academic master's, not a skills course: it assumes you already know how to report and teaches you to analyse media, power and globalisation.
 
@@ -27,6 +30,8 @@ African journalists, communication officers and media graduates are exactly the 
 | After graduating | Eligible for a work visa in Denmark and your year-two country |
 
 ## How the two years work
+
+![Illustration of the route from year one in Denmark to a second-year city in Europe.](/images/articles/erasmus-mundus-journalism-scholarship-2027-guide/2-apply.jpg)
 
 1. **Year one, Aarhus (Denmark):** shared foundation in journalism and media studies, at Aarhus University and the Danish School of Media and Journalism.
 2. **Year two, your specialisation:** at the University of Amsterdam, Charles University Prague, City St George's (London), LMU Munich or Hamburg University. Each has its own focus and its own language rules, so read them before choosing. **Your choice is binding once you submit.**

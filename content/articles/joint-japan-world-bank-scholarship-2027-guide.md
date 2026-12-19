@@ -7,10 +7,13 @@ excerpt: The JJ/WBGSP pays tuition, living costs and flights for development pro
 seo_title: "Japan/World Bank Graduate Scholarship 2027: Full Guide"
 seo_description: "JJ/WBGSP 2027: a fully funded development master's. Who qualifies (3 years' development work), how to get admitted first, and the two 2027 application windows."
 focus_keyword: Joint Japan World Bank Graduate Scholarship
+image_url: /images/articles/joint-japan-world-bank-scholarship-2027-guide/hero.jpg
 ---
 **Short answer:** the **Joint Japan/World Bank Graduate Scholarship Program (JJ/WBGSP)** fully funds a **development-related master's** for professionals from developing countries: **tuition, a monthly living allowance, return flights, health insurance and a US$600 travel allowance** per trip. You need **at least 3 years of paid development work** and **admission to one of 44 participating master's programmes**. The 2027 windows are **18 January to 26 February** and **29 March to 21 May 2027**.
 
 ## Who this is for
+
+![A development professional presenting a plan to colleagues.](/images/articles/joint-japan-world-bank-scholarship-2027-guide/1-who.jpg)
 
 This is not a scholarship for fresh graduates. It is for people already **working on development**: in a ministry, a central bank, a tax authority, a public health agency, an NGO, a development bank or a research institute, who want a master's to do that work better and then **return home**.
 
@@ -38,6 +41,8 @@ The World Bank says "no exceptions are made". You must:
 The Application Guidelines list topics such as economic policy, public finance, tax, health, education, agriculture, infrastructure, environment and governance. If your job is in one of these areas and you can show how it serves development, you likely qualify. Your employer letters must show dates, full-time status and your duties.
 
 ## How the process works: admission comes first
+
+![Illustration of the steps: admission, shortlisting, then the scholarship window.](/images/articles/joint-japan-world-bank-scholarship-2027-guide/2-apply.jpg)
 
 1. **Choose a participating programme.** The World Bank publishes the list for each window. Programmes cover economic policy management, tax policy, infrastructure, public policy and more.
 2. **Apply for admission.** University deadlines come before the scholarship windows, so check them now.
