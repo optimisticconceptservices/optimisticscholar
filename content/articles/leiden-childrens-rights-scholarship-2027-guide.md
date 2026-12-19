@@ -7,6 +7,7 @@ excerpt: Leiden University fully funds its one-year LLM in International Childre
 seo_title: "Leiden Children's Rights Scholarship 2027: Guide"
 seo_description: "Leiden Children's Rights Scholarship 2027: a €50,543 fully funded LLM for Kenya, Ethiopia, Uganda and Malawi. Eligibility, letters, video, 1 Feb deadline."
 focus_keyword: Leiden Children's Rights Scholarship
+image_url: /images/articles/leiden-childrens-rights-scholarship-2027-guide/hero.jpg
 ---
 **Short answer:** **Leiden University** in the Netherlands offers the **Children's Rights Scholarship 2**, worth **€50,543**, covering **tuition, travel, living costs and accommodation** for its one-year **LLM Advanced Studies in International Children's Rights**. It is only for **nationals of Ethiopia, Kenya, Uganda and Malawi** who cannot afford the programme otherwise. The deadline is **1 February 2027**.
 

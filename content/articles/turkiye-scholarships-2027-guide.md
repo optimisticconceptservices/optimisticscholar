@@ -7,10 +7,13 @@ excerpt: Turkey's government scholarship pays tuition, a monthly stipend, housin
 seo_title: "Türkiye Scholarships 2027: Complete Guide"
 seo_description: "Türkiye Scholarships 2027: fully funded bachelor's, master's and PhD in Turkey. Grade and age rules, the 10 Jan to 20 Feb window, interviews and tips."
 focus_keyword: Türkiye Scholarships
+image_url: /images/articles/turkiye-scholarships-2027-guide/hero.jpg
 ---
 **Short answer:** **Türkiye Scholarships (Türkiye Bursları)** is the Turkish government's fully funded scholarship for international students. It pays **tuition**, a **monthly stipend** (9,500 TL for master's, 13,000 TL for PhD), **accommodation**, **health insurance**, **flights** and a **one-year Turkish course**, and **places you at a university**. It is open to **citizens of all countries**. Applications run every year from **10 January to 20 February**.
 
 ## Why so many Africans choose Türkiye Scholarships
+
+![International students walking together on a university campus.](/images/articles/turkiye-scholarships-2027-guide/1-who.jpg)
 
 - **You don't need admission first.** Türkiye Scholarships handles university placement for you.
 - **Everything is covered**, including housing, which is rare.
@@ -48,6 +51,8 @@ Note: graduate scholarships do **not** cover health sciences. You can apply if y
 Your grades are assessed from your transcript as a percentage. If your university uses a CGPA scale, check how it converts before you apply, and **do not round up**. Be honest and accurate on the form.
 
 ## How to apply
+
+![Illustration of one online application leading to placement, tuition, stipend, housing, insurance and flights.](/images/articles/turkiye-scholarships-2027-guide/2-apply.jpg)
 
 1. **Create an account** on the **Türkiye Scholarships Application System (TBBS)** when the window opens on 10 January 2027.
 2. **Fill in your details**, academic history and achievements.

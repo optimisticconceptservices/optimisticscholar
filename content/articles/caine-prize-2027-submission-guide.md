@@ -7,6 +7,7 @@ excerpt: The Caine Prize for African Writing pays £10,000 to the winning short 
 seo_title: "Caine Prize 2027: Submission Guide"
 seo_description: "Caine Prize for African Writing 2027: who can submit, which short stories qualify (3,000–10,000 words, published Oct 2023–Oct 2026) and the 25 January deadline."
 focus_keyword: Caine Prize 2027
+image_url: /images/articles/caine-prize-2027-submission-guide/hero.jpg
 ---
 **Short answer:** the **Caine Prize for African Writing** awards **£10,000** to the best short story by an African writer, and **£500** to each shortlisted writer. **Only publishers can enter**: book publishers, literary journals, magazines and arts websites. Stories must be **fiction**, **3,000 to 10,000 words**, in English, and **published between 24 October 2023 and 24 October 2026**. Submissions close on **25 January 2027 at 12:00 GMT**.
 
@@ -17,6 +18,8 @@ Since 2000, the Caine Prize has launched some of Africa's best-known writers. It
 For African publishers and literary journals, entering stories is also a way to show the quality of their list.
 
 ## The key rule: publishers enter, not writers
+
+![An editor and a writer reviewing a manuscript in a publishing office.](/images/articles/caine-prize-2027-submission-guide/1-who.jpg)
 
 Writers **cannot submit their own stories**. If you are a writer, ask the publisher or journal that published your story to submit it. If you are a publisher, you can submit several stories, but **only one per author**.
 
@@ -41,6 +44,8 @@ The publisher **cannot be the author** of the story.
 - [ ] **Never entered before**: a story can only be submitted once
 
 ## How publishers should submit
+
+![Illustration of the submission pack: the story, proof of publication and the author's consent.](/images/articles/caine-prize-2027-submission-guide/2-apply.jpg)
 
 1. **Get the author's consent.** It is required.
 2. **Prepare a PDF of the story.** For online publications, also provide a PDF with the link.
