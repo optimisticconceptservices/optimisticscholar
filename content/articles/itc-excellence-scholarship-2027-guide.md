@@ -7,6 +7,7 @@ excerpt: The University of Twente's Faculty ITC offers €25,000 plus a €33,18
 seo_title: "ITC Excellence Scholarship 2027: Full Guide"
 seo_description: "ITC Excellence Scholarship 2027: €25,000 plus a €33,180 tuition waiver for a geo-information master's at Twente. Costs, eligibility and the 1 March deadline."
 focus_keyword: ITC Excellence Scholarship
+image_url: /images/articles/itc-excellence-scholarship-2027-guide/hero.jpg
 ---
 **Short answer:** the **ITC Excellence Scholarship** gives top students from eligible countries **€25,000 plus a €33,180 tuition waiver** for the two-year **Master's in Geo-information Science and Earth Observation** or the **Master's in Spatial Engineering** at the University of Twente's Faculty ITC in Enschede. You still pay an **own contribution of €17,500**. The deadline is **1 March 2027**.
 
@@ -17,6 +18,8 @@ ITC, the Faculty of Geo-Information Science and Earth Observation, has trained s
 If you work, or want to work, with GIS, remote sensing, surveying or spatial planning in a ministry, a mapping agency, a university or an NGO, this is one of the most respected places in the world to study it.
 
 ## The real numbers
+
+![Illustration of how the scholarship, the tuition waiver and your own contribution share the cost.](/images/articles/itc-excellence-scholarship-2027-guide/2-apply.jpg)
 
 The official financial overview for the two-year programme:
 
@@ -45,6 +48,8 @@ So the scholarship and waiver together cover about **77% of the total cost**. Th
 Be honest with yourself about this before you apply. Winning the scholarship and then being unable to pay the contribution is painful.
 
 ## Are you eligible?
+
+![A surveyor collecting field data with GPS equipment and a drone.](/images/articles/itc-excellence-scholarship-2027-guide/1-who.jpg)
 
 - You are a **national of, and live in**, a country on ITC's eligible list (it includes Nigeria, Ghana, Kenya, Egypt, South Africa and many others)
 - You have **academic admission** to one of the two eligible master's programmes

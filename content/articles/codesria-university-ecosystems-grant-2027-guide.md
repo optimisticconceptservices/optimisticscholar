@@ -7,6 +7,7 @@ excerpt: CODESRIA is funding 15-month research projects on African universities,
 seo_title: "CODESRIA Research Grants 2027: How to Apply"
 seo_description: "CODESRIA University Ecosystems grants 2027: US$5,000–15,000 for research on African universities. Themes, eligibility, tips and the 16 January deadline."
 focus_keyword: CODESRIA research grants 2027
+image_url: /images/articles/codesria-university-ecosystems-grant-2027-guide/hero.jpg
 ---
 **Short answer:** **CODESRIA** is offering research grants of **US$5,000 to US$15,000** for **15-month projects** on higher education in Africa, focusing on **gender, academic freedom and campus associational life**. You must be affiliated with an **African university or research institution**. Individuals and teams of 3 to 5 can apply. The deadline is **16 January 2027**, and late applications are not considered.
 

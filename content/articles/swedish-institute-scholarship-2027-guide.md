@@ -7,10 +7,13 @@ excerpt: Full tuition, SEK 12,000 a month and a travel grant for a master's in S
 seo_title: "Swedish Institute Scholarship 2027/28: Full Guide"
 seo_description: "SI Scholarship for Global Professionals 2027/28: full tuition, SEK 12,000 a month, travel grant. Eligible African countries, work rules and both deadlines."
 focus_keyword: Swedish Institute Scholarship for Global Professionals
+image_url: /images/articles/swedish-institute-scholarship-2027-guide/hero.jpg
 ---
 **Short answer:** the **Swedish Institute (SI) Scholarship for Global Professionals** pays **full tuition, SEK 12,000 a month and a SEK 15,000 travel grant** for a one- or two-year master's in Sweden. It is open to citizens of 34 countries, including **Nigeria, Kenya, Ethiopia, Egypt and South Africa**. You need **work and leadership experience**. There are **two deadlines**: apply to your master's by **15 January 2027**, then to SI between **8 and 24 February 2027**.
 
 ## Who is this scholarship really for?
+
+![A young professional leading a team meeting.](/images/articles/swedish-institute-scholarship-2027-guide/1-who.jpg)
 
 SI is not looking for the student with the highest grades. It wants **professionals who are already making a difference** and who will return home to lead change in sustainable development. Think: a nurse who set up a community health project, an engineer who led a team, a teacher who started a girls' coding club, an entrepreneur who employs ten people.
 
@@ -47,6 +50,8 @@ Start collecting signed certificates now. Former employers can be slow to respon
 You also need **demonstrated leadership**: from a current or previous employer, from running a business, or from civil society (volunteer groups, associations, community projects). Be specific: what did you lead, how many people, what changed because of it?
 
 ## The two-step application
+
+![A timeline showing the university application first and the scholarship application second.](/images/articles/swedish-institute-scholarship-2027-guide/2-apply.jpg)
 
 ### Step 1: apply to your master's (by 15 January 2027)
 

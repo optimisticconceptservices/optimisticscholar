@@ -7,6 +7,7 @@ excerpt: The University of Twente Scholarship gives top non-EU students up to �
 seo_title: "University of Twente Scholarship 2027: Full Guide"
 seo_description: "How to win the University of Twente Scholarship 2027 (€3,000–€22,000 a year): eligibility, the two-step application, costs to plan for and the 1 April deadline."
 focus_keyword: University of Twente Scholarship
+image_url: /images/articles/university-of-twente-scholarship-2027-guide/hero.jpg
 ---
 **Short answer:** the **University of Twente Scholarship (UTS)** gives excellent students from outside the EU/EEA between **€3,000 and €22,000 a year** towards a master's at the University of Twente (UT) in Enschede, the Netherlands. You must first be admitted to an eligible master's, then apply for the scholarship by **1 April 2027 at 16:00 CET**. You need to be in the **top 5 to 10 percent** of your graduating class.
 
@@ -37,6 +38,8 @@ Unless you receive the top amount, the UTS will not cover everything. Non-EU mas
 
 ## Are you eligible?
 
+![A master's student working in a modern engineering lab.](/images/articles/university-of-twente-scholarship-2027-guide/1-who.jpg)
+
 You can apply if **all** of these are true:
 
 - You are a citizen of a country **outside the EU/EEA** (Nigeria and most other African countries are eligible; check your country on the official page)
@@ -52,6 +55,8 @@ The UTS is **not** for programmes at the Faculty ITC (geo-information). Those st
 Many African universities do not print a class rank on transcripts. Ask your faculty or department for an **official letter stating your class rank or percentile**, or your degree class (for example, First Class) and how many graduates achieved it. Request it early: faculty offices are slow in December and January.
 
 ## How to apply: two separate steps
+
+![Illustration of the two steps: get admitted, then apply for the scholarship.](/images/articles/university-of-twente-scholarship-2027-guide/2-apply.jpg)
 
 ### Step 1: get admitted
 
