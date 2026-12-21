@@ -54,6 +54,8 @@ If you work in education, sociology, gender studies, law, political science, **l
 
 ## Who can apply
 
+![Four African academics discussing research notes around a library table.](/images/articles/codesria-university-ecosystems-grant-2027-guide/1-who.jpg)
+
 - Researchers **affiliated with a recognised African higher education or research institution**
 - **African scholars in the diaspora**, working with colleagues at an African institution
 - **Individuals** or **teams of 3 to 5** members; interdisciplinary, inter-institutional and multi-country teams are strongly encouraged
@@ -61,6 +63,8 @@ If you work in education, sociology, gender studies, law, political science, **l
 - People with outstanding deliverables from earlier CODESRIA grants are discouraged from applying
 
 ## How to build your proposal (maximum 4,000 words)
+
+![Illustration of a CV, a research proposal and a university letter being uploaded from a laptop.](/images/articles/codesria-university-ecosystems-grant-2027-guide/2-apply.jpg)
 
 CODESRIA asks for these elements. Use them as your headings:
 

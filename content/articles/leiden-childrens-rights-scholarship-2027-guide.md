@@ -13,6 +13,8 @@ image_url: /images/articles/leiden-childrens-rights-scholarship-2027-guide/hero.
 
 ## Who this is for
 
+![A lawyer talking with a mother and her teenage daughter in a bright office.](/images/articles/leiden-childrens-rights-scholarship-2027-guide/1-who.jpg)
+
 This scholarship is built for lawyers and child-rights practitioners from four countries who want to return home and **make children's rights real in practice**: in courts, ministries, NGOs, child protection services and universities.
 
 If you are a Kenyan advocate working on juvenile justice, an Ethiopian lawyer in a child protection NGO, or a Ugandan or Malawian legal officer working on children's issues, this is a rare fully funded route to a specialised degree from one of Europe's oldest universities.
@@ -39,6 +41,8 @@ You must:
 - Intend to **return home after graduating** to improve the implementation of children's rights
 
 ## How to apply: four parts
+
+![Illustration of the four parts: online form and fee, programme letter, scholarship letter and short video.](/images/articles/leiden-childrens-rights-scholarship-2027-guide/2-apply.jpg)
 
 ### 1. Apply to the LLM
 

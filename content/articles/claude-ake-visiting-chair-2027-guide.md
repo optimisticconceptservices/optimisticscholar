@@ -7,6 +7,7 @@ excerpt: Named after the great Nigerian political scientist, the Claude Ake Visi
 seo_title: "Claude Ake Visiting Chair 2027: How to Apply"
 seo_description: "Claude Ake Visiting Chair 2027: three funded months in Uppsala for African professors working on peace, democracy, human rights and development. Apply by 1 Feb."
 focus_keyword: Claude Ake Visiting Chair
+image_url: /images/articles/claude-ake-visiting-chair-2027-guide/hero.jpg
 ---
 **Short answer:** the **Claude Ake Visiting Chair** brings one senior African social scientist to **Uppsala, Sweden**, for **three months**, with a **tax-free stipend** and **travel and accommodation grants**. It is for **professors and associate professors at African universities** whose work is on **war, peace, conflict resolution, human rights, democracy or development** in Africa. The closing date is **1 February 2027**.
 
@@ -18,6 +19,8 @@ The Chair was set up in 2003 by Uppsala University's **Department of Peace and C
 
 ## What the Chair offers
 
+![Illustration of a research stay: a calendar, housing, writing, a public lecture and flights.](/images/articles/claude-ake-visiting-chair-2027-guide/2-apply.jpg)
+
 - **Three months in Uppsala** to pursue your own research
 - A **tax-free stipend** for the stay
 - **Travel and accommodation grants**, plus other benefits
@@ -27,6 +30,8 @@ The Chair was set up in 2003 by Uppsala University's **Department of Peace and C
 Uppsala's Department of Peace and Conflict Research runs the well-known Uppsala Conflict Data Program, and the Nordic Africa Institute has a specialised library on Africa. For a scholar of African politics, that is a rich environment for three months.
 
 ## Who can apply
+
+![A senior African professor leading a seminar for a small group of researchers.](/images/articles/claude-ake-visiting-chair-2027-guide/1-who.jpg)
 
 - **Senior scholars with professorial competence**: professors or associate professors
 - Working at **African universities**

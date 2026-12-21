@@ -7,6 +7,7 @@ excerpt: Oxford's Clarendon Fund awards more than 200 full scholarships a year, 
 seo_title: "Clarendon Scholarship Oxford 2027: Full Guide"
 seo_description: "How to win a Clarendon Scholarship at Oxford for 2027-28: full fees and £20,780+ a year, no separate form. Selection criteria and the January 2027 deadlines."
 focus_keyword: Clarendon Scholarship
+image_url: /images/articles/clarendon-scholarship-oxford-2027-guide/hero.jpg
 ---
 **Short answer:** the **Clarendon Fund** gives more than **200 fully funded scholarships** a year to new master's and DPhil students at the **University of Oxford**, in **any subject** and for **any nationality**. It pays **full course fees** and a living grant of **at least £20,780 a year** (2025-26 rate). There is **no separate scholarship application**: apply to your Oxford course by its **December or January deadline** and you are considered automatically. Many courses close on **7 or 26 January 2027**.
 
@@ -25,6 +26,8 @@ Oxford's fees and living costs are high, and Clarendon covers both in full. Scho
 
 ## How selection really works
 
+![Illustration of one course application going to a department and leading to a scholarship.](/images/articles/clarendon-scholarship-oxford-2027-guide/2-apply.jpg)
+
 1. You apply for your course by the **December or January deadline** for that course.
 2. Academics in your department assess your application for a place.
 3. In parallel, they **nominate their strongest applicants** for Clarendon.
@@ -34,6 +37,8 @@ Oxford's fees and living costs are high, and Clarendon covers both in full. Scho
 So **your course application is your scholarship application**. Every part of it, from your personal statement to your references and research proposal, is read with Clarendon in mind.
 
 ## What the selectors look for
+
+![A doctoral student taking notes in a grand historic library.](/images/articles/clarendon-scholarship-oxford-2027-guide/1-who.jpg)
 
 ### 1. An outstanding academic record
 
