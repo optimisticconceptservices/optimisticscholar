@@ -97,6 +97,10 @@ ${markdownToText(o.body)}`.trim();
               <a href={o.official_url} target="_blank" rel="noopener noreferrer" className="btn btn-red mt-6 w-full sm:w-auto lg:hidden" data-track="apply">Apply on official site <Icon name="external" size={17} /></a>
             )}
 
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/opportunities/${o.slug}/graphic/wide`} alt={`${o.title}. ${o.country || "Worldwide"}. Deadline: ${o.deadline ? formatDate(o.deadline) : "rolling"}.`} width={1200} height={630}
+              fetchPriority="high" className="mt-8 aspect-[1200/630] w-full rounded-2xl border border-line bg-[#0a1c5c]" />
+
             <dl className="mt-8 grid gap-x-8 gap-y-4 rounded-2xl border border-line bg-muted p-6 sm:grid-cols-2">
               {facts.filter(([, v]) => v).map(([k, v]) => (
                 <div key={k}><dt className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-3">{k}</dt><dd className="mt-0.5 font-medium">{v}</dd></div>
@@ -120,8 +124,8 @@ ${markdownToText(o.body)}`.trim();
                     <p className="font-semibold text-ink">Share it as a picture</p>
                     <p className="mt-1 text-sm text-ink-2">Ready-made graphics with the deadline, for your status, group chats and social media.</p>
                     <div className="mt-3 flex flex-wrap gap-2">
-                      <a href={`/opportunities/${o.slug}/graphic/square?download=1`} download className="btn btn-outline btn-sm" data-track="graphic" data-track-value="square"><Icon name="download" size={16} />Post (square)</a>
-                      <a href={`/opportunities/${o.slug}/graphic/story?download=1`} download className="btn btn-outline btn-sm" data-track="graphic" data-track-value="story"><Icon name="download" size={16} />Status (tall)</a>
+                      <a href={`/opportunities/${o.slug}/graphic/square`} download={`${o.slug}-post.jpg`} className="btn btn-outline btn-sm" data-track="graphic" data-track-value="square"><Icon name="download" size={16} />Post (square)</a>
+                      <a href={`/opportunities/${o.slug}/graphic/story`} download={`${o.slug}-status.jpg`} className="btn btn-outline btn-sm" data-track="graphic" data-track-value="story"><Icon name="download" size={16} />Status (tall)</a>
                     </div>
                   </div>
                 </div>

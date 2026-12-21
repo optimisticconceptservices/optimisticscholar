@@ -12,6 +12,7 @@ import { partnerFor } from "@/lib/partners";
 import { FadeIn } from "@/components/Motion";
 import { Icon, type IconName } from "@/components/Icon";
 import { Avatar, Thumb } from "@/components/Thumb";
+import { flagThumb } from "@/lib/country-art";
 import hero from "../../../public/images/hero.webp";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -152,7 +153,7 @@ export default async function Home() {
             <ul className="space-y-4">
               {featured.map((o) => (
                 <li key={o.id} className="group relative flex gap-4 rounded-xl border border-line bg-surface p-3 shadow-[var(--shadow-card)] transition hover:border-navy/30">
-                  <Thumb src={o.image_url} className="h-[88px] w-[104px] shrink-0 rounded-lg sm:w-[130px]" />
+                  <Thumb src={o.image_url || flagThumb(o.country)} className="h-[88px] w-[104px] shrink-0 rounded-lg sm:w-[130px]" />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
                       <h3 className="text-[1.02rem] leading-snug">

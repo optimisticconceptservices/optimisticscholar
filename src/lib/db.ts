@@ -69,6 +69,16 @@ export function preferSessionPooler(url: string) {
   return url.replace(/(\.pooler\.supabase\.com):6543(\/|$)/i, "$1:5432$2");
 }
 
+/** Supabase refuses new clients while all its slots are taken; they free up in seconds, so wait and retry. */
+async function whenFull<T>(run: () => PromiseLike<T>): Promise<T> {
+  for (let attempt = 1; ; attempt++) {
+    try { return await run(); } catch (e) {
+      if (attempt >= 5 || !/EMAXCONN|max clients reached|too many clients/i.test(String(e))) throw e;
+      await new Promise((r) => setTimeout(r, attempt * 700 + Math.random() * 600));
+    }
+  }
+}
+
 async function connect(): Promise<Driver> {
   const url = (process.env.DATABASE_URL || "").trim();
 
@@ -92,7 +102,7 @@ async function connect(): Promise<Driver> {
         const t0 = Date.now();
         const label = text.replace(/\s+/g, " ").slice(0, 60);
         if (debug) console.log(`[db] start ${label}`);
-        const rows = await sql.unsafe(toPg(text), params as never[]);
+        const rows = await whenFull(() => sql.unsafe(toPg(text), params as never[]));
         if (debug) console.log(`[db] done  ${Date.now() - t0}ms ${label}`);
         return { rows: [...rows] as Record<string, unknown>[], count: rows.count ?? rows.length };
       },

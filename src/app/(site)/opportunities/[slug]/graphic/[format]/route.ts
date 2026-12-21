@@ -3,17 +3,19 @@ import { SITE_URL } from "@/lib/format";
 import { GRAPHIC_SIZES, opportunityGraphic, type GraphicFormat } from "@/lib/opportunity-graphic";
 
 /**
- * Ready-to-post graphics: /opportunities/<slug>/graphic/square (Instagram/Facebook post),
- * /story (WhatsApp/Instagram status) or /wide. Add ?download=1 to save the file.
+ * Ready-made posters: /opportunities/<slug>/graphic/card (site cards), /wide (link previews),
+ * /square (Instagram/Facebook post) and /story (WhatsApp/Instagram status).
+ * Each one is drawn on first request, then served from the cache like a normal picture (redrawn at
+ * most hourly, and at once when the admin saves), so a page full of cards does not query the database.
  */
-export async function GET(req: Request, { params }: { params: Promise<{ slug: string; format: string }> }) {
+export const dynamic = "force-static";
+export const revalidate = 3600;
+export async function generateStaticParams() { return []; }
+
+export async function GET(_req: Request, { params }: { params: Promise<{ slug: string; format: string }> }) {
   const { slug, format } = await params;
-  if (!(format in GRAPHIC_SIZES)) return new Response("Not found", { status: 404 });
+  if (!Object.hasOwn(GRAPHIC_SIZES, format)) return new Response("Not found", { status: 404 });
   const o = await getOpportunity(slug);
   if (!o) return new Response("Not found", { status: 404 });
-  const img = opportunityGraphic(o, format as GraphicFormat, new URL(SITE_URL).host);
-  const headers = new Headers(img.headers);
-  headers.set("X-Robots-Tag", "noindex");
-  if (new URL(req.url).searchParams.has("download")) headers.set("Content-Disposition", `attachment; filename="${slug}-${format}.png"`);
-  return new Response(img.body, { status: 200, headers });
+  return opportunityGraphic(o, format as GraphicFormat, new URL(SITE_URL).host);
 }

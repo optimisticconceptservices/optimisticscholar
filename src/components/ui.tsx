@@ -88,7 +88,10 @@ export function Tag({ children }: { children: ReactNode }) {
 
 export function OpportunityCard({ o }: { o: Opportunity }) {
   return (
-    <article className="group relative flex h-full flex-col rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-card)] transition-colors hover:border-navy/30">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[var(--shadow-card)] transition-colors hover:border-navy/30">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`/opportunities/${o.slug}/graphic/card`} alt="" width={960} height={540} loading="lazy" decoding="async" className="aspect-[16/9] w-full border-b border-line bg-[#0a1c5c] object-cover" />
+      <div className="flex flex-1 flex-col p-5">
       <div className="flex flex-wrap items-center gap-2">
         <StatusBadge deadline={o.deadline} />
         <span className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-3">{label(OPPORTUNITY_TYPES, o.type)}</span>
@@ -105,6 +108,7 @@ export function OpportunityCard({ o }: { o: Opportunity }) {
       <p className="mt-auto pt-5 text-sm font-medium text-ink">
         <span className="text-ink-3">Deadline: </span>{deadlineText(o.deadline)}
       </p>
+      </div>
     </article>
   );
 }

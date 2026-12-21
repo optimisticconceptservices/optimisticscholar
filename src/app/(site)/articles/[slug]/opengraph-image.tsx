@@ -2,9 +2,8 @@ import { ImageResponse } from "next/og";
 import { getArticle } from "@/lib/data";
 import { ARTICLE_CATEGORIES, label } from "@/lib/labels";
 import { formatDate, readingMinutes, SITE_URL } from "@/lib/format";
-import { OG_SIZE, ogCard } from "@/lib/og";
+import { OG_SIZE, ogCard, imageText } from "@/lib/og";
 import { LOGO_WHITE } from "@/lib/og-logo";
-import { imageText } from "@/lib/opportunity-graphic";
 import { authorFor } from "@/lib/authors";
 
 export const size = OG_SIZE;

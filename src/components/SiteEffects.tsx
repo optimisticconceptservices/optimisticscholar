@@ -49,7 +49,8 @@ export function RevealScan() {
     if (!("IntersectionObserver" in window)) { els.forEach(show); return; }
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
-    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+    // Any visible part counts: a share of the height would never be reached by a list taller than ~16 screens.
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0 });
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);

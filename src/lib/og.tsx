@@ -4,6 +4,9 @@ import { LOGO_WHITE } from "./og-logo";
 /** Branded 1200×630 preview card shown when a link is shared on social media and chat apps. */
 export const OG_SIZE = { width: 1200, height: 630 };
 
+/** The default image font lacks some currency signs (e.g. ₦), so they are spelled out. */
+export const imageText = (s: string) => s.replace(/₦\s?/g, "NGN ").replace(/₵\s?/g, "GHS ");
+
 export async function ogCard({ kicker, title, meta }: { kicker: string; title: string; meta?: string }) {
   const size = title.length > 90 ? 52 : title.length > 55 ? 62 : 72;
   return new ImageResponse(

@@ -2,11 +2,10 @@ import { ImageResponse } from "next/og";
 import { getEvent } from "@/lib/data";
 import { EVENT_KINDS, EVENT_MODES, label } from "@/lib/labels";
 import { formatDateTime } from "@/lib/format";
-import { OG_SIZE, ogCard } from "@/lib/og";
+import { OG_SIZE, ogCard, imageText } from "@/lib/og";
 import { partnerFor } from "@/lib/partners";
 import { PARTNER_LOGOS } from "@/lib/partner-logos";
 import { LOGO_WHITE } from "@/lib/og-logo";
-import { imageText } from "@/lib/opportunity-graphic";
 
 export const size = OG_SIZE;
 export const contentType = "image/png";

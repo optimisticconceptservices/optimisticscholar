@@ -29,7 +29,9 @@ const csp = [
 
 const config: NextConfig = {
   poweredByHeader: false,
-  serverExternalPackages: ["postgres", "@electric-sql/pglite"],
+  serverExternalPackages: ["postgres", "@electric-sql/pglite", "sharp"],
+  // The opportunity posters read their flags and fonts from disk, so ship those files with them.
+  outputFileTracingIncludes: Object.fromEntries(["/opportunities/*/graphic/*", "/opportunities/*/opengraph-image*"].map((route) => [route, ["./public/images/flags/*.jpg", "./src/assets/fonts/*.woff"]])),
   // Clean Markdown versions of pages for AI assistants: /articles/<slug>.md → /md/articles/<slug>
   async rewrites() {
     return ["articles", "opportunities", "events"].map((type) => ({
