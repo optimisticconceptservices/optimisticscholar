@@ -64,7 +64,8 @@ function headline(o: Opportunity, codes: string[]): [string, string] {
 
 const files = new Map<string, Promise<Buffer>>();
 const cached = (path: string, load: () => Promise<Buffer>) => files.get(path) ?? files.set(path, load()).get(path)!;
-const flagFile = (name: string) => cached(name, () => readFile(join(process.cwd(), "public/images/flags", name)));
+const flagFile = (name: string) => cached(name, () => readFile(join(process.cwd(), "public/images/flags", name))
+  .catch(() => readFile(join(process.cwd(), "public/images/flags", name.endsWith("-sq.jpg") ? "world-sq.jpg" : "world-wd.jpg"))));
 const fontFile = (name: string) => cached(name, () => readFile(join(process.cwd(), "src/assets/fonts", name)));
 /** Plain horizontal stripes: stretched to fit a shallow space, because cropping one would show another country's flag. */
 const STRIPES = new Set("nl hu de ru lu at lv lt ee bg ua pl id mc am co ye ga sl th cr gm bw mu in ir eg iq sy es ar ni sv hn az gh et mm la kh uz tj ne lb".split(" "));

@@ -1,16 +1,21 @@
 import { getOpportunity } from "@/lib/data";
+import { query } from "@/lib/db";
 import { SITE_URL } from "@/lib/format";
 import { GRAPHIC_SIZES, opportunityGraphic, type GraphicFormat } from "@/lib/opportunity-graphic";
 
 /**
  * Ready-made posters: /opportunities/<slug>/graphic/card (site cards), /wide (link previews),
  * /square (Instagram/Facebook post) and /story (WhatsApp/Instagram status).
- * Each one is drawn on first request, then served from the cache like a normal picture (redrawn at
- * most hourly, and at once when the admin saves), so a page full of cards does not query the database.
+ * All are drawn while the site is being built, so a page full of cards never opens database
+ * connections (Supabase allows only 15, and running out takes the whole site down). A listing added
+ * later is drawn on first request, then cached. Redrawn at most daily, and at once when the admin saves.
  */
 export const dynamic = "force-static";
-export const revalidate = 3600;
-export async function generateStaticParams() { return []; }
+export const revalidate = 86400;
+export async function generateStaticParams() {
+  const rows = await query<{ slug: string }>("SELECT slug FROM opportunities WHERE published = 1");
+  return rows.flatMap(({ slug }) => Object.keys(GRAPHIC_SIZES).map((format) => ({ slug, format })));
+}
 
 export async function GET(_req: Request, { params }: { params: Promise<{ slug: string; format: string }> }) {
   const { slug, format } = await params;
