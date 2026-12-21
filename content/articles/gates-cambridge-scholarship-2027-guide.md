@@ -76,6 +76,6 @@ Your application is **not complete until your references arrive**, and that also
 - [ ] Referees contacted and reminded
 - [ ] Application submitted a few days early (the system slows near deadlines)
 
-See the [Gates Cambridge listing](/opportunities/gates-cambridge-scholarship-january-2027) for the official link. Also applying to Oxford? Read our [Clarendon Scholarship guide](/articles/clarendon-scholarship-oxford-2027-guide).
+See the [Gates Cambridge listing](/opportunities/gates-cambridge-scholarship-2027-2028) for the official link. Also applying to Oxford? Read our [Clarendon Scholarship guide](/articles/clarendon-scholarship-oxford-2027-guide).
 
 *Details checked against Gates Cambridge's and the University of Cambridge's official pages on 19 December 2026. Always confirm on the official page before you apply.*

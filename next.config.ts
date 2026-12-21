@@ -32,6 +32,13 @@ const config: NextConfig = {
   serverExternalPackages: ["postgres", "@electric-sql/pglite", "sharp"],
   // The opportunity posters read their flags and fonts from disk, so ship those files with them.
   outputFileTracingIncludes: Object.fromEntries(["/opportunities/*/graphic/*", "/opportunities/*/opengraph-image*"].map((route) => [route, ["./public/images/flags/*.jpg", "./src/assets/fonts/*.woff"]])),
+  // Listings that were published twice: the removed address leads to the one we kept.
+  async redirects() {
+    return [["gates-cambridge-scholarship-january-2027", "gates-cambridge-scholarship-2027-2028"]].flatMap(([from, to]) => [
+      { source: `/opportunities/${from}`, destination: `/opportunities/${to}`, permanent: true },
+      { source: `/opportunities/${from}.md`, destination: `/opportunities/${to}.md`, permanent: true },
+    ]);
+  },
   // Clean Markdown versions of pages for AI assistants: /articles/<slug>.md → /md/articles/<slug>
   async rewrites() {
     return ["articles", "opportunities", "events"].map((type) => ({
