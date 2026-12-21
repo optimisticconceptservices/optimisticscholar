@@ -55,7 +55,7 @@ You also need **demonstrated leadership**: from a current or previous employer, 
 
 ### Step 1: apply to your master's (by 15 January 2027)
 
-Apply through **University Admissions in Sweden** for master's programmes that are on **SI's list of eligible programmes** (SI publishes it on its scholarship page). You can rank several programmes. Pay attention to each programme's document requirements and English requirements.
+Apply through **University Admissions in Sweden** for master's programmes that are on **SI's list of eligible programmes** (SI publishes it on its scholarship page). You can rank several programmes. Pay attention to each programme's document requirements and English requirements. A bachelor's degree from Nigeria, Kenya, Ethiopia, Liberia, South Africa, Tanzania, Uganda or Zambia meets the standard English requirement, so [you may not need IELTS](/articles/full-postgraduate-scholarships-no-ielts-required).
 
 **If you miss 15 January, you cannot apply for the scholarship.**
 

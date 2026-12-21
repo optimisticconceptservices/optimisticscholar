@@ -110,4 +110,4 @@ Send one reminder a week before and, if needed, one two or three days before. Al
 - [ ] Reminder sent one week before, if needed
 - [ ] Thank-you message sent, and the result shared
 
-Next: learn [how to write a motivation letter that gets shortlisted](/articles/how-to-write-a-motivation-letter-for-a-scholarship), check the [documents you need for scholarship applications](/articles/must-have-documents-for-scholarship-applications-in-2025), and see which [scholarships close in January and February 2027](/articles/scholarship-deadlines-january-february-2027).
+Next: learn [how to write a motivation letter that gets shortlisted](/articles/how-to-write-a-motivation-letter-for-a-scholarship), check the [documents you need for scholarship applications](/articles/scholarship-application-documents), and see which [scholarships close in January and February 2027](/articles/scholarship-deadlines-january-february-2027).

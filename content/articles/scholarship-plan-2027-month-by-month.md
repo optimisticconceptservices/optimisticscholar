@@ -31,7 +31,7 @@ Deadlines differ by scholarship and country. Use this as a framework, and put th
 
 - Request **transcripts and certificates** from your university. This can take weeks.
 - Check your **passport** expiry date. Many applications need a passport valid well beyond your start date. Renew early.
-- Update your **CV**. See the [must-have documents for scholarship applications](/articles/must-have-documents-for-scholarship-applications-in-2025).
+- Update your **CV**. See the [must-have documents for scholarship applications](/articles/scholarship-application-documents).
 
 ## April: plan your tests
 

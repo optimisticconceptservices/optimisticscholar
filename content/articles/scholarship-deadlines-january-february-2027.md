@@ -78,7 +78,7 @@ A full-time lecturer post at the University of the Witwatersrand in Johannesburg
 1. **Pick two or three, not eight.** A focused application beats five rushed ones.
 2. **Read the official page from top to bottom**, including the eligibility rules and the document list.
 3. **Ask for reference letters now.** Referees need two to three weeks, and many are on holiday over Christmas. Our guide on [how to ask for a recommendation letter](/articles/how-to-ask-for-a-recommendation-letter) has email templates.
-4. **Gather your documents:** passport, transcripts, certificates, CV. See our [must-have documents checklist](/articles/must-have-documents-for-scholarship-applications-in-2025).
+4. **Gather your documents:** passport, transcripts, certificates, CV. See our [must-have documents checklist](/articles/scholarship-application-documents).
 5. **Write your motivation letter early**, then improve it. Our guide on [writing a motivation letter that gets shortlisted](/articles/how-to-write-a-motivation-letter-for-a-scholarship) shows how.
 6. **Submit at least 48 hours early.** Websites slow down on deadline day.
 
