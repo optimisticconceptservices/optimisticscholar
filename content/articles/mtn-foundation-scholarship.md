@@ -7,7 +7,7 @@ excerpt: The MTN Foundation Scholarship pays ₦300,000 a year to students in Ni
 seo_title: "MTN Foundation Scholarship: Requirements, CGPA & Dates"
 seo_description: "MTN Foundation Scholarship pays ₦300,000 a year. The 2026 round has closed. See the level and CGPA you need, and prepare for the next round."
 focus_keyword: MTN Foundation Scholarship
-image_url: /images/articles/turkiye-scholarships-2027-guide/1-who.jpg
+image_url: /images/articles/mtn-foundation-scholarship/hero.jpg
 ---
 **Short answer:** the **MTN Foundation Scholarship** pays **₦300,000 a year** until graduation to high-performing students in **Nigerian public universities, polytechnics and colleges of education**. The **2026 round was announced with a closing date of 31 May 2026**. We have not seen a date for 2027 yet. The only place to apply is **mtn.ng/scholarships**.
 

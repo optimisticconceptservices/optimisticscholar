@@ -7,7 +7,7 @@ excerpt: The documents most international scholarships ask for, how long each on
 seo_title: "Documents Required for Scholarship Applications: Checklist"
 seo_description: "Passport, transcripts, references, letters and proof of English: what scholarships ask for, which to request first, and the rules that disqualify people."
 focus_keyword: documents required for scholarship
-image_url: /images/articles/euroculture-erasmus-mundus-scholarship-2027-guide/2-apply.jpg
+image_url: /images/articles/scholarship-application-documents/hero.jpg
 ---
 **Short answer:** most international scholarships ask for **a passport or ID, your degree certificate, full transcripts, a CV, one to three references, a motivation letter or statement, and proof of English**. PhD and research awards usually add a **research proposal**. Start with the three that depend on other people: **transcripts, references and English proof**.
 

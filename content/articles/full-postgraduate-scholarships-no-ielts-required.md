@@ -7,7 +7,7 @@ excerpt: Three fully funded scholarships you may be able to win without IELTS, t
 seo_title: "Scholarships Without IELTS 2027: Use Your Degree Instead"
 seo_description: "Sweden accepts a bachelor's from Nigeria, Ghana, Kenya and 15 other African countries instead of IELTS. See which funded scholarships this helps, and a sample."
 focus_keyword: scholarships without IELTS
-image_url: /images/articles/stipendium-hungaricum-2027-guide/hero.jpg
+image_url: /images/articles/full-postgraduate-scholarships-no-ielts-required/hero.jpg
 ---
 **Short answer:** yes, you can get a full scholarship without IELTS, but **"no IELTS" rarely means "no proof of English"**. It usually means the university accepts something else: your **degree**, or a **letter saying you were taught in English**. Three funded routes open for 2027 where this can work are the **Swedish Institute Scholarship**, **Stipendium Hungaricum** and **Türkiye Scholarships**.
 
