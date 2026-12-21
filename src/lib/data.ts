@@ -83,6 +83,13 @@ export const relatedOpportunities = (o: Opportunity, limit = 3) => query<Opportu
   `SELECT * FROM opportunities WHERE published = 1 AND id != ? AND (deadline IS NULL OR deadline >= ?)
    ORDER BY (type = ?) DESC, (level = ?) DESC, deadline ASC LIMIT ?`, [o.id, today(), o.type, o.level, limit]);
 
+/** The how-to article written for a listing: one that links to it, leaving out round-ups that link to many listings. */
+export const guideFor = (slug: string) => queryOne<Pick<Article, "slug" | "title" | "excerpt" | "image_url">>(
+  `SELECT slug, title, excerpt, image_url FROM articles
+   WHERE published = 1 AND POSITION(? IN body) > 0
+     AND LENGTH(body) - LENGTH(REPLACE(body, '(/opportunities/', '')) <= 2 * LENGTH('(/opportunities/')
+   ORDER BY published_on DESC, id DESC LIMIT 1`, [`(/opportunities/${slug})`]);
+
 export const distinctCountries = async () =>
   (await query<{ country: string }>(
     "SELECT DISTINCT country FROM opportunities WHERE published = 1 AND country != '' ORDER BY country")).map((r) => r.country);

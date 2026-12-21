@@ -4,7 +4,7 @@ title: "Swedish Institute Scholarship 2027/28: Fully Funded Master's in Sweden f
 category: guides
 author: Optimistic Scholar Editors
 excerpt: Full tuition, SEK 12,000 a month and a travel grant for a master's in Sweden. Which African countries qualify, the 3,000-hour work rule, and the two deadlines you must not miss (15 January and 24 February 2027).
-seo_title: "Swedish Institute Scholarship 2027/28: Full Guide"
+seo_title: "Swedish Institute Scholarship 2027: Countries & Requirements"
 seo_description: "SI Scholarship for Global Professionals 2027/28: full tuition, SEK 12,000 a month, travel grant. Eligible African countries, work rules and both deadlines."
 focus_keyword: Swedish Institute Scholarship for Global Professionals
 image_url: /images/articles/swedish-institute-scholarship-2027-guide/hero.jpg

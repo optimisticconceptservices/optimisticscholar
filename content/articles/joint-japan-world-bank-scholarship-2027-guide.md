@@ -4,7 +4,7 @@ title: "Joint Japan/World Bank Graduate Scholarship 2027: A Fully Funded Master'
 category: guides
 author: Optimistic Scholar Editors
 excerpt: The JJ/WBGSP pays tuition, living costs and flights for development professionals from developing countries. The 3-year work rule, how admission comes first, and the two 2027 windows.
-seo_title: "Japan/World Bank Graduate Scholarship 2027: Full Guide"
+seo_title: "Joint Japan/World Bank Scholarship 2027: Who Can Apply"
 seo_description: "JJ/WBGSP 2027: a fully funded development master's. Who qualifies (3 years' development work), how to get admitted first, and the two 2027 application windows."
 focus_keyword: Joint Japan World Bank Graduate Scholarship
 image_url: /images/articles/joint-japan-world-bank-scholarship-2027-guide/hero.jpg

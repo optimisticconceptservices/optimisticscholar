@@ -4,7 +4,7 @@ import { AD_SLOTS } from "@/lib/ads";
 import { itemMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getOpportunity, relatedOpportunities } from "@/lib/data";
+import { getOpportunity, guideFor, relatedOpportunities } from "@/lib/data";
 import { FUNDING, LEVELS, OPPORTUNITY_TYPES, label } from "@/lib/labels";
 import { deadlineStatus, deadlineText, formatDate, SITE_NAME, SITE_URL } from "@/lib/format";
 import { Breadcrumbs, Container, OpportunityCard, StatusBadge } from "@/components/ui";
@@ -36,6 +36,7 @@ export default async function OpportunityPage({ params }: Props) {
   const o = await getOpportunity((await params).slug);
   if (!o) notFound();
   const related = await relatedOpportunities(o);
+  const guide = await guideFor(o.slug);
   const closed = deadlineStatus(o.deadline) === "closed";
 
   const facts: [string, string][] = [
@@ -106,6 +107,21 @@ ${markdownToText(o.body)}`.trim();
                 <div key={k}><dt className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-3">{k}</dt><dd className="mt-0.5 font-medium">{v}</dd></div>
               ))}
             </dl>
+
+            {guide && (
+              <Link href={`/articles/${guide.slug}`} data-track="guide" data-track-value={o.slug}
+                className="group mt-6 flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 hover:border-navy/40">
+                {guide.image_url && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={guide.image_url} alt="" width={128} height={72} loading="lazy" className="hidden aspect-video w-32 shrink-0 rounded-lg object-cover sm:block" />
+                )}
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm text-ink-2">Before you apply, read our step-by-step help</span>
+                  <span className="mt-0.5 block font-semibold text-navy group-hover:underline">{guide.title}</span>
+                </span>
+                <Icon name="arrow" size={18} className="shrink-0 text-navy" />
+              </Link>
+            )}
 
             <div className="mt-10"><Markdown source={o.body} /></div>
             <WhatsAppCallout placement="opportunity" className="mt-10" />

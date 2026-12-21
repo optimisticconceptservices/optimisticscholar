@@ -4,7 +4,7 @@ title: "Euroculture Erasmus Mundus Scholarship 2027: A Fully Funded Master's Acr
 category: guides
 author: Optimistic Scholar Editors
 excerpt: Study in two or more European countries with fees waived and €1,400 a month. Who Euroculture is for, the writing-sample and English rules, and how to apply before the 15 January 2027 scholarship deadline.
-seo_title: "Euroculture Erasmus Mundus Scholarship 2027: Guide"
+seo_title: "Euroculture Scholarship 2027: Requirements & How to Apply"
 seo_description: "Euroculture Erasmus Mundus 2027: fees waived and €1,400 a month across Europe. Who qualifies, the writing sample, English rules and the 15 January deadline."
 focus_keyword: Euroculture Erasmus Mundus scholarship
 image_url: /images/articles/euroculture-erasmus-mundus-scholarship-2027-guide/hero.jpg

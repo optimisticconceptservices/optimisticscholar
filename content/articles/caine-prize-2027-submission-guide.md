@@ -4,7 +4,7 @@ title: "Caine Prize 2027: A Guide for African Publishers and Writers Before the 
 category: guides
 author: Optimistic Scholar Editors
 excerpt: The Caine Prize for African Writing pays £10,000 to the winning short story, but only publishers can enter. How the rules work, which stories qualify, and how publishers and writers should prepare before 25 January 2027.
-seo_title: "Caine Prize 2027: Submission Guide"
+seo_title: "Caine Prize 2027: Eligibility, Rules & How to Submit"
 seo_description: "Caine Prize for African Writing 2027: who can submit, which short stories qualify (3,000–10,000 words, published Oct 2023–Oct 2026) and the 25 January deadline."
 focus_keyword: Caine Prize 2027
 image_url: /images/articles/caine-prize-2027-submission-guide/hero.jpg

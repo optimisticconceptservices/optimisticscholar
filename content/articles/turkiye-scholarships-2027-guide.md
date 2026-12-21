@@ -4,7 +4,7 @@ title: "Türkiye Scholarships 2027: How to Win a Fully Funded Degree in Turkey (
 category: guides
 author: Optimistic Scholar Editors
 excerpt: Turkey's government scholarship pays tuition, a monthly stipend, housing, insurance and flights, and even finds you a university. Grades and age limits, how the TBBS application works, and a research option for academics.
-seo_title: "Türkiye Scholarships 2027: Complete Guide"
+seo_title: "Turkey Scholarship 2027 (Türkiye Bursları): Requirements"
 seo_description: "Türkiye Scholarships 2027: fully funded bachelor's, master's and PhD in Turkey. Grade and age rules, the 10 Jan to 20 Feb window, interviews and tips."
 focus_keyword: Türkiye Scholarships
 image_url: /images/articles/turkiye-scholarships-2027-guide/hero.jpg

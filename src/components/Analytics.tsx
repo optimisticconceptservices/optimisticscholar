@@ -5,7 +5,7 @@ import { Suspense, useEffect } from "react";
 
 /**
  * Privacy-friendly usage counting (see /api/t): page views, searches, genuine
- * article reads, and clicks on elements marked data-track="apply|share|calendar|reminder".
+ * article reads, and clicks on elements marked data-track (names allowed in /api/t).
  * No cookies or storage are used.
  */
 type Page = { kind: string; slug: string };

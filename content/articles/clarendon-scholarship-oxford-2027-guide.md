@@ -4,7 +4,7 @@ title: "Clarendon Scholarship 2027: How to Get a Fully Funded Master's or DPhil 
 category: guides
 author: Optimistic Scholar Editors
 excerpt: Oxford's Clarendon Fund awards more than 200 full scholarships a year, and there is no separate form. How selection really works, what the committee looks for, and why your January 2027 course deadline matters.
-seo_title: "Clarendon Scholarship Oxford 2027: Full Guide"
+seo_title: "Clarendon Scholarship 2027: Requirements & How to Get It"
 seo_description: "How to win a Clarendon Scholarship at Oxford for 2027-28: full fees and £20,780+ a year, no separate form. Selection criteria and the January 2027 deadlines."
 focus_keyword: Clarendon Scholarship
 image_url: /images/articles/clarendon-scholarship-oxford-2027-guide/hero.jpg

@@ -4,7 +4,7 @@ title: "University of Amsterdam Letje Lips Scholarship 2027: Up to €40,000 for
 category: guides
 author: Optimistic Scholar Editors
 excerpt: The University of Amsterdam's Letje Lips Merit Scholarship offers four €23,500 awards and one €40,000 full ride to non-EU humanities students from non-privileged backgrounds. Who it is for, how the two-step process works, and the 15 January 2027 deadline.
-seo_title: "UvA Letje Lips Scholarship 2027: Full Guide"
+seo_title: "Amsterdam Letje Lips Scholarship 2027: Who Qualifies"
 seo_description: "University of Amsterdam Letje Lips Scholarship 2027: €23,500 or a €40,000 full ride for a humanities master's. Who qualifies, steps and the 15 January deadline."
 focus_keyword: Letje Lips Amsterdam Merit Scholarship
 image_url: /images/articles/uva-letje-lips-merit-scholarship-2027-guide/hero.jpg

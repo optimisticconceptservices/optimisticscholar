@@ -4,7 +4,7 @@ title: "Erasmus Mundus Journalism Scholarship 2027: A Fully Funded Master's in D
 category: guides
 author: Optimistic Scholar Editors
 excerpt: Study journalism in Aarhus, then Amsterdam, Prague, London, Munich or Hamburg, with fees waived and €1,400 a month. What the Mundus Journalism scholarship covers, the three-month experience rule, and how to answer the reflection questions before 10 January 2027.
-seo_title: "Erasmus Mundus Journalism Scholarship 2027: Full Guide"
+seo_title: "Erasmus Mundus Journalism 2027: Requirements & How to Apply"
 seo_description: "Win the Erasmus Mundus Journalism scholarship 2027: €1,400 a month and fees waived. Eligibility, the journalism-experience rule and tips before 10 January."
 focus_keyword: Erasmus Mundus Journalism scholarship
 image_url: /images/articles/erasmus-mundus-journalism-scholarship-2027-guide/hero.jpg

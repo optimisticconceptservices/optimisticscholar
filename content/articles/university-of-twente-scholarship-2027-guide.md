@@ -4,7 +4,7 @@ title: "University of Twente Scholarship 2027: How to Win €3,000 to €22,000 
 category: guides
 author: Optimistic Scholar Editors
 excerpt: The University of Twente Scholarship gives top non-EU students up to €22,000 a year for a master's in Enschede. Who it is for, how the two-step application works, and how to plan for the costs it does not cover.
-seo_title: "University of Twente Scholarship 2027: Full Guide"
+seo_title: "University of Twente Scholarship 2027: Eligibility & Steps"
 seo_description: "How to win the University of Twente Scholarship 2027 (€3,000–€22,000 a year): eligibility, the two-step application, costs to plan for and the 1 April deadline."
 focus_keyword: University of Twente Scholarship
 image_url: /images/articles/university-of-twente-scholarship-2027-guide/hero.jpg

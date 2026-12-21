@@ -4,7 +4,7 @@ title: "ITC Excellence Scholarship 2027: €25,000 and a Tuition Waiver to Study
 category: guides
 author: Optimistic Scholar Editors
 excerpt: The University of Twente's Faculty ITC offers €25,000 plus a €33,180 tuition waiver for its geo-information and spatial engineering master's. What it really costs you, who qualifies, and how to apply by 1 March 2027.
-seo_title: "ITC Excellence Scholarship 2027: Full Guide"
+seo_title: "ITC Excellence Scholarship 2027: Eligibility & Real Costs"
 seo_description: "ITC Excellence Scholarship 2027: €25,000 plus a €33,180 tuition waiver for a geo-information master's at Twente. Costs, eligibility and the 1 March deadline."
 focus_keyword: ITC Excellence Scholarship
 image_url: /images/articles/itc-excellence-scholarship-2027-guide/hero.jpg

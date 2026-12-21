@@ -4,7 +4,7 @@ title: "Studying Communication Science in Amsterdam: The 2027 Merit Scholarship 
 category: guides
 author: Optimistic Scholar Editors
 excerpt: The University of Amsterdam's Graduate School of Communication has one merit scholarship for 2027 covering full first-year tuition. How to be considered by 15 January 2027, how to stand out, and other funding options for communication graduates.
-seo_title: "UvA Communication Science Scholarship 2027: Guide"
+seo_title: "UvA Communication Science Scholarship 2027: Who Qualifies"
 seo_description: "UvA's 2027 Communication Science merit scholarship pays full first-year tuition. How to be considered by 15 January, plus options for communication graduates."
 focus_keyword: University of Amsterdam Communication Science scholarship
 image_url: /images/articles/uva-communication-science-scholarship-2027-guide/hero.jpg

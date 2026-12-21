@@ -4,6 +4,8 @@ How every article is planned, written, illustrated and published, so it is easy 
 
 ---
 
+**Before planning or writing anything, use the method in `.claude/skills/optimistic-content/SKILL.md`**: what people really search, what the page is for, and the questions to ask for real experience.
+
 ## 1. The workflow (who does what)
 
 | Step | Who | What |
@@ -45,8 +47,8 @@ Every article must have:
 - **Structure:** `##` headings that read like questions people ask, numbered steps for processes, a table for comparisons (amounts, deadlines, eligibility).
 - **Detailed means specific:** real numbers, real examples, real templates, real mistakes. Not more words.
 - **End with:** a short "Quick checklist" or "Key takeaways", then 2–4 internal links to related articles or open opportunities.
-- **Length:** whatever the topic needs. Usually 1,200–2,500 words for guides, 600–1,000 for news.
-- **SEO fields:** title ≤ 60 characters, meta description ≤ 160, one focus keyword used naturally in the title, first paragraph and one heading.
+- **Length:** whatever the topic needs, and no more.
+- **SEO fields:** title ≤ 60 characters, meta description ≤ 160, one focus keyword used naturally in the title, first paragraph and one heading. Title wording follows the content method: the name people type, then what they are asking.
 
 ## 5. Image prompts: the format Claude will give you
 

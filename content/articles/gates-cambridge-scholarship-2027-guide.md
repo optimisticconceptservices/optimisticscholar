@@ -4,7 +4,7 @@ title: "Gates Cambridge Scholarship 2027: Last Call for the 6 January Deadline"
 category: guides
 author: Optimistic Scholar Editors
 excerpt: Gates Cambridge pays the full cost of a PhD or one-year master's at Cambridge. If your course has the 6 January 2027 funding deadline, you can still apply. What it covers, the four criteria, and how to write the Gates statement.
-seo_title: "Gates Cambridge Scholarship 2027: Full Guide"
+seo_title: "Gates Cambridge Scholarship 2027: Requirements, How to Apply"
 seo_description: "Gates Cambridge 2027: full fees, £23,152 a year, flights and visa costs. Who can apply, the four selection criteria and how to meet the 6 January 2027 deadline."
 focus_keyword: Gates Cambridge Scholarship
 image_url: /images/articles/gates-cambridge-scholarship-2027-guide/hero.jpg
