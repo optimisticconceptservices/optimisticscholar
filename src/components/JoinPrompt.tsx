@@ -38,7 +38,7 @@ export function JoinPrompt() {
   const opener = useRef<Element | null>(null);
 
   const show = useCallback(() => {
-    if (open || !canShow(location.pathname)) return;
+    if (open || !canShow(location.pathname) || document.querySelector("dialog[open]")) return;
     opener.current = document.activeElement;
     try { sessionStorage.setItem("os_join_shown", "1"); } catch { /* ignore */ }
     setOpen(true);

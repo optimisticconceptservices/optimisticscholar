@@ -158,7 +158,14 @@ html[data-scrolled] .site-header { box-shadow: 0 8px 30px rgba(7, 27, 103, 0.08)
 /* Seasonal greeting: slides in gently (instant for reduced motion). */
 .season-toast { animation: season-in 500ms cubic-bezier(.2,.8,.2,1) both; }
 @keyframes season-in { from { opacity: 0; transform: translateY(14px); } }
-@media (prefers-reduced-motion: reduce) { .season-toast { animation: none; } }
+.greet-dialog::backdrop { background: rgb(4 10 34 / 0.72); }
+.greet-card { animation: greet-in 650ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes greet-in { from { opacity: 0; transform: translateY(28px) scale(.96); } }
+.greet-twinkle { animation: greet-twinkle 2.6s ease-in-out infinite; }
+@keyframes greet-twinkle { 50% { opacity: .35; } }
+.greet-float { animation: greet-float 4s ease-in-out infinite; }
+@keyframes greet-float { 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .season-toast, .greet-card, .greet-twinkle, .greet-float { animation: none; } }
 
 /* Opportunity pages on phones: keep floating buttons above the fixed Apply bar. */
 @media (max-width: 1023px) {
